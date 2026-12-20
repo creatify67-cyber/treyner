@@ -12,6 +12,7 @@ export function loadImport() {
     Array.isArray(repDb) ? repDb : repDb.exercises,
     read('data/free-exercise-db.json'),
     read('data/exercise-aliases.json'),
+    read('data/reversed-frames.json'),
   )
   const problems = validateImport(items, launch)
   if (problems.length > 0) throw new Error(`The import has problems:\n- ${problems.join('\n- ')}`)

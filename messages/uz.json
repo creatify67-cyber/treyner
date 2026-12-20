@@ -45,7 +45,8 @@
     "admin": "Boshqaruv paneli",
     "sentSignUp": "{email} manziliga havola yubordik. Hisobni tasdiqlash uchun uni oching.",
     "sentReset": "{email} uchun hisob mavjud boʻlsa, unga parolni tiklash havolasini yubordik.",
-    "linkExpired": "Havola eskirgan yoki avval ishlatilgan. Qaytadan urinib koʻring."
+    "linkExpired": "Havola eskirgan yoki avval ishlatilgan. Qaytadan urinib koʻring.",
+    "linkOtherBrowser": "Bu brauzerda yakunlab boʻlmadi. Hisobni tasdiqlayotgan boʻlsangiz, u tasdiqlandi: endi kiring. Parolni tiklash uchun esa havolani uni soʻragan brauzeringizda oching."
   },
   "AuthProblem": {
     "wrongCredentials": "Elektron pochta yoki parol notoʻgʻri.",

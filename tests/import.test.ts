@@ -103,6 +103,12 @@ describe('mergeSources', () => {
     expect(merged.equipment).toEqual(['resistance-band', 'flat-bench'])
   })
 
+  test('turns the frames round for exercises drawn the other way', () => {
+    const [turned, normal] = mergeSources([rep(), rep({ id: 'dip', name_en: 'Dip' })], [], {}, ['push-up'])
+    expect(turned.artFrames).toEqual(['repdb/push-up-peak.webp', 'repdb/push-up-start.webp'])
+    expect(normal.artFrames).toEqual(['repdb/dip-start.webp', 'repdb/dip-peak.webp'])
+  })
+
   test('a still hold has one frame', () => {
     const [plank] = mergeSources(
       [rep({ id: 'plank', name_en: 'Plank', force_type: 'static', images: { flat: ['main'] } })],

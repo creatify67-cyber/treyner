@@ -48,11 +48,15 @@ function fromFreeDb(exercise: FreeDbExercise): ImportedExercise {
   }
 }
 
-/** One list from both sources. RepDB wins for every field it has. */
+/**
+ * One list from both sources. RepDB wins for every field it has.
+ * `reversedFrames` names RepDB exercises whose pictures start in the effort position.
+ */
 export function mergeSources(
   repDb: RepDbExercise[],
   freeDb: FreeDbExercise[],
   aliases: Record<string, string>,
+  reversedFrames: string[] = [],
 ): ImportedExercise[] {
   const byId = new Map(freeDb.map((exercise) => [exercise.id, exercise]))
   const byName = new Map(freeDb.map((exercise) => [normalizeName(exercise.name), exercise]))
@@ -61,7 +65,8 @@ export function mergeSources(
   const main = repDb.map((exercise) => {
     const twin = byId.get(aliases[exercise.id]) ?? byName.get(normalizeName(exercise.name_en))
     if (twin) joined.add(twin.id)
-    return fromRepDb(exercise, twin)
+    const item = fromRepDb(exercise, twin)
+    return reversedFrames.includes(item.slug) ? { ...item, artFrames: item.artFrames.toReversed() } : item
   })
   return [...main, ...freeDb.filter((exercise) => !joined.has(exercise.id)).map(fromFreeDb)]
 }

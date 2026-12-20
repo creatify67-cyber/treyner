@@ -45,7 +45,8 @@
     "admin": "Admin",
     "sentSignUp": "We sent a link to {email}. Open it to confirm your account.",
     "sentReset": "If {email} has an account, we sent it a link to reset the password.",
-    "linkExpired": "That link has expired or was already used. Please try again."
+    "linkExpired": "That link has expired or was already used. Please try again.",
+    "linkOtherBrowser": "We could not finish in this browser. If you were confirming your account, it is confirmed: just sign in. To reset your password, open the link in the browser where you asked for it."
   },
   "AuthProblem": {
     "wrongCredentials": "Wrong email or password.",

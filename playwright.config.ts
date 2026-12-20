@@ -9,6 +9,7 @@ export default defineConfig({
     baseURL: `http://localhost:${port}`,
     locale: 'uz-UZ',
     viewport: { width: 360, height: 740 },
+    actionTimeout: 5_000,
     trace: 'retain-on-failure',
   },
   webServer: {

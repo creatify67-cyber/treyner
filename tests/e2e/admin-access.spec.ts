@@ -1,12 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { hasSupabase, makeUser, removeUser, type TestUser } from './supabase'
-
-async function signIn(page: Page, user: TestUser, next = '/admin') {
-  await page.goto(`/en/sign-in?next=${encodeURIComponent(next)}`)
-  await page.getByLabel('Email').fill(user.email)
-  await page.getByLabel('Password').fill(user.password)
-  await page.getByRole('button', { name: 'Sign in' }).click()
-}
+import { hasSupabase, makeUser, removeUser, signIn, type TestUser } from './supabase'
 
 const adminMenu = (page: Page) => page.getByTestId('admin-menu')
 
@@ -44,9 +37,19 @@ test.describe('with accounts', () => {
     await expect(page.getByLabel('Email')).toHaveValue(user.email)
   })
 
+  test('an email link opened in another browser explains what to do', async ({ page }) => {
+    await page.goto('/auth/callback?code=from-another-browser&next=/admin')
+    await expect(page).toHaveURL(/sign-in\?link=other-browser$/)
+    await expect(page.getByTestId('form-message')).toContainText('u tasdiqlandi')
+    await page.goto('/auth/callback?error_code=otp_expired')
+    await expect(page.getByTestId('form-message')).toContainText('Havola eskirgan')
+  })
+
   test('normal user sees "not found" on /admin, /ru/admin and /en/admin', async ({ page }) => {
     await signIn(page, user, '/')
     await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible()
+    // Forget the language chosen while signing in, so /admin opens in Uzbek.
+    await page.context().clearCookies({ name: 'NEXT_LOCALE' })
     for (const [path, title] of [
       ['/admin', 'Sahifa topilmadi'],
       ['/ru/admin', 'Страница не найдена'],

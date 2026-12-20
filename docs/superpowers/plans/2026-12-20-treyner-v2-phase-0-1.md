@@ -204,7 +204,7 @@ test('second run inserts nothing and keeps an edited Uzbek name')
 - `safeNextPath(value: string | null): string`
 - `npm run admin:create`, which promotes the already registered `FIRST_ADMIN_EMAIL`.
 
-- [ ] **Step 1:** Write failing tests.
+- [x] **Step 1:** Write failing tests.
 
 ```ts
 expect(safeNextPath('/admin')).toBe('/admin')
@@ -217,9 +217,9 @@ test('normal user gets 404 on /admin, /ru/admin and /en/admin')
 test('editor opens /admin')
 ```
 
-- [ ] **Step 2:** Run. Expected: FAIL.
-- [ ] **Step 3:** Implement email and password with confirmation, password reset, sign-out, and a Google button shown only when `NEXT_PUBLIC_GOOGLE_SIGNIN=true`. Browser tests create their own test users in the development project and remove only those.
-- [ ] **Step 4:** Run. Expected: PASS. Commit.
+- [x] **Step 2:** Run. Expected: FAIL.
+- [x] **Step 3:** Implement email and password with confirmation, password reset, sign-out, and a Google button shown only when `NEXT_PUBLIC_GOOGLE_SIGNIN=true`. Browser tests create their own test users in the development project and remove only those.
+- [x] **Step 4:** Run. Expected: PASS. Commit.
 
 ### Task 7: Admin exercises
 
@@ -232,7 +232,7 @@ test('editor opens /admin')
 - `saveTranslation(input: TranslationInput, expectedUpdatedAt: string | null): Promise<SaveResult>`
 - `type SaveResult = { ok: true; updatedAt: string } | { ok: false; reason: 'conflict' | 'incomplete' | 'forbidden' | 'invalid' }`
 
-- [ ] **Step 1:** Write failing tests.
+- [x] **Step 1:** Write failing tests.
 
 ```ts
 for (const v of ["qo'l", 'qo‘l', 'qo’l', 'QOʻL']) expect(searchKey(v)).toBe(searchKey('qoʻl'))
@@ -242,9 +242,9 @@ test('publishing an incomplete exercise returns incomplete')
 test('admin sees 800+ exercises, edits an Uzbek name, reloads and still sees it')
 ```
 
-- [ ] **Step 2:** Run. Expected: FAIL.
-- [ ] **Step 3:** Implement the sidebar shell, a paged table (50 rows) and an editor with tabs: Details, Muscles, Art (source, frame order, tempo, live loop) and uz/ru/en text. Failed saves keep what was typed and explain why. Port layout ideas from shadcn-admin (MIT) and record them in `ATTRIBUTION.md`. The live body-map preview arrives with `<MuscleMap>` in Phase 2; JSON/CSV import and image upload arrive in Phase 5.
-- [ ] **Step 4:** Run. Expected: PASS. Commit.
+- [x] **Step 2:** Run. Expected: FAIL.
+- [x] **Step 3:** Implement the sidebar shell, a paged table (50 rows) and an editor with tabs: Details, Muscles, Art (source, frame order, tempo, live loop) and uz/ru/en text. Failed saves keep what was typed and explain why. Port layout ideas from shadcn-admin (MIT) and record them in `ATTRIBUTION.md`. The live body-map preview arrives with `<MuscleMap>` in Phase 2; JSON/CSV import and image upload arrive in Phase 5.
+- [x] **Step 4:** Run. Expected: PASS. Commit.
 
 ### Task 8: Translations page
 
@@ -252,7 +252,7 @@ test('admin sees 800+ exercises, edits an Uzbek name, reloads and still sees it'
 
 **Interfaces:** Consumes `saveTranslation`, `listExercises`. Produces `translationStatus(t: ExerciseTranslation | null): 'missing' | 'incomplete' | 'needs-review' | 'reviewed'`.
 
-- [ ] **Step 1:** Write failing tests.
+- [x] **Step 1:** Write failing tests.
 
 ```ts
 expect(translationStatus(null)).toBe('missing')
@@ -263,7 +263,7 @@ expect(translationStatus({ ...full, review_status: 'reviewed' })).toBe('reviewed
 test('editor filters missing Uzbek, fills it, marks it reviewed, and it leaves the list')
 ```
 
-- [ ] **Step 2:** Run. Expected: FAIL.
-- [ ] **Step 3:** Implement the list with language and status filters, launch exercises shown by default, and progress such as "37 of 100 reviewed". English text sits beside the field being translated. The AI-translate button is Phase 5.
-- [ ] **Step 4:** Run lint, typecheck, test, build and test:e2e. Expected: all PASS.
-- [ ] **Step 5:** Finish the README: how to run, env vars, how to create the first admin. Commit, give the Phase 1 summary, and **stop for "next".**
+- [x] **Step 2:** Run. Expected: FAIL.
+- [x] **Step 3:** Implement the list with language and status filters, launch exercises shown by default, and progress such as "37 of 100 reviewed". English text sits beside the field being translated. The AI-translate button is Phase 5.
+- [x] **Step 4:** Run lint, typecheck, test, build and test:e2e. Expected: all PASS.
+- [x] **Step 5:** Finish the README: how to run, env vars, how to create the first admin. Commit, give the Phase 1 summary, and **stop for "next".**

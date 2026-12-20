@@ -1,12 +1,15 @@
 import 'server-only'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
+import { connection } from 'next/server'
 import { supabaseConfig } from './config'
 
 /** Acts as the person making this request, so the database rules apply to them. */
 export async function createServerSupabase() {
   const config = supabaseConfig()
   if (!config) throw new Error('Supabase keys are missing. See .env.example.')
+  // The client checks the clock for expired sessions, which Next.js forbids before a real request.
+  await connection()
   const store = await cookies()
 
   return createServerClient(config.url, config.key, {

@@ -24,6 +24,10 @@ const kinds = {
 
 const linkStyle = 'text-primary underline underline-offset-4'
 const idle: AuthState = { status: 'idle' }
+const linkProblems = new Map([
+  ['expired', 'linkExpired'],
+  ['other-browser', 'linkOtherBrowser'],
+] as const)
 
 export function AuthForm({ kind, google = false }: { kind: keyof typeof kinds; google?: boolean }) {
   const t = useTranslations('Account')
@@ -35,6 +39,7 @@ export function AuthForm({ kind, google = false }: { kind: keyof typeof kinds; g
 
   const next = params.get('next') ?? ''
   const keepNext = next ? { next } : undefined
+  const linkProblem = linkProblems.get(params.get('link') as 'expired')
   const choosing = kind === 'sign-up' || kind === 'new-password'
 
   const hidden = (
@@ -58,16 +63,10 @@ export function AuthForm({ kind, google = false }: { kind: keyof typeof kinds; g
   return (
     <>
       <h1 className="text-3xl font-bold">{t(title)}</h1>
-      {state.status === 'problem' ? (
+      {(state.status === 'problem' || linkProblem) && (
         <p role="alert" data-testid="form-message" className="text-destructive">
-          {problem(state.problem)}
+          {state.status === 'problem' ? problem(state.problem) : linkProblem && t(linkProblem)}
         </p>
-      ) : (
-        params.get('link') === 'expired' && (
-          <p role="alert" data-testid="form-message" className="text-destructive">
-            {t('linkExpired')}
-          </p>
-        )
       )}
       <form action={run} className="flex flex-col gap-4">
         {hidden}

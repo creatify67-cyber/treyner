@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 try {
@@ -33,4 +34,50 @@ export async function makeUser(role: 'user' | 'editor' | 'admin'): Promise<TestU
 /** Removes only the account this run made. */
 export async function removeUser(user?: TestUser) {
   if (user) await service().auth.admin.deleteUser(user.id)
+}
+
+export async function signIn(page: Page, user: TestUser, next = '/admin') {
+  await page.goto(`/en/sign-in?next=${encodeURIComponent(next)}`)
+  await page.getByLabel('Email').fill(user.email)
+  await page.getByLabel('Password').fill(user.password)
+  await page.getByRole('button', { name: 'Sign in' }).click()
+}
+
+export type TestExercise = { id: string; name: string }
+
+/** A draft in the launch set with art and reviewed English, but no Uzbek or Russian. */
+export async function makeExercise(): Promise<TestExercise> {
+  const slug = `e2e-${crypto.randomUUID()}`
+  const db = service()
+  const { data, error } = await db
+    .from('exercises')
+    .insert({
+      slug,
+      source: 'treyner',
+      level: 'beginner',
+      category: 'strength',
+      primary_muscles: ['chest'],
+      art_source: 'treyner',
+      art_frames: ['treyner/start.webp', 'treyner/end.webp'],
+      for_launch: true,
+    })
+    .select('id')
+    .single()
+  if (error) throw error
+  const text = await db.from('exercise_translations').insert({
+    exercise_id: data.id,
+    language: 'en',
+    name: slug,
+    cues: ['One', 'Two', 'Three'],
+    common_mistake: 'Mistake',
+    breathing_cue: 'Breathe',
+    review_status: 'reviewed',
+  })
+  if (text.error) throw text.error
+  return { id: data.id, name: slug }
+}
+
+/** Removes only the exercise this run made. */
+export async function removeExercise(exercise?: TestExercise) {
+  if (exercise) await service().from('exercises').delete().eq('id', exercise.id)
 }

@@ -1,11 +1,14 @@
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { getCurrentUser } from '@/lib/auth/current-user'
+import { supabaseConfig } from '@/lib/supabase/config'
 import { SignOutButton } from './sign-out-button'
 
 const linkStyle = 'text-primary underline underline-offset-4'
 
 export async function AccountLinks() {
+  // Signing in cannot work before the keys are set.
+  if (!supabaseConfig()) return null
   const [user, t] = await Promise.all([getCurrentUser(), getTranslations('Account')])
 
   if (!user) {
