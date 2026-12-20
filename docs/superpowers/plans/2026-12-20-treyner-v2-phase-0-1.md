@@ -131,8 +131,8 @@ Rules:
 - Changing a translation's text sets it to `draft` unless the same update marks it `reviewed`.
 - Publishing requires at least one art frame and three reviewed translations, each with a name, 3 cues, a common mistake and a breathing cue. If a translation of a published exercise returns to draft, the exercise returns to draft too.
 
-- [ ] **Step 1:** Write `setup.ts`: PGlite with stand-ins for Supabase's `anon`, `authenticated` and `service_role` roles, `auth.users` and `auth.uid()`, then apply every migration in order.
-- [ ] **Step 2:** Write failing tests with these names, each asserting the stated result.
+- [x] **Step 1:** Write `setup.ts`: PGlite with stand-ins for Supabase's `anon`, `authenticated` and `service_role` roles, `auth.users` and `auth.uid()`, then apply every migration in order.
+- [x] **Step 2:** Write failing tests with these names, each asserting the stated result.
 
 ```ts
 // accounts
@@ -156,9 +156,9 @@ test('editor cannot read audit_log')
 test('admin cannot delete from audit_log')
 ```
 
-- [ ] **Step 3:** Run `npm test -- tests/db`. Expected: FAIL.
-- [ ] **Step 4:** Write the migrations with explicit grants.
-- [ ] **Step 5:** Run again. Expected: PASS. Commit.
+- [x] **Step 3:** Run `npm test -- tests/db`. Expected: FAIL.
+- [x] **Step 4:** Write the migrations with explicit grants.
+- [x] **Step 5:** Run again. Expected: PASS. Commit.
 - [ ] **Step 6:** Apply to the development Supabase project with Soloxiddin's OK, and run Supabase's security advisor. Expected: no errors.
 
 ### Task 5: Exercise import
