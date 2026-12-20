@@ -104,9 +104,9 @@ test('switcher changes language and survives reload', async ({ page }) => {
 
 **Files:** Modify `README.md`, `.env.example`.
 
-- [ ] **Step 1:** Soloxiddin creates or signs in to GitHub, Supabase and Vercel, makes a private repo and a development Supabase project, and puts keys in `.env.local` and Vercel. Claude never handles the passwords or keys.
+- [x] **Step 1:** Soloxiddin creates or signs in to GitHub, Supabase and Vercel, makes a private repo and a development Supabase project, and puts keys in `.env.local` and Vercel. Claude never handles the passwords or keys.
 - [x] **Step 2:** Set `.env.example` names: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `FIRST_ADMIN_EMAIL`, `NEXT_PUBLIC_GOOGLE_SIGNIN`.
-- [ ] **Step 3:** With Soloxiddin's OK, push and connect the repo to Vercel. Expected: CI is green, and the live URL opens in all three languages.
+- [x] **Step 3:** With Soloxiddin's OK, push and connect the repo to Vercel. Expected: CI is green, and the live URL opens in all three languages.
 - [ ] **Step 4:** Phase 0 summary. **Stop for "next".**
 
 ---
@@ -191,8 +191,8 @@ test('second run inserts nothing and keeps an edited Uzbek name')
 - [x] **Step 2:** Run. Expected: FAIL.
 - [x] **Step 3:** Implement. Existing `(source, source_id)` pairs are skipped. `npm run repdb:fetch` downloads the free ZIP and extracts only `free.json` and `images/flat/`. The seed script uploads frames to the `exercise-art` bucket: readable by address, not listable, writable by editors and admins. Draft-only photos load in admin from a pinned `free-exercise-db` commit.
 - [x] **Step 4:** Run. Expected: PASS.
-- [ ] **Step 5:** Show Soloxiddin the launch list for approval. Commit.
-- [ ] **Step 6:** Run `npm run seed` against development twice. Expected: 800+ inserted, then 0.
+- [x] **Step 5:** Show Soloxiddin the launch list for approval. Commit.
+- [x] **Step 6:** Run `npm run seed` against development twice. Expected: 800+ inserted, then 0.
 
 ### Task 6: Sign-in and role guard
 
