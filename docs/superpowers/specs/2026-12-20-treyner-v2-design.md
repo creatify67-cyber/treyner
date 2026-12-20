@@ -37,8 +37,9 @@ Badges, web push, reminders, custom workout builder, share card and food log (al
 ## Launch content
 
 - About 100 published exercises, mostly bodyweight, with some pull-up bar, dumbbell and band options.
-- Workout Guide supplies the default art: 302 exercises, of which 111 bodyweight, 45 dumbbell, 19 band and 7 pull-up bar.
-- `free-exercise-db` (897 entries) supplies English instructions and draft entries.
+- **RepDB free tier supplies the art [Decided]**, plus English instructions, tips and MET values. It has 747 exercises; with both start and peak frames there are 109 no-equipment, 89 dumbbell, 18 pull-up bar and 23 band exercises.
+- Every launch exercise uses RepDB art, so the app has one look. Moves need both frames; still holds need one.
+- `free-exercise-db` (897 entries, public domain) supplies extra draft entries only. Workout Guide is not used.
 - Both sources are imported as drafts. Entries with the same normalised name become one exercise, and an alias file handles names that differ.
 - **Publishing rule, enforced in the database:** an exercise can be published only with art and a *reviewed* translation in uz, ru and en.
 - Claude drafts translations. A person who speaks the language marks each one reviewed.
@@ -82,9 +83,13 @@ Each phase creates only the tables it uses.
 
 ## Art and muscle map
 
-- The sample page comes first, and Soloxiddin picks the look before the app uses any art.
-- Workout Guide art is white shapes, so it is recoloured for light and dark mode. Recoloured art stays CC BY-SA 4.0 and is credited in `ATTRIBUTION.md` and on the Credits page.
-- RepDB files are git-ignored, shown only inside the app with the required credit, and never used as input to generative AI (its licence, term 5).
+- Soloxiddin chose RepDB from the sample page on Dec 20, 2026 **[Decided]**.
+- The Credits page shows a visible "Exercise data by RepDB (repdb.co)" link, as its licence requires.
+- RepDB images and JSON are never committed, even to the private repo. The seed script downloads them and puts the images in a Supabase Storage bucket whose contents cannot be listed.
+- RepDB images are never used as input to generative AI (licence term 5). Its `premium-samples/` folder is never used (term 6).
+- Frames cross-fade; the samples showed morphing does not work. Frame order is stored per exercise, because "start" is not always the resting position.
+- Images keep their light blue background in dark mode.
+- Upgrade path: RepDB Standard, with looping animations in the same catalogue ($499 once in the source plan; recheck before buying).
 - `<MuscleMap>` wraps `body-muscles` (Apache-2.0). `musclemapjs` is the alternative; it has no package under the name the source plan gives.
 
 ## Phases

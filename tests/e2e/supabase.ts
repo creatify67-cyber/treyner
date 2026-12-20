@@ -1,0 +1,83 @@
+import type { Page } from '@playwright/test'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+
+try {
+  process.loadEnvFile('.env.local')
+} catch {
+  // CI has no keys; tests that need them are skipped there.
+}
+
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+const key = process.env.SUPABASE_SECRET_KEY
+
+/** True when the tests can use the development project. */
+export const hasSupabase = Boolean(url && key && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+
+export const service = (): SupabaseClient =>
+  createClient(url!, key!, { auth: { persistSession: false } })
+
+export type TestUser = { id: string; email: string; password: string }
+
+export async function makeUser(role: 'user' | 'editor' | 'admin'): Promise<TestUser> {
+  const email = `e2e-${crypto.randomUUID()}@example.com`
+  const password = crypto.randomUUID()
+  const db = service()
+  const { data, error } = await db.auth.admin.createUser({ email, password, email_confirm: true })
+  if (error) throw error
+  if (role !== 'user') {
+    const changed = await db.from('user_roles').update({ role }).eq('user_id', data.user.id)
+    if (changed.error) throw changed.error
+  }
+  return { id: data.user.id, email, password }
+}
+
+/** Removes only the account this run made. */
+export async function removeUser(user?: TestUser) {
+  if (user) await service().auth.admin.deleteUser(user.id)
+}
+
+export async function signIn(page: Page, user: TestUser, next = '/admin') {
+  await page.goto(`/en/sign-in?next=${encodeURIComponent(next)}`)
+  await page.getByLabel('Email').fill(user.email)
+  await page.getByLabel('Password').fill(user.password)
+  await page.getByRole('button', { name: 'Sign in' }).click()
+}
+
+export type TestExercise = { id: string; name: string }
+
+/** A draft in the launch set with art and reviewed English, but no Uzbek or Russian. */
+export async function makeExercise(): Promise<TestExercise> {
+  const slug = `e2e-${crypto.randomUUID()}`
+  const db = service()
+  const { data, error } = await db
+    .from('exercises')
+    .insert({
+      slug,
+      source: 'treyner',
+      level: 'beginner',
+      category: 'strength',
+      primary_muscles: ['chest'],
+      art_source: 'treyner',
+      art_frames: ['treyner/start.webp', 'treyner/end.webp'],
+      for_launch: true,
+    })
+    .select('id')
+    .single()
+  if (error) throw error
+  const text = await db.from('exercise_translations').insert({
+    exercise_id: data.id,
+    language: 'en',
+    name: slug,
+    cues: ['One', 'Two', 'Three'],
+    common_mistake: 'Mistake',
+    breathing_cue: 'Breathe',
+    review_status: 'reviewed',
+  })
+  if (text.error) throw text.error
+  return { id: data.id, name: slug }
+}
+
+/** Removes only the exercise this run made. */
+export async function removeExercise(exercise?: TestExercise) {
+  if (exercise) await service().from('exercises').delete().eq('id', exercise.id)
+}

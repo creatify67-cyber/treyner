@@ -19,7 +19,7 @@
 - Secrets only in `.env.local`; `.env.example` stays current; keys are never committed.
 - No dependencies beyond the source plan's stack and the spec's "Extra dependencies" table.
 - Before reusing a repo, read its LICENSE and report what was taken. No AGPL code. Nothing from the Leap Fitness app.
-- RepDB files are git-ignored.
+- RepDB images and JSON are never committed, in any repo. `premium-samples/` is never used. The app shows "Exercise data by RepDB (repdb.co)".
 - Stop after Phase 0 and again after Phase 1: lint, type-check, tests, commit, 5-line summary, wait for "next".
 
 ## Review Focus
@@ -58,14 +58,14 @@ Needs no Node.js and no accounts. Throwaway: no tests.
 
 **Interfaces:** Produces the chosen art source, animation style and muscle map, recorded in the spec.
 
-- [ ] **Step 1:** `git init`; ignore `node_modules`, `.next`, `.env*` except `.env.example`, `spikes/art/index.html`, `spikes/art/assets/`, `**/repdb/`.
-- [ ] **Step 2:** `build.py` downloads, for the 10 exercises below, Workout Guide SVGs, RepDB free-tier images (`repdb-free.zip` from cdn.repdb.co), `free-exercise-db` photos, the `body-muscles` npm package, and the `musclemapjs` repo screenshots. It records each LICENSE in `README.md`.
+- [x] **Step 1:** `git init`; ignore `node_modules`, `.next`, `.env*` except `.env.example`, `spikes/art/index.html`, `spikes/art/assets/`, `**/repdb/`.
+- [x] **Step 2:** `build.py` downloads, for the 10 exercises below, Workout Guide SVGs, RepDB free-tier images (`repdb-free.zip` from cdn.repdb.co), `free-exercise-db` photos, the `body-muscles` npm package, and the `musclemapjs` repo screenshots. It records each LICENSE in `README.md`.
 
   Workout Guide slugs: `push-up`, `bodyweight-squat`, `plank`, `forward-lunge`, `burpee`, `crunch`, `mountain-climber`, `glute-bridge`, `jumping-jack`, `bench-dip`. Other sources use the closest match, and the page says when it is not exact.
-- [ ] **Step 3:** Generate one page: a row per exercise, a column per source, frames cross-fading at 2 s down, 1 s hold, 1 s up. Controls: light/dark, slow motion, mirror. Below it, `body-muscles` front and back highlighting push-up muscles, beside the `musclemapjs` screenshots.
-- [ ] **Step 4:** Try path morphing on `push-up`; include it only if the frames line up.
-- [ ] **Step 5:** Open the page in the browser; confirm every image loads and all controls work at 360 px and desktop width.
-- [ ] **Step 6:** Show Soloxiddin. **Stop for their choice**, then record it in the spec and commit.
+- [x] **Step 3:** Generate one page: a row per exercise, a column per source, frames cross-fading at 2 s down, 1 s hold, 1 s up. Controls: light/dark, slow motion, mirror. Below it, `body-muscles` front and back highlighting push-up muscles, beside the `musclemapjs` screenshots.
+- [x] **Step 4:** Try path morphing on `push-up`; include it only if the frames line up.
+- [x] **Step 5:** Open the page in the browser; confirm every image loads and all controls work at 360 px and desktop width.
+- [x] **Step 6:** Show Soloxiddin. **Stop for their choice**, then record it in the spec and commit.
 
 ### Task 2: App shell with three languages
 
@@ -73,8 +73,8 @@ Needs no Node.js and no accounts. Throwaway: no tests.
 
 **Interfaces:** Produces `routing` with `locales: ['uz','ru','en']`, `defaultLocale: 'uz'`, `localePrefix: 'as-needed'`; `type Locale = 'uz' | 'ru' | 'en'`; scripts `dev`, `build`, `lint`, `typecheck`, `test`, `test:e2e`.
 
-- [ ] **Step 1:** Install Node.js 26 LTS from nodejs.org (only with Soloxiddin's permission), then scaffold Next.js, Tailwind, shadcn/ui, next-intl, Vitest and Playwright. Expected: `npm run build` succeeds.
-- [ ] **Step 2:** Write failing tests.
+- [x] **Step 1:** Install Node.js 26 LTS from nodejs.org (only with Soloxiddin's permission), then scaffold Next.js, Tailwind, shadcn/ui, next-intl, Vitest and Playwright. Expected: `npm run build` succeeds.
+- [x] **Step 2:** Write failing tests.
 
 ```ts
 // tests/messages.test.ts
@@ -95,18 +95,18 @@ test('switcher changes language and survives reload', async ({ page }) => {
 })
 ```
 
-- [ ] **Step 3:** Run `npm test` and `npm run test:e2e`. Expected: FAIL.
-- [ ] **Step 4:** Implement the shell, switcher and a light/dark/system toggle. Home is an empty titled page.
-- [ ] **Step 5:** Run both again. Expected: PASS, with no horizontal scroll at 360 px.
-- [ ] **Step 6:** CI runs lint, typecheck, test, build and test:e2e on every push. Commit.
+- [x] **Step 3:** Run `npm test` and `npm run test:e2e`. Expected: FAIL.
+- [x] **Step 4:** Implement the shell, switcher and a light/dark/system toggle. Home is an empty titled page.
+- [x] **Step 5:** Run both again. Expected: PASS, with no horizontal scroll at 360 px.
+- [x] **Step 6:** CI runs lint, typecheck, test, build and test:e2e on every push. Commit.
 
 ### Task 3: Put it online
 
 **Files:** Modify `README.md`, `.env.example`.
 
-- [ ] **Step 1:** Soloxiddin creates or signs in to GitHub, Supabase and Vercel, makes a private repo and a development Supabase project, and puts keys in `.env.local` and Vercel. Claude never handles the passwords or keys.
-- [ ] **Step 2:** Set `.env.example` names: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `FIRST_ADMIN_EMAIL`, `NEXT_PUBLIC_GOOGLE_SIGNIN`.
-- [ ] **Step 3:** With Soloxiddin's OK, push and connect the repo to Vercel. Expected: CI is green, and the live URL opens in all three languages.
+- [x] **Step 1:** Soloxiddin creates or signs in to GitHub, Supabase and Vercel, makes a private repo and a development Supabase project, and puts keys in `.env.local` and Vercel. Claude never handles the passwords or keys.
+- [x] **Step 2:** Set `.env.example` names: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `FIRST_ADMIN_EMAIL`, `NEXT_PUBLIC_GOOGLE_SIGNIN`.
+- [x] **Step 3:** With Soloxiddin's OK, push and connect the repo to Vercel. Expected: CI is green, and the live URL opens in all three languages.
 - [ ] **Step 4:** Phase 0 summary. **Stop for "next".**
 
 ---
@@ -131,8 +131,8 @@ Rules:
 - Changing a translation's text sets it to `draft` unless the same update marks it `reviewed`.
 - Publishing requires at least one art frame and three reviewed translations, each with a name, 3 cues, a common mistake and a breathing cue. If a translation of a published exercise returns to draft, the exercise returns to draft too.
 
-- [ ] **Step 1:** Write `setup.ts`: PGlite with stand-ins for Supabase's `anon`, `authenticated` and `service_role` roles, `auth.users` and `auth.uid()`, then apply every migration in order.
-- [ ] **Step 2:** Write failing tests with these names, each asserting the stated result.
+- [x] **Step 1:** Write `setup.ts`: PGlite with stand-ins for Supabase's `anon`, `authenticated` and `service_role` roles, `auth.users` and `auth.uid()`, then apply every migration in order.
+- [x] **Step 2:** Write failing tests with these names, each asserting the stated result.
 
 ```ts
 // accounts
@@ -156,40 +156,43 @@ test('editor cannot read audit_log')
 test('admin cannot delete from audit_log')
 ```
 
-- [ ] **Step 3:** Run `npm test -- tests/db`. Expected: FAIL.
-- [ ] **Step 4:** Write the migrations with explicit grants.
-- [ ] **Step 5:** Run again. Expected: PASS. Commit.
-- [ ] **Step 6:** Apply to the development Supabase project with Soloxiddin's OK, and run Supabase's security advisor. Expected: no errors.
+- [x] **Step 3:** Run `npm test -- tests/db`. Expected: FAIL.
+- [x] **Step 4:** Write the migrations with explicit grants.
+- [x] **Step 5:** Run again. Expected: PASS. Commit.
+- [x] **Step 6:** Apply to the development Supabase project with Soloxiddin's OK, and run Supabase's security advisor. Expected: no errors.
 
 ### Task 5: Exercise import
 
-**Files:** Create `data/free-exercise-db.json`, `data/workout-guide.json`, `data/exercise-aliases.json`, `data/launch-exercises.json`, `data/ATTRIBUTION.md`, `src/lib/import/{types,normalize,merge}.ts`, `scripts/seed-exercises.ts`, `public/exercise-art/workout-guide/`. Test: `tests/import.test.ts`, `tests/db/seed.test.ts`.
+**Files:** Create `data/free-exercise-db.json`, `data/exercise-aliases.json`, `data/launch-exercises.json` (slugs only), `ATTRIBUTION.md`, `src/lib/import/{types,normalize,merge,validate}.ts`, `scripts/fetch-repdb.ts` (writes to git-ignored `data/repdb/`), `scripts/seed-exercises.ts`, `src/app/[locale]/(app)/credits/page.tsx`, `supabase/migrations/0004_art_bucket.sql`. Test: `tests/import.test.ts`, `tests/db/seed.test.ts`. Tests use small invented fixtures, so CI never needs RepDB files.
 
 **Interfaces:** Produces
 - `normalizeName(name: string): string`
-- `mergeSources(guide: GuideExercise[], freeDb: FreeDbExercise[], aliases: Record<string, string>): ImportedExercise[]`
+- `mergeSources(repDb: RepDbExercise[], freeDb: FreeDbExercise[], aliases: Record<string, string>): ImportedExercise[]`: RepDB wins for every field it has
+- `validateImport(items: ImportedExercise[], launch: string[]): string[]`, a list of problems; the seed script stops if it is not empty
 - `seedExercises(db: SeedDb, items: ImportedExercise[]): Promise<{ inserted: number; skipped: number }>`
 - `launch-exercises.json`: about 100 slugs, approved by Soloxiddin.
 
-- [ ] **Step 1:** Write failing tests.
+- [x] **Step 1:** Write failing tests.
 
 ```ts
 expect(normalizeName('Push-Ups')).toBe(normalizeName('push up'))
-expect(mergeSources([guidePushUp], [freePushUp], {})).toHaveLength(1) // guide art + freeDb instructions
-expect(mergeSources([guideDip], [freeBenchDips], { 'bench-dip': 'Bench_Dips' })).toHaveLength(1)
-expect(new Set(all.map((e) => e.slug)).size).toBe(all.length)
-expect(all.length).toBeGreaterThanOrEqual(800)
-expect(all.every((e) => e.status === 'draft')).toBe(true)
-expect(launch.every((s) => all.some((e) => e.slug === s && e.artFrames.length > 0))).toBe(true)
+expect(mergeSources([repPushUp], [freePushUp], {})).toHaveLength(1)
+expect(mergeSources([repPushUp], [freePushUp], {})[0].source).toBe('repdb')
+expect(mergeSources([repBridge], [freeButtLift], { 'glute-bridge': 'Butt_Lift_Bridge' })).toHaveLength(1)
+expect(merged.every((e) => e.status === 'draft')).toBe(true)
+test('validateImport reports duplicate slugs')
+test('validateImport reports fewer than 800 exercises')
+test('validateImport reports a launch slug that is missing')
+test('validateImport reports a launch move with one frame, but accepts a one-frame hold')
 // tests/db/seed.test.ts
 test('second run inserts nothing and keeps an edited Uzbek name')
 ```
 
-- [ ] **Step 2:** Run. Expected: FAIL.
-- [ ] **Step 3:** Implement. Existing `(source, source_id)` pairs are skipped. Copy art only for the source chosen in Task 1. Draft-only photos load in admin from a pinned `free-exercise-db` commit.
-- [ ] **Step 4:** Run. Expected: PASS.
-- [ ] **Step 5:** Show Soloxiddin the launch list for approval. Commit.
-- [ ] **Step 6:** Run `npm run seed` against development twice. Expected: 800+ inserted, then 0.
+- [x] **Step 2:** Run. Expected: FAIL.
+- [x] **Step 3:** Implement. Existing `(source, source_id)` pairs are skipped. `npm run repdb:fetch` downloads the free ZIP and extracts only `free.json` and `images/flat/`. The seed script uploads frames to the `exercise-art` bucket: readable by address, not listable, writable by editors and admins. Draft-only photos load in admin from a pinned `free-exercise-db` commit.
+- [x] **Step 4:** Run. Expected: PASS.
+- [x] **Step 5:** Show Soloxiddin the launch list for approval. Commit.
+- [x] **Step 6:** Run `npm run seed` against development twice. Expected: 800+ inserted, then 0.
 
 ### Task 6: Sign-in and role guard
 
@@ -201,7 +204,7 @@ test('second run inserts nothing and keeps an edited Uzbek name')
 - `safeNextPath(value: string | null): string`
 - `npm run admin:create`, which promotes the already registered `FIRST_ADMIN_EMAIL`.
 
-- [ ] **Step 1:** Write failing tests.
+- [x] **Step 1:** Write failing tests.
 
 ```ts
 expect(safeNextPath('/admin')).toBe('/admin')
@@ -214,9 +217,9 @@ test('normal user gets 404 on /admin, /ru/admin and /en/admin')
 test('editor opens /admin')
 ```
 
-- [ ] **Step 2:** Run. Expected: FAIL.
-- [ ] **Step 3:** Implement email and password with confirmation, password reset, sign-out, and a Google button shown only when `NEXT_PUBLIC_GOOGLE_SIGNIN=true`. Browser tests create their own test users in the development project and remove only those.
-- [ ] **Step 4:** Run. Expected: PASS. Commit.
+- [x] **Step 2:** Run. Expected: FAIL.
+- [x] **Step 3:** Implement email and password with confirmation, password reset, sign-out, and a Google button shown only when `NEXT_PUBLIC_GOOGLE_SIGNIN=true`. Browser tests create their own test users in the development project and remove only those.
+- [x] **Step 4:** Run. Expected: PASS. Commit.
 
 ### Task 7: Admin exercises
 
@@ -229,7 +232,7 @@ test('editor opens /admin')
 - `saveTranslation(input: TranslationInput, expectedUpdatedAt: string | null): Promise<SaveResult>`
 - `type SaveResult = { ok: true; updatedAt: string } | { ok: false; reason: 'conflict' | 'incomplete' | 'forbidden' | 'invalid' }`
 
-- [ ] **Step 1:** Write failing tests.
+- [x] **Step 1:** Write failing tests.
 
 ```ts
 for (const v of ["qo'l", 'qo‘l', 'qo’l', 'QOʻL']) expect(searchKey(v)).toBe(searchKey('qoʻl'))
@@ -239,9 +242,9 @@ test('publishing an incomplete exercise returns incomplete')
 test('admin sees 800+ exercises, edits an Uzbek name, reloads and still sees it')
 ```
 
-- [ ] **Step 2:** Run. Expected: FAIL.
-- [ ] **Step 3:** Implement the sidebar shell, a paged table (50 rows) and an editor with tabs: Details, Muscles, Art (source, frame order, tempo, live loop) and uz/ru/en text. Failed saves keep what was typed and explain why. Port layout ideas from shadcn-admin (MIT) and record them in `ATTRIBUTION.md`. The live body-map preview arrives with `<MuscleMap>` in Phase 2; JSON/CSV import and image upload arrive in Phase 5.
-- [ ] **Step 4:** Run. Expected: PASS. Commit.
+- [x] **Step 2:** Run. Expected: FAIL.
+- [x] **Step 3:** Implement the sidebar shell, a paged table (50 rows) and an editor with tabs: Details, Muscles, Art (source, frame order, tempo, live loop) and uz/ru/en text. Failed saves keep what was typed and explain why. Port layout ideas from shadcn-admin (MIT) and record them in `ATTRIBUTION.md`. The live body-map preview arrives with `<MuscleMap>` in Phase 2; JSON/CSV import and image upload arrive in Phase 5.
+- [x] **Step 4:** Run. Expected: PASS. Commit.
 
 ### Task 8: Translations page
 
@@ -249,7 +252,7 @@ test('admin sees 800+ exercises, edits an Uzbek name, reloads and still sees it'
 
 **Interfaces:** Consumes `saveTranslation`, `listExercises`. Produces `translationStatus(t: ExerciseTranslation | null): 'missing' | 'incomplete' | 'needs-review' | 'reviewed'`.
 
-- [ ] **Step 1:** Write failing tests.
+- [x] **Step 1:** Write failing tests.
 
 ```ts
 expect(translationStatus(null)).toBe('missing')
@@ -260,7 +263,7 @@ expect(translationStatus({ ...full, review_status: 'reviewed' })).toBe('reviewed
 test('editor filters missing Uzbek, fills it, marks it reviewed, and it leaves the list')
 ```
 
-- [ ] **Step 2:** Run. Expected: FAIL.
-- [ ] **Step 3:** Implement the list with language and status filters, launch exercises shown by default, and progress such as "37 of 100 reviewed". English text sits beside the field being translated. The AI-translate button is Phase 5.
-- [ ] **Step 4:** Run lint, typecheck, test, build and test:e2e. Expected: all PASS.
-- [ ] **Step 5:** Finish the README: how to run, env vars, how to create the first admin. Commit, give the Phase 1 summary, and **stop for "next".**
+- [x] **Step 2:** Run. Expected: FAIL.
+- [x] **Step 3:** Implement the list with language and status filters, launch exercises shown by default, and progress such as "37 of 100 reviewed". English text sits beside the field being translated. The AI-translate button is Phase 5.
+- [x] **Step 4:** Run lint, typecheck, test, build and test:e2e. Expected: all PASS.
+- [x] **Step 5:** Finish the README: how to run, env vars, how to create the first admin. Commit, give the Phase 1 summary, and **stop for "next".**

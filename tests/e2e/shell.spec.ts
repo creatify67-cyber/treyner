@@ -1,0 +1,79 @@
+import { expect, test, type Page } from '@playwright/test'
+
+const html = (page: Page) => page.locator('html')
+
+test('switcher changes language and survives reload', async ({ page }) => {
+  await page.goto('/')
+  await expect(html(page)).toHaveAttribute('lang', 'uz')
+  await page.getByTestId('language-switcher').selectOption('ru')
+  await expect(page).toHaveURL(/\/ru$/)
+  await page.reload()
+  await expect(html(page)).toHaveAttribute('lang', 'ru')
+})
+
+test('switching back to Uzbek removes the prefix', async ({ page }) => {
+  await page.goto('/en')
+  await expect(html(page)).toHaveAttribute('lang', 'en')
+  await page.getByTestId('language-switcher').selectOption('uz')
+  await expect(html(page)).toHaveAttribute('lang', 'uz')
+  expect(new URL(page.url()).pathname).toBe('/')
+})
+
+test('dark mode survives reload', async ({ page }) => {
+  await page.goto('/')
+  await expect(html(page)).not.toHaveClass(/dark/)
+  await page.getByTestId('theme-toggle').selectOption('dark')
+  await expect(html(page)).toHaveClass(/dark/)
+  await page.reload()
+  await expect(html(page)).toHaveClass(/dark/)
+  await expect(page.getByTestId('theme-toggle')).toHaveValue('dark')
+})
+
+test('dark mode survives a language change', async ({ page }) => {
+  await page.goto('/')
+  await page.getByTestId('theme-toggle').selectOption('dark')
+  await page.getByTestId('language-switcher').selectOption('en')
+  await expect(html(page)).toHaveAttribute('lang', 'en')
+  await expect(html(page)).toHaveClass(/dark/)
+})
+
+test('system theme follows the device', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+  await expect(html(page)).toHaveClass(/dark/)
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(html(page)).not.toHaveClass(/dark/)
+})
+
+test('unknown page is a 404 in the current language', async ({ page }) => {
+  const response = await page.goto('/ru/no-such-page')
+  expect(response?.status()).toBe(404)
+  await expect(html(page)).toHaveAttribute('lang', 'ru')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Страница не найдена')
+})
+
+for (const path of ['/', '/ru', '/en']) {
+  test(`${path} fits a 360 px screen`, async ({ page }) => {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+  })
+}
+
+for (const [browser, expected] of [['ru-RU', 'ru'], ['de-DE', 'uz']]) {
+  test(`first visit from a ${browser} browser opens in ${expected}`, async ({ browser: b }) => {
+    const context = await b.newContext({ locale: browser })
+    const page = await context.newPage()
+    await page.goto('/')
+    await expect(html(page)).toHaveAttribute('lang', expected)
+    await context.close()
+  })
+}
+
+test('credits page shows the link RepDB requires', async ({ page }) => {
+  await page.goto('/ru')
+  await page.getByRole('link', { name: 'Благодарности' }).click()
+  await expect(page).toHaveURL(/\/ru\/credits$/)
+  const link = page.getByRole('link', { name: 'Exercise data by RepDB (repdb.co)' })
+  await expect(link).toHaveAttribute('href', 'https://repdb.co')
+})
