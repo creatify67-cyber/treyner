@@ -18,7 +18,7 @@ Open http://localhost:3000. The app opens without any keys, but signing in and t
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local` and fill it in. `.env.local` is never committed.
+Run `npm run keys` and paste each value when asked, or copy `.env.example` to `.env.local` and fill it in. `.env.local` is never committed.
 
 | Variable | Where to find it | Used by |
 |---|---|---|

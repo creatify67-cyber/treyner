@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "repdb:fetch": "node scripts/fetch-repdb.ts",
+    "keys": "bash scripts/set-keys.sh",
     "seed": "node --env-file=.env.local scripts/seed-exercises.ts",
     "admin:create": "node --env-file=.env.local scripts/make-first-admin.ts"
   },
