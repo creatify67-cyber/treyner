@@ -16,6 +16,14 @@ npm run dev
 
 Open http://localhost:3000. No environment variables are needed yet; `.env.example` lists the ones Phase 1 uses.
 
+## Load the exercises
+
+1. Copy `.env.example` to `.env.local` and fill in the Supabase values.
+2. Run `npm run repdb:fetch` to download the pictures. They stay out of git.
+3. Run `npm run seed`. It is safe to run again: it never changes exercises that are already there.
+
+Database files in `supabase/migrations` are applied in order in the Supabase SQL editor.
+
 ## Checks
 
 | Command | What it does |

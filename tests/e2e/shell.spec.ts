@@ -69,3 +69,11 @@ for (const [browser, expected] of [['ru-RU', 'ru'], ['de-DE', 'uz']]) {
     await context.close()
   })
 }
+
+test('credits page shows the link RepDB requires', async ({ page }) => {
+  await page.goto('/ru')
+  await page.getByRole('link', { name: 'Благодарности' }).click()
+  await expect(page).toHaveURL(/\/ru\/credits$/)
+  const link = page.getByRole('link', { name: 'Exercise data by RepDB (repdb.co)' })
+  await expect(link).toHaveAttribute('href', 'https://repdb.co')
+})

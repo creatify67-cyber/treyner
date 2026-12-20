@@ -1,0 +1,35 @@
+[
+  "push-up", "knee-push-ups", "wall-push-ups", "wide-grip-push-ups", "close-grip-push-ups",
+  "diamond-push-ups", "spiderman-push-up", "archer-push-ups", "plyo-push-up",
+
+  "bicycle-crunch", "bird-dog", "cross-body-crunch", "crunches", "dead-bug", "flutter-kicks",
+  "heel-touches", "high-plank", "hollow-body-hold", "lying-leg-raise", "mountain-climbers",
+  "plank", "plank-knee-tuck", "reverse-crunches", "reverse-plank", "russian-twist",
+  "scissor-kicks", "side-plank", "side-plank-leg-lift", "sit-ups", "v-ups",
+
+  "bodyweight-reverse-lunge", "bodyweight-squat", "cossack-squat", "fire-hydrant", "frog-pump",
+  "glute-bridge", "glute-kickback", "jump-squat", "lunge", "side-lunge",
+  "single-leg-glute-bridge", "skater-jump", "split-squat", "squat-pulse", "wall-sit",
+  "walking-lunge", "plyo-lunge", "standing-hip-abduction",
+  "bodyweight-calf-raise", "single-leg-calf-raise",
+
+  "bodyweight-good-morning", "superman", "pike-push-ups", "downward-dog-to-plank",
+  "inchworm", "jumping-jacks", "bear-crawl", "crab-dips",
+
+  "worlds-greatest-stretch", "childs-pose", "cobra-stretch", "downward-dog",
+  "kneeling-hip-flexor-stretch", "seated-forward-fold", "standing-quad-stretch",
+  "standing-calf-stretch", "cross-body-shoulder-stretch", "overhead-triceps-stretch",
+  "supine-spinal-twist", "neck-side-stretch",
+
+  "db-goblet-squat", "dumbbell-romanian-deadlift", "dumbbell-split-squat", "bent-over-db-row",
+  "renegade-row", "dumbbell-floor-press", "dumbbell-shoulder-press", "arnold-press",
+  "lateral-raise", "bicep-curl", "hammer-curl", "overhead-tricep-extension", "tricep-kickback",
+  "rear-delt-fly", "dumbbell-calf-raise",
+
+  "dead-hang", "negative-pull-ups", "pull-up", "chin-ups", "scapular-pull-ups",
+  "hanging-knee-raise",
+
+  "banded-standing-row", "band-pull-apart", "banded-overhead-press", "banded-push-up",
+  "banded-glute-bridge", "banded-lateral-walk", "banded-squat", "banded-clamshell",
+  "banded-good-morning"
+]

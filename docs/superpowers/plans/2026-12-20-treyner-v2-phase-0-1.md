@@ -172,7 +172,7 @@ test('admin cannot delete from audit_log')
 - `seedExercises(db: SeedDb, items: ImportedExercise[]): Promise<{ inserted: number; skipped: number }>`
 - `launch-exercises.json`: about 100 slugs, approved by Soloxiddin.
 
-- [ ] **Step 1:** Write failing tests.
+- [x] **Step 1:** Write failing tests.
 
 ```ts
 expect(normalizeName('Push-Ups')).toBe(normalizeName('push up'))
@@ -188,9 +188,9 @@ test('validateImport reports a launch move with one frame, but accepts a one-fra
 test('second run inserts nothing and keeps an edited Uzbek name')
 ```
 
-- [ ] **Step 2:** Run. Expected: FAIL.
-- [ ] **Step 3:** Implement. Existing `(source, source_id)` pairs are skipped. `npm run repdb:fetch` downloads the free ZIP and extracts only `free.json` and `images/flat/`. The seed script uploads frames to the `exercise-art` bucket: readable by address, not listable, writable by editors and admins. Draft-only photos load in admin from a pinned `free-exercise-db` commit.
-- [ ] **Step 4:** Run. Expected: PASS.
+- [x] **Step 2:** Run. Expected: FAIL.
+- [x] **Step 3:** Implement. Existing `(source, source_id)` pairs are skipped. `npm run repdb:fetch` downloads the free ZIP and extracts only `free.json` and `images/flat/`. The seed script uploads frames to the `exercise-art` bucket: readable by address, not listable, writable by editors and admins. Draft-only photos load in admin from a pinned `free-exercise-db` commit.
+- [x] **Step 4:** Run. Expected: PASS.
 - [ ] **Step 5:** Show Soloxiddin the launch list for approval. Commit.
 - [ ] **Step 6:** Run `npm run seed` against development twice. Expected: 800+ inserted, then 0.
 

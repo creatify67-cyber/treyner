@@ -3,5 +3,6 @@
   "Home": { "title": "Bosh sahifa" },
   "Language": { "label": "Til" },
   "Theme": { "label": "Mavzu", "system": "Qurilmadagidek", "light": "Yorugʻ", "dark": "Qorongʻi" },
-  "NotFound": { "title": "Sahifa topilmadi", "home": "Bosh sahifaga qaytish" }
+  "NotFound": { "title": "Sahifa topilmadi", "home": "Bosh sahifaga qaytish" },
+  "Credits": { "title": "Minnatdorchilik", "art": "Mashq rasmlari va maʼlumotlari", "data": "Qoʻshimcha mashqlar", "home": "Bosh sahifaga qaytish" }
 }

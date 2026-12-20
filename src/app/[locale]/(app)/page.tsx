@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { Link } from '@/i18n/navigation'
 
 export default function HomePage() {
   const t = useTranslations()
@@ -13,6 +14,9 @@ export default function HomePage() {
         <LanguageSwitcher />
         <ThemeToggle />
       </div>
+      <Link href="/credits" className="text-sm text-muted-foreground underline underline-offset-4">
+        {t('Credits.title')}
+      </Link>
     </main>
   )
 }

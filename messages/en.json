@@ -3,5 +3,6 @@
   "Home": { "title": "Home" },
   "Language": { "label": "Language" },
   "Theme": { "label": "Theme", "system": "Match device", "light": "Light", "dark": "Dark" },
-  "NotFound": { "title": "Page not found", "home": "Back to home" }
+  "NotFound": { "title": "Page not found", "home": "Back to home" },
+  "Credits": { "title": "Credits", "art": "Exercise pictures and data", "data": "Extra exercises", "home": "Back to home" }
 }
