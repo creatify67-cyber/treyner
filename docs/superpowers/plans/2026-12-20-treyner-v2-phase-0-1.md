@@ -105,7 +105,7 @@ test('switcher changes language and survives reload', async ({ page }) => {
 **Files:** Modify `README.md`, `.env.example`.
 
 - [ ] **Step 1:** Soloxiddin creates or signs in to GitHub, Supabase and Vercel, makes a private repo and a development Supabase project, and puts keys in `.env.local` and Vercel. Claude never handles the passwords or keys.
-- [ ] **Step 2:** Set `.env.example` names: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `FIRST_ADMIN_EMAIL`, `NEXT_PUBLIC_GOOGLE_SIGNIN`.
+- [x] **Step 2:** Set `.env.example` names: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `FIRST_ADMIN_EMAIL`, `NEXT_PUBLIC_GOOGLE_SIGNIN`.
 - [ ] **Step 3:** With Soloxiddin's OK, push and connect the repo to Vercel. Expected: CI is green, and the live URL opens in all three languages.
 - [ ] **Step 4:** Phase 0 summary. **Stop for "next".**
 
