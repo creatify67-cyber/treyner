@@ -20,7 +20,10 @@ const entry = (id: string): RepDbExercise => ({
   images: { flat: ['start', 'peak'] },
   met: 3.5,
 })
-const items = mergeSources(['one', 'two', 'three'].map(entry), [], {})
+const items = mergeSources(['one', 'two', 'three'].map(entry), [], {}).map((item) => ({
+  ...item,
+  forLaunch: item.slug === 'one',
+}))
 
 beforeAll(async () => {
   t = await createTestDb()
@@ -68,6 +71,11 @@ test('imports drafts with English text, and a second run keeps an editor’s cha
     { language: 'uz', name: 'Bir' },
     { language: 'en', name: 'Edited' },
   ])
+})
+
+test('marks the launch set', async () => {
+  const { rows } = await t.admin.query('select source_id from exercises where for_launch')
+  expect(rows).toEqual([{ source_id: 'one' }])
 })
 
 test('only our scripts can run the import', async () => {

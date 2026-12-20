@@ -12,10 +12,12 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "repdb:fetch": "node scripts/fetch-repdb.ts",
-    "seed": "node --env-file=.env.local scripts/seed-exercises.ts"
+    "seed": "node --env-file=.env.local scripts/seed-exercises.ts",
+    "admin:create": "node --env-file=.env.local scripts/make-first-admin.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",

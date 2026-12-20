@@ -1,4 +1,6 @@
 import { useTranslations } from 'next-intl'
+import { Suspense } from 'react'
+import { AccountLinks } from '@/components/auth/account-links'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Link } from '@/i18n/navigation'
@@ -14,6 +16,9 @@ export default function HomePage() {
         <LanguageSwitcher />
         <ThemeToggle />
       </div>
+      <Suspense fallback={<div className="min-h-11" />}>
+        <AccountLinks />
+      </Suspense>
       <Link href="/credits" className="text-sm text-muted-foreground underline underline-offset-4">
         {t('Credits.title')}
       </Link>

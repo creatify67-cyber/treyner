@@ -39,6 +39,9 @@ export function toEquipment(...items: (string | null | undefined)[]): string[] {
   return [...new Set(needed.map((item) => equipmentNames[item] ?? toSlug(item)))]
 }
 
+export const toCategory = (category: string) =>
+  category === 'olympic weightlifting' ? 'olympic' : toSlug(category)
+
 const muscleNames: Record<string, Muscle> = {
   // RepDB
   gluteus_maximus: 'glutes',

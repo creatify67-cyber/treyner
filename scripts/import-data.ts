@@ -15,5 +15,5 @@ export function loadImport() {
   )
   const problems = validateImport(items, launch)
   if (problems.length > 0) throw new Error(`The import has problems:\n- ${problems.join('\n- ')}`)
-  return { items, launch }
+  return { items: items.map((item) => ({ ...item, forLaunch: launch.includes(item.slug) })), launch }
 }

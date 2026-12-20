@@ -1,0 +1,24 @@
+import 'server-only'
+import { createServerClient } from '@supabase/ssr'
+import { cookies } from 'next/headers'
+import { supabaseConfig } from './config'
+
+/** Acts as the person making this request, so the database rules apply to them. */
+export async function createServerSupabase() {
+  const config = supabaseConfig()
+  if (!config) throw new Error('Supabase keys are missing. See .env.example.')
+  const store = await cookies()
+
+  return createServerClient(config.url, config.key, {
+    cookies: {
+      getAll: () => store.getAll(),
+      setAll(list) {
+        try {
+          for (const { name, value, options } of list) store.set(name, value, options)
+        } catch {
+          // Pages cannot set cookies. The proxy has already refreshed the session.
+        }
+      },
+    },
+  })
+}

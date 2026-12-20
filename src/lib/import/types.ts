@@ -47,6 +47,8 @@ export type ImportedExercise = {
   artSource: ArtSource | null
   artFrames: string[]
   status: 'draft'
+  /** Part of the first public set. Set from data/launch-exercises.json. */
+  forLaunch?: boolean
   en: { name: string; instructions: string[]; cues: string[] }
 }
 

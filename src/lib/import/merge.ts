@@ -1,4 +1,4 @@
-import { normalizeName, toEquipment, toLevel, toMuscles, toSlug } from './normalize.ts'
+import { normalizeName, toCategory, toEquipment, toLevel, toMuscles, toSlug } from './normalize.ts'
 import type { FreeDbExercise, ImportedExercise, RepDbExercise } from './types.ts'
 
 function fromRepDb(exercise: RepDbExercise, twin?: FreeDbExercise): ImportedExercise {
@@ -9,7 +9,7 @@ function fromRepDb(exercise: RepDbExercise, twin?: FreeDbExercise): ImportedExer
     slug: exercise.id,
     source: 'repdb',
     sourceId: exercise.id,
-    category: toSlug(exercise.category),
+    category: toCategory(exercise.category),
     level: toLevel(exercise.difficulty),
     equipment: toEquipment(exercise.equipment, ...(exercise.additional_required_equipment ?? [])),
     primaryMuscles: primary,
@@ -34,7 +34,7 @@ function fromFreeDb(exercise: FreeDbExercise): ImportedExercise {
     slug: toSlug(exercise.id),
     source: 'free-exercise-db',
     sourceId: exercise.id,
-    category: toSlug(exercise.category),
+    category: toCategory(exercise.category),
     level: toLevel(exercise.level),
     equipment: toEquipment(exercise.equipment),
     primaryMuscles: primary,
