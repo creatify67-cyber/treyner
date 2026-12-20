@@ -121,13 +121,46 @@
     "unpublish": "Eʼlondan olish",
     "publishHelp": "Eʼlon qilish uchun rasm va uchala tilda tekshirilgan matn kerak.",
     "unpublishWarning": "Bu mashq eʼlon qilingan. Qoralama saqlansa, u eʼlondan olinadi.",
-    "fillAll": "Tekshirildi deb belgilash uchun nom, 3 ta koʻrsatma, xato va nafas maydonlarini toʻldiring."
+    "fillAll": "Tekshirildi deb belgilash uchun nom, 3 ta koʻrsatma, xato va nafas maydonlarini toʻldiring.",
+    "workouts": "Mashgʻulotlar",
+    "newWorkout": "Yangi mashgʻulot",
+    "slug": "Manzil",
+    "slugHint": "Lotin harflari, raqamlar va chiziqcha. Sahifa manzilida koʻrinadi.",
+    "goal": "Maqsad",
+    "bodyArea": "Tana qismi",
+    "create": "Yaratish",
+    "findExercise": "Mashq qidirish",
+    "nothingFound": "Hech narsa topilmadi.",
+    "add": "Qoʻshish: {name}",
+    "moveUp": "Yuqoriga: {name}",
+    "moveDown": "Pastga: {name}",
+    "remove": "Olib tashlash: {name}",
+    "countBy": "Hisob: {name}",
+    "byReps": "Takror",
+    "bySeconds": "Soniya",
+    "howMany": "Soni: {name}",
+    "restFor": "Dam olish (s): {name}",
+    "noItems": "Hali mashq yoʻq. Yuqorida qidirib qoʻshing.",
+    "totalTime": "Taxminan {minutes} daqiqa",
+    "title": "Sarlavha",
+    "description": "Tavsif",
+    "workoutPublishHelp": "Eʼlon qilish uchun kamida bitta mashq, hamma mashqlar eʼlon qilingan va uchala tilda tekshirilgan matn kerak.",
+    "workoutUnpublishWarning": "Bu mashgʻulot eʼlon qilingan. Qoralama saqlansa, u saytdan olinadi.",
+    "workoutCount": "{count, plural, =0 {Mashgʻulot yoʻq} other {# ta mashgʻulot}}",
+    "exerciseCount": "{count, plural, other {# ta mashq}}",
+    "noTitle": "Sarlavhasiz",
+    "addButton": "Qoʻshish",
+    "workoutDetails": "Asosiy",
+    "countByShort": "Hisob",
+    "howManyShort": "Soni",
+    "restShort": "Dam olish (s)"
   },
   "SaveProblem": {
     "conflict": "Siz ochganingizdan keyin bu yozuvni boshqa kishi saqlagan. Matningizni nusxalab oling va sahifani yangilang.",
     "incomplete": "Eʼlon qilish yoki tasdiqlash uchun maʼlumot yetarli emas.",
     "forbidden": "Bunga ruxsatingiz yoʻq. Qaytadan kirib koʻring.",
-    "invalid": "Saqlanmadi. Maydonlarni tekshirib, qayta urinib koʻring."
+    "invalid": "Saqlanmadi. Maydonlarni tekshirib, qayta urinib koʻring.",
+    "taken": "Bu manzil boshqa mashgʻulotda band."
   },
   "Muscle": {
     "neck": "Boʻyin",
@@ -204,5 +237,17 @@
   "MuscleMap": {
     "main": "Asosiy mushaklar: {list}.",
     "helpers": "Yordamchi mushaklar: {list}."
+  },
+  "Goal": {
+    "build-muscle": "Mushak oʻstirish",
+    "lose-weight": "Vazn tashlash",
+    "stay-fit": "Shaklni saqlash",
+    "mobility": "Harakatchanlik"
+  },
+  "BodyArea": {
+    "full-body": "Butun tana",
+    "upper": "Tananing yuqorisi",
+    "lower": "Tananing pasti",
+    "core": "Qorin va bel"
   }
 }

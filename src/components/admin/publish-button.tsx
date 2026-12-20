@@ -4,11 +4,19 @@ import { useTranslations } from 'next-intl'
 import { useState, useTransition } from 'react'
 import { Button } from '@/components/ui/button'
 import { setPublished } from '@/lib/exercises/actions'
-import type { SaveProblem } from '@/lib/exercises/types'
+import type { SaveProblem, SaveResult } from '@/lib/exercises/types'
 
-type Props = { id: string; published: boolean; ready: boolean }
+type Props = {
+  id: string
+  published: boolean
+  ready: boolean
+  /** Exercises by default. */
+  action?: (id: string, published: boolean) => Promise<SaveResult>
+  /** What publishing still needs. */
+  help?: string
+}
 
-export function PublishButton({ id, published, ready }: Props) {
+export function PublishButton({ id, published, ready, action = setPublished, help }: Props) {
   const t = useTranslations('Admin')
   const problem = useTranslations('SaveProblem')
   const [failed, setFailed] = useState<SaveProblem | null>(null)
@@ -23,7 +31,7 @@ export function PublishButton({ id, published, ready }: Props) {
         disabled={pending || (!published && !ready)}
         onClick={() =>
           start(async () => {
-            const result = await setPublished(id, !published).catch(() => ({ ok: false, reason: 'invalid' }) as const)
+            const result = await action(id, !published).catch(() => ({ ok: false, reason: 'invalid' }) as const)
             start(() => setFailed(result.ok ? null : result.reason))
           })
         }
@@ -35,7 +43,7 @@ export function PublishButton({ id, published, ready }: Props) {
           {problem(failed)}
         </p>
       ) : (
-        !published && !ready && <p className="text-muted-foreground">{t('publishHelp')}</p>
+        !published && !ready && <p className="text-muted-foreground">{help ?? t('publishHelp')}</p>
       )}
     </div>
   )

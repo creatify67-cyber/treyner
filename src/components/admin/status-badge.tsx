@@ -7,10 +7,10 @@ const good = 'bg-primary text-primary-foreground'
 const waiting = 'bg-muted text-foreground'
 const missing = 'border text-muted-foreground'
 
-export function StatusBadge({ status }: { status: ContentStatus }) {
+export function StatusBadge({ status, testId = 'exercise-status' }: { status: ContentStatus; testId?: string }) {
   const t = useTranslations('Admin')
   return (
-    <span data-testid="exercise-status" className={`${base} ${status === 'published' ? good : waiting}`}>
+    <span data-testid={testId} className={`${base} ${status === 'published' ? good : waiting}`}>
       {t(status)}
     </span>
   )

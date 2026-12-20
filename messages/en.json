@@ -121,13 +121,46 @@
     "unpublish": "Unpublish",
     "publishHelp": "Publishing needs art and reviewed text in all three languages.",
     "unpublishWarning": "This exercise is published. Saving a draft takes it offline.",
-    "fillAll": "To mark it reviewed, fill in the name, 3 cues, the mistake and the breathing."
+    "fillAll": "To mark it reviewed, fill in the name, 3 cues, the mistake and the breathing.",
+    "workouts": "Workouts",
+    "newWorkout": "New workout",
+    "slug": "Address",
+    "slugHint": "Letters, numbers and dashes. Shown in the page address.",
+    "goal": "Goal",
+    "bodyArea": "Body area",
+    "create": "Create",
+    "findExercise": "Find an exercise",
+    "nothingFound": "Nothing found.",
+    "add": "Add: {name}",
+    "moveUp": "Move up: {name}",
+    "moveDown": "Move down: {name}",
+    "remove": "Remove: {name}",
+    "countBy": "Count by: {name}",
+    "byReps": "Reps",
+    "bySeconds": "Seconds",
+    "howMany": "How many: {name}",
+    "restFor": "Rest (s): {name}",
+    "noItems": "No exercises yet. Find one above to add it.",
+    "totalTime": "About {minutes} min",
+    "title": "Title",
+    "description": "Description",
+    "workoutPublishHelp": "Publishing needs at least one exercise, every exercise published, and reviewed text in all three languages.",
+    "workoutUnpublishWarning": "This workout is published. Saving a draft takes it offline.",
+    "workoutCount": "{count, plural, =0 {No workouts yet} one {# workout} other {# workouts}}",
+    "exerciseCount": "{count, plural, one {# exercise} other {# exercises}}",
+    "noTitle": "No title",
+    "addButton": "Add",
+    "workoutDetails": "Details",
+    "countByShort": "Count by",
+    "howManyShort": "How many",
+    "restShort": "Rest (s)"
   },
   "SaveProblem": {
     "conflict": "Someone saved this after you opened it. Copy your text, then reload the page.",
     "incomplete": "Something is still missing for publishing or review.",
     "forbidden": "You are not allowed to do this. Try signing in again.",
-    "invalid": "Not saved. Check the fields and try again."
+    "invalid": "Not saved. Check the fields and try again.",
+    "taken": "Another workout already uses this address."
   },
   "Muscle": {
     "neck": "Neck",
@@ -204,5 +237,17 @@
   "MuscleMap": {
     "main": "Main muscles: {list}.",
     "helpers": "Helper muscles: {list}."
+  },
+  "Goal": {
+    "build-muscle": "Build muscle",
+    "lose-weight": "Lose weight",
+    "stay-fit": "Stay fit",
+    "mobility": "Mobility"
+  },
+  "BodyArea": {
+    "full-body": "Full body",
+    "upper": "Upper body",
+    "lower": "Lower body",
+    "core": "Core"
   }
 }

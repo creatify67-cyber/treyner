@@ -18,6 +18,8 @@ describe('saveProblem', () => {
     [{ code: '23514', message: 'violates check constraint "reviewed_text_is_complete"' }, 'incomplete'],
     [{ code: '23514', message: 'violates check constraint "exercises_met_check"' }, 'invalid'],
     [{ code: '23505', message: 'duplicate key' }, 'conflict'],
+    [{ code: '23514', message: 'workout_incomplete' }, 'incomplete'],
+    [{ code: '23505', message: 'duplicate key value violates unique constraint "workouts_slug_key"' }, 'taken'],
     [{ code: '42501', message: 'row-level security' }, 'forbidden'],
     [{ code: 'XX000', message: 'boom' }, 'invalid'],
   ])('%j is %s', (error, reason) => expect(saveProblem(error)).toBe(reason))

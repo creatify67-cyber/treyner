@@ -81,3 +81,30 @@ export async function makeExercise(): Promise<TestExercise> {
 export async function removeExercise(exercise?: TestExercise) {
   if (exercise) await service().from('exercises').delete().eq('id', exercise.id)
 }
+
+/** A published exercise with reviewed text in all three languages. Its name is the same in each. */
+export async function makePublishedExercise(over: { tempo?: object; primary_muscles?: string[] } = {}): Promise<TestExercise> {
+  const exercise = await makeExercise()
+  const db = service()
+  for (const language of ['uz', 'ru']) {
+    const text = await db.from('exercise_translations').insert({
+      exercise_id: exercise.id,
+      language,
+      name: exercise.name,
+      cues: ['One', 'Two', 'Three'],
+      common_mistake: 'Mistake',
+      breathing_cue: 'Breathe',
+      phase_labels: ['Down', 'Hold', 'Up'],
+      review_status: 'reviewed',
+    })
+    if (text.error) throw text.error
+  }
+  const published = await db.from('exercises').update({ status: 'published', ...over }).eq('id', exercise.id)
+  if (published.error) throw published.error
+  return exercise
+}
+
+/** Removes only the workout this run made. Run it before removing the workout's exercises. */
+export async function removeWorkout(slug?: string) {
+  if (slug) await service().from('workouts').delete().eq('slug', slug)
+}
