@@ -23,7 +23,8 @@
     "title": "Credits",
     "art": "Exercise pictures and data",
     "data": "Extra exercises",
-    "home": "Back to home"
+    "home": "Back to home",
+    "muscleMap": "Muscle map"
   },
   "Account": {
     "signIn": "Sign in",
@@ -199,5 +200,9 @@
     "uz": "Uzbek",
     "ru": "Russian",
     "en": "English"
+  },
+  "MuscleMap": {
+    "main": "Main muscles: {list}.",
+    "helpers": "Helper muscles: {list}."
   }
 }

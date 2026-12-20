@@ -23,7 +23,8 @@
     "title": "Minnatdorchilik",
     "art": "Mashq rasmlari va maʼlumotlari",
     "data": "Qoʻshimcha mashqlar",
-    "home": "Bosh sahifaga qaytish"
+    "home": "Bosh sahifaga qaytish",
+    "muscleMap": "Mushaklar xaritasi"
   },
   "Account": {
     "signIn": "Kirish",
@@ -199,5 +200,9 @@
     "uz": "Oʻzbekcha",
     "ru": "Ruscha",
     "en": "Inglizcha"
+  },
+  "MuscleMap": {
+    "main": "Asosiy mushaklar: {list}.",
+    "helpers": "Yordamchi mushaklar: {list}."
   }
 }
