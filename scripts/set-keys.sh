@@ -31,4 +31,11 @@ echo "Paste each value and press Enter. It stays hidden. Press Enter alone to sk
 ask NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY 'sb_publishable_?*' '1 of 3: publishable key (starts with sb_publishable_)'
 ask SUPABASE_SECRET_KEY 'sb_secret_?*' '2 of 3: secret key (starts with sb_secret_)'
 ask FIRST_ADMIN_EMAIL '?*@?*.?*' '3 of 3: the email you will sign in with'
-echo "Done. Go back to the chat and say: saved"
+
+# Says what the file holds now, so a skipped value is never mistaken for a saved one.
+missing=""
+for name in NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY SUPABASE_SECRET_KEY FIRST_ADMIN_EMAIL; do
+  if grep -q "^$name=." "$file"; then echo "saved:   $name"; else echo "MISSING: $name"; missing=1; fi
+done
+if [ -n "$missing" ]; then echo "NOT FINISHED. Run this again and paste the missing ones."; exit 1; fi
+echo "ALL SAVED. Go back to the chat."
