@@ -159,7 +159,7 @@ test('admin cannot delete from audit_log')
 - [x] **Step 3:** Run `npm test -- tests/db`. Expected: FAIL.
 - [x] **Step 4:** Write the migrations with explicit grants.
 - [x] **Step 5:** Run again. Expected: PASS. Commit.
-- [ ] **Step 6:** Apply to the development Supabase project with Soloxiddin's OK, and run Supabase's security advisor. Expected: no errors.
+- [x] **Step 6:** Apply to the development Supabase project with Soloxiddin's OK, and run Supabase's security advisor. Expected: no errors.
 
 ### Task 5: Exercise import
 
