@@ -84,6 +84,7 @@ export default async function TranslationsPage({ searchParams }: PageProps<'/[lo
           <li key={row.id} className="border-b">
             <Link
               href={{ pathname: `/admin/exercises/${row.id}`, query: { tab: language } }}
+              prefetch={false}
               className="flex items-center gap-3 py-2 hover:bg-muted"
             >
               <Thumbnail source={row.art_source} frames={row.art_frames} />

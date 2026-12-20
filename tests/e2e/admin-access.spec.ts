@@ -61,6 +61,32 @@ test.describe('with accounts', () => {
     }
   })
 
+  test('switching accounts by clicking never shows the previous account', async ({ page }) => {
+    // Next.js keeps recent pages hidden in memory, so only what is on screen counts.
+    const shown = (text: string) => page.getByText(text).filter({ visible: true })
+    await signIn(page, editor, '/en')
+    await page.getByRole('link', { name: 'Admin' }).click()
+    await expect(page.getByTestId('admin-menu')).toBeVisible()
+    await page.getByRole('link', { name: 'Back to the app' }).click()
+    const home = page.getByRole('main').filter({ has: page.getByRole('heading', { name: 'Home' }) })
+    await expect(home.getByText(editor.email)).toBeVisible()
+    await home.getByRole('button', { name: 'Sign out' }).click()
+    await home.getByRole('link', { name: 'Sign in' }).click()
+    await page.getByLabel('Email').fill(user.email)
+    await page.getByLabel('Password').fill(user.password)
+    await page.getByRole('button', { name: 'Sign in' }).click()
+    await expect(home.getByText(user.email)).toBeVisible()
+    await expect(shown(editor.email)).toHaveCount(0)
+    await expect(page.getByRole('link', { name: 'Admin' })).toHaveCount(0)
+    // Nothing from the editor's visit may come back, not even through the Back button.
+    for (let step = 0; step < 4; step += 1) {
+      await page.goBack()
+      await expect(shown(editor.email)).toHaveCount(0)
+      await expect(page.getByTestId('admin-menu').filter({ visible: true })).toHaveCount(0)
+    }
+    expect(await page.locator('body').innerHTML()).not.toContain(editor.email)
+  })
+
   test('editor opens /admin, then signs out', async ({ page }) => {
     await signIn(page, editor)
     await expect(page).toHaveURL(/\/admin/)

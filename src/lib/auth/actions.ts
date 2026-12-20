@@ -11,6 +11,8 @@ import { safeNextPath } from './safe-next-path'
 
 export type AuthState =
   | { status: 'idle' }
+  /** Signed in or out: the page reloads so nothing from another account stays in memory. */
+  | { status: 'done'; next: string }
   | { status: 'sent'; email: string }
   | { status: 'problem'; problem: AuthProblem; email: string }
 
@@ -37,7 +39,7 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
   const supabase = await createServerSupabase()
   const { error } = await supabase.auth.signInWithPassword({ email, password })
   if (error) return { status: 'problem', problem: authProblem(error), email }
-  redirect(next)
+  return { status: 'done', next }
 }
 
 export async function signUp(_: AuthState, form: FormData): Promise<AuthState> {
@@ -50,7 +52,7 @@ export async function signUp(_: AuthState, form: FormData): Promise<AuthState> {
     options: { emailRedirectTo: await callbackUrl(next) },
   })
   if (error) return { status: 'problem', problem: authProblem(error), email }
-  if (data.session) redirect(next)
+  if (data.session) return { status: 'done', next }
   // The same answer whether or not the address already has an account.
   return { status: 'sent', email }
 }
@@ -71,7 +73,7 @@ export async function setNewPassword(_: AuthState, form: FormData): Promise<Auth
   const supabase = await createServerSupabase()
   const { error } = await supabase.auth.updateUser({ password })
   if (error) return { status: 'problem', problem: authProblem(error), email: '' }
-  redirect(getPathname({ href: '/', locale }))
+  return { status: 'done', next: getPathname({ href: '/', locale }) }
 }
 
 export async function signInWithGoogle(form: FormData) {
@@ -84,9 +86,10 @@ export async function signInWithGoogle(form: FormData) {
   redirect(error ? getPathname({ href: '/sign-in', locale }) : data.url)
 }
 
-export async function signOut(form: FormData) {
+/** Returns the home page, which the browser then loads afresh. */
+export async function signOut(form: FormData): Promise<string> {
   const { locale } = readForm(form)
   const supabase = await createServerSupabase()
   await supabase.auth.signOut({ scope: 'local' })
-  redirect(getPathname({ href: '/', locale }))
+  return getPathname({ href: '/', locale })
 }

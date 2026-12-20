@@ -64,6 +64,18 @@ test('admin sees 800+ exercises, edits an Uzbek name, reloads and still sees it'
   await expect(page.getByText('Qoʻl sinovi').first()).toBeVisible()
 })
 
+test('the list does not load every exercise in the background', async ({ page }) => {
+  const loads: string[] = []
+  page.on('request', (request) => {
+    if (/\/admin\/exercises\/[0-9a-f-]{36}/.test(request.url())) loads.push(request.url())
+  })
+  await signIn(page, admin, '/en/admin')
+  await expect(page.getByRole('row')).toHaveCount(51)
+  await page.mouse.wheel(0, 4000)
+  await page.waitForTimeout(1500)
+  expect(loads).toEqual([])
+})
+
 test('a save after someone else saved is refused and keeps what was typed', async ({ page }) => {
   await signIn(page, admin, `/en/admin/exercises/${exercise.id}?tab=en`)
   await panel(page).getByLabel('Name', { exact: true }).fill('My version')

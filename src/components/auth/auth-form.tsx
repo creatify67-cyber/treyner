@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
-import { useActionState } from 'react'
+import { useActionState, useEffect } from 'react'
 import { TextField } from '@/components/text-field'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
@@ -36,6 +36,10 @@ export function AuthForm({ kind, google = false }: { kind: keyof typeof kinds; g
   const params = useSearchParams()
   const { action, title, submit, email, password } = kinds[kind]
   const [state, run, pending] = useActionState(action, idle)
+
+  useEffect(() => {
+    if (state.status === 'done') window.location.replace(state.next)
+  }, [state])
 
   const next = params.get('next') ?? ''
   const keepNext = next ? { next } : undefined
@@ -91,8 +95,8 @@ export function AuthForm({ kind, google = false }: { kind: keyof typeof kinds; g
             required
           />
         )}
-        <Button type="submit" disabled={pending} className="h-11 text-base">
-          {pending ? t('wait') : t(submit)}
+        <Button type="submit" disabled={pending || state.status === 'done'} className="h-11 text-base">
+          {pending || state.status === 'done' ? t('wait') : t(submit)}
         </Button>
       </form>
       {google && (

@@ -97,7 +97,11 @@ export default async function ExercisesPage({ searchParams }: PageProps<'/[local
               {rows.map((row) => (
                 <tr key={row.id} className="border-b">
                   <td className="py-2 pr-4">
-                    <Link href={`/admin/exercises/${row.id}`} className="flex items-center gap-3 hover:underline">
+                    <Link
+                      href={`/admin/exercises/${row.id}`}
+                      // 50 rows would each load a whole editor in the background.
+                      prefetch={false}
+                      className="flex items-center gap-3 hover:underline">
                       <Thumbnail source={row.art_source} frames={row.art_frames} />
                       <span>
                         <span className="block font-medium">{row[`name_${locale}`] ?? row.name_en ?? row.slug}</span>
