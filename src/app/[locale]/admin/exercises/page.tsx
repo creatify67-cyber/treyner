@@ -23,8 +23,8 @@ export default async function ExercisesPage({ searchParams }: PageProps<'/[local
     listExercises({
       q: query.q,
       status: oneOf(['draft', 'published'], query.status),
-      equipment: query.equipment,
-      muscle: query.muscle,
+      equipment: oneOf(['none', ...commonEquipment], query.equipment),
+      muscle: oneOf(muscles, query.muscle),
       launchOnly: query.launch === '1',
       page,
     }),

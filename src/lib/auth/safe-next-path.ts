@@ -3,5 +3,7 @@ export function safeNextPath(value: string | null | undefined): string {
   if (!value?.startsWith('/') || /[\\\s]/.test(value)) return '/'
   const base = 'https://treyner.invalid'
   const url = new URL(value, base)
-  return url.origin === base ? url.pathname + url.search + url.hash : '/'
+  // Checked after tidying, because '/.//other.site' turns into '//other.site'.
+  if (url.origin !== base || url.pathname.startsWith('//')) return '/'
+  return url.pathname + url.search + url.hash
 }

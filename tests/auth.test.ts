@@ -15,6 +15,9 @@ describe('safeNextPath keeps people on our site', () => {
     '/\\evil.test',
     '/\t/evil.test',
     'javascript:alert(1)',
+    '/.//evil.test',
+    '/x/..//evil.test',
+    '/%2e//evil.test',
   ])('replaces %j with home', (path) => expect(safeNextPath(path)).toBe('/'))
 })
 

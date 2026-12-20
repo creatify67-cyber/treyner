@@ -34,6 +34,7 @@ On Vercel the app needs only the two or three that start with `NEXT_PUBLIC_`.
 
 1. Run the files in `supabase/migrations` in order in the SQL editor.
 2. In Authentication, URL Configuration, set the Site URL to the live address. Add `http://localhost:3000/auth/callback**` and `https://<live address>/auth/callback**` to the redirect URLs. Links in emails do not work without this.
+   Supabase's built-in email only reaches members of your Supabase team. Before real people sign up, connect an email service under Authentication, Emails, SMTP Settings.
 3. Run `npm run repdb:fetch` to download the pictures. They stay out of git.
 4. Run `npm run seed`. It is safe to run again: it never changes exercises that are already there.
 

@@ -1,6 +1,6 @@
 import 'server-only'
 import type { Locale } from '@/i18n/routing'
-import { muscles, type Muscle } from '@/lib/import/types'
+import type { Muscle } from '@/lib/import/types'
 import { createServerSupabase } from '@/lib/supabase/server'
 import { isId } from './parse'
 import { searchKey } from './search'
@@ -17,7 +17,7 @@ export type ExerciseFilters = {
   q?: string
   status?: ContentStatus
   equipment?: string
-  muscle?: string
+  muscle?: Muscle
   launchOnly?: boolean
   /** Only exercises whose text in this language is in one of these states. */
   text?: { language: Locale; states: TranslationState[] }
@@ -33,7 +33,7 @@ export async function listExercises(filters: ExerciseFilters): Promise<{ rows: E
   if (filters.status) query = query.eq('status', filters.status)
   if (filters.equipment === 'none') query = query.eq('equipment', '{}')
   else if (filters.equipment) query = query.contains('equipment', [filters.equipment])
-  if (muscles.includes(filters.muscle as Muscle)) {
+  if (filters.muscle) {
     query = query.or(`primary_muscles.cs.{${filters.muscle}},secondary_muscles.cs.{${filters.muscle}}`)
   }
   if (filters.launchOnly) query = query.is('for_launch', true)

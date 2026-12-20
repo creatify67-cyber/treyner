@@ -2,7 +2,7 @@ import 'server-only'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { connection } from 'next/server'
-import { supabaseConfig } from './config'
+import { cookieOptions, supabaseConfig } from './config'
 
 /** Acts as the person making this request, so the database rules apply to them. */
 export async function createServerSupabase() {
@@ -13,6 +13,7 @@ export async function createServerSupabase() {
   const store = await cookies()
 
   return createServerClient(config.url, config.key, {
+    cookieOptions,
     cookies: {
       getAll: () => store.getAll(),
       setAll(list) {
