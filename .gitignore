@@ -8,3 +8,10 @@ spikes/art/index.html
 spikes/art/assets/
 **/repdb/
 data/repdb/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+coverage/
+test-results/
+playwright-report/
+*.pem

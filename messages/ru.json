@@ -1,0 +1,7 @@
+{
+  "App": { "name": "TREYNER", "description": "Гид по тренировкам дома" },
+  "Home": { "title": "Главная" },
+  "Language": { "label": "Язык" },
+  "Theme": { "label": "Тема", "system": "Как на устройстве", "light": "Светлая", "dark": "Тёмная" },
+  "NotFound": { "title": "Страница не найдена", "home": "Вернуться на главную" }
+}

@@ -1,0 +1,7 @@
+{
+  "App": { "name": "TREYNER", "description": "Uyda mashq qilish uchun qoʻllanma" },
+  "Home": { "title": "Bosh sahifa" },
+  "Language": { "label": "Til" },
+  "Theme": { "label": "Mavzu", "system": "Qurilmadagidek", "light": "Yorugʻ", "dark": "Qorongʻi" },
+  "NotFound": { "title": "Sahifa topilmadi", "home": "Bosh sahifaga qaytish" }
+}

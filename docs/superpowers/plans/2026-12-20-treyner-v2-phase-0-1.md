@@ -73,8 +73,8 @@ Needs no Node.js and no accounts. Throwaway: no tests.
 
 **Interfaces:** Produces `routing` with `locales: ['uz','ru','en']`, `defaultLocale: 'uz'`, `localePrefix: 'as-needed'`; `type Locale = 'uz' | 'ru' | 'en'`; scripts `dev`, `build`, `lint`, `typecheck`, `test`, `test:e2e`.
 
-- [ ] **Step 1:** Install Node.js 26 LTS from nodejs.org (only with Soloxiddin's permission), then scaffold Next.js, Tailwind, shadcn/ui, next-intl, Vitest and Playwright. Expected: `npm run build` succeeds.
-- [ ] **Step 2:** Write failing tests.
+- [x] **Step 1:** Install Node.js 26 LTS from nodejs.org (only with Soloxiddin's permission), then scaffold Next.js, Tailwind, shadcn/ui, next-intl, Vitest and Playwright. Expected: `npm run build` succeeds.
+- [x] **Step 2:** Write failing tests.
 
 ```ts
 // tests/messages.test.ts
@@ -95,10 +95,10 @@ test('switcher changes language and survives reload', async ({ page }) => {
 })
 ```
 
-- [ ] **Step 3:** Run `npm test` and `npm run test:e2e`. Expected: FAIL.
-- [ ] **Step 4:** Implement the shell, switcher and a light/dark/system toggle. Home is an empty titled page.
-- [ ] **Step 5:** Run both again. Expected: PASS, with no horizontal scroll at 360 px.
-- [ ] **Step 6:** CI runs lint, typecheck, test, build and test:e2e on every push. Commit.
+- [x] **Step 3:** Run `npm test` and `npm run test:e2e`. Expected: FAIL.
+- [x] **Step 4:** Implement the shell, switcher and a light/dark/system toggle. Home is an empty titled page.
+- [x] **Step 5:** Run both again. Expected: PASS, with no horizontal scroll at 360 px.
+- [x] **Step 6:** CI runs lint, typecheck, test, build and test:e2e on every push. Commit.
 
 ### Task 3: Put it online
 

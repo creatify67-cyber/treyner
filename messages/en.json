@@ -1,0 +1,7 @@
+{
+  "App": { "name": "TREYNER", "description": "Your guide to working out at home" },
+  "Home": { "title": "Home" },
+  "Language": { "label": "Language" },
+  "Theme": { "label": "Theme", "system": "Match device", "light": "Light", "dark": "Dark" },
+  "NotFound": { "title": "Page not found", "home": "Back to home" }
+}

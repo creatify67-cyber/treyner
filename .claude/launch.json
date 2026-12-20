@@ -1,1 +1,17 @@
-{"version":"0.0.1","configurations":[{"name":"art-samples","runtimeExecutable":"python3","runtimeArgs":["-m","http.server","4173","--bind","127.0.0.1","--directory","spikes/art"],"port":4173}]}
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "app",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "PATH=\"$HOME/.local/node/bin:$PATH\" exec npm run dev"],
+      "port": 3000
+    },
+    {
+      "name": "art-samples",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4173", "--bind", "127.0.0.1", "--directory", "spikes/art"],
+      "port": 4173
+    }
+  ]
+}
