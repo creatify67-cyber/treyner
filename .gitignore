@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.DS_Store
+.superpowers/
+spikes/art/index.html
+spikes/art/assets/
+**/repdb/
