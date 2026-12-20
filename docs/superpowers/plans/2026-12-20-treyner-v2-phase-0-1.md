@@ -19,7 +19,7 @@
 - Secrets only in `.env.local`; `.env.example` stays current; keys are never committed.
 - No dependencies beyond the source plan's stack and the spec's "Extra dependencies" table.
 - Before reusing a repo, read its LICENSE and report what was taken. No AGPL code. Nothing from the Leap Fitness app.
-- RepDB files are git-ignored.
+- RepDB images and JSON are never committed, in any repo. `premium-samples/` is never used. The app shows "Exercise data by RepDB (repdb.co)".
 - Stop after Phase 0 and again after Phase 1: lint, type-check, tests, commit, 5-line summary, wait for "next".
 
 ## Review Focus
@@ -58,14 +58,14 @@ Needs no Node.js and no accounts. Throwaway: no tests.
 
 **Interfaces:** Produces the chosen art source, animation style and muscle map, recorded in the spec.
 
-- [ ] **Step 1:** `git init`; ignore `node_modules`, `.next`, `.env*` except `.env.example`, `spikes/art/index.html`, `spikes/art/assets/`, `**/repdb/`.
-- [ ] **Step 2:** `build.py` downloads, for the 10 exercises below, Workout Guide SVGs, RepDB free-tier images (`repdb-free.zip` from cdn.repdb.co), `free-exercise-db` photos, the `body-muscles` npm package, and the `musclemapjs` repo screenshots. It records each LICENSE in `README.md`.
+- [x] **Step 1:** `git init`; ignore `node_modules`, `.next`, `.env*` except `.env.example`, `spikes/art/index.html`, `spikes/art/assets/`, `**/repdb/`.
+- [x] **Step 2:** `build.py` downloads, for the 10 exercises below, Workout Guide SVGs, RepDB free-tier images (`repdb-free.zip` from cdn.repdb.co), `free-exercise-db` photos, the `body-muscles` npm package, and the `musclemapjs` repo screenshots. It records each LICENSE in `README.md`.
 
   Workout Guide slugs: `push-up`, `bodyweight-squat`, `plank`, `forward-lunge`, `burpee`, `crunch`, `mountain-climber`, `glute-bridge`, `jumping-jack`, `bench-dip`. Other sources use the closest match, and the page says when it is not exact.
-- [ ] **Step 3:** Generate one page: a row per exercise, a column per source, frames cross-fading at 2 s down, 1 s hold, 1 s up. Controls: light/dark, slow motion, mirror. Below it, `body-muscles` front and back highlighting push-up muscles, beside the `musclemapjs` screenshots.
-- [ ] **Step 4:** Try path morphing on `push-up`; include it only if the frames line up.
-- [ ] **Step 5:** Open the page in the browser; confirm every image loads and all controls work at 360 px and desktop width.
-- [ ] **Step 6:** Show Soloxiddin. **Stop for their choice**, then record it in the spec and commit.
+- [x] **Step 3:** Generate one page: a row per exercise, a column per source, frames cross-fading at 2 s down, 1 s hold, 1 s up. Controls: light/dark, slow motion, mirror. Below it, `body-muscles` front and back highlighting push-up muscles, beside the `musclemapjs` screenshots.
+- [x] **Step 4:** Try path morphing on `push-up`; include it only if the frames line up.
+- [x] **Step 5:** Open the page in the browser; confirm every image loads and all controls work at 360 px and desktop width.
+- [x] **Step 6:** Show Soloxiddin. **Stop for their choice**, then record it in the spec and commit.
 
 ### Task 2: App shell with three languages
 
@@ -163,11 +163,12 @@ test('admin cannot delete from audit_log')
 
 ### Task 5: Exercise import
 
-**Files:** Create `data/free-exercise-db.json`, `data/workout-guide.json`, `data/exercise-aliases.json`, `data/launch-exercises.json`, `data/ATTRIBUTION.md`, `src/lib/import/{types,normalize,merge}.ts`, `scripts/seed-exercises.ts`, `public/exercise-art/workout-guide/`. Test: `tests/import.test.ts`, `tests/db/seed.test.ts`.
+**Files:** Create `data/free-exercise-db.json`, `data/exercise-aliases.json`, `data/launch-exercises.json` (slugs only), `ATTRIBUTION.md`, `src/lib/import/{types,normalize,merge,validate}.ts`, `scripts/fetch-repdb.ts` (writes to git-ignored `data/repdb/`), `scripts/seed-exercises.ts`, `src/app/[locale]/(app)/credits/page.tsx`, `supabase/migrations/0004_art_bucket.sql`. Test: `tests/import.test.ts`, `tests/db/seed.test.ts`. Tests use small invented fixtures, so CI never needs RepDB files.
 
 **Interfaces:** Produces
 - `normalizeName(name: string): string`
-- `mergeSources(guide: GuideExercise[], freeDb: FreeDbExercise[], aliases: Record<string, string>): ImportedExercise[]`
+- `mergeSources(repDb: RepDbExercise[], freeDb: FreeDbExercise[], aliases: Record<string, string>): ImportedExercise[]`: RepDB wins for every field it has
+- `validateImport(items: ImportedExercise[], launch: string[]): string[]`, a list of problems; the seed script stops if it is not empty
 - `seedExercises(db: SeedDb, items: ImportedExercise[]): Promise<{ inserted: number; skipped: number }>`
 - `launch-exercises.json`: about 100 slugs, approved by Soloxiddin.
 
@@ -175,18 +176,20 @@ test('admin cannot delete from audit_log')
 
 ```ts
 expect(normalizeName('Push-Ups')).toBe(normalizeName('push up'))
-expect(mergeSources([guidePushUp], [freePushUp], {})).toHaveLength(1) // guide art + freeDb instructions
-expect(mergeSources([guideDip], [freeBenchDips], { 'bench-dip': 'Bench_Dips' })).toHaveLength(1)
-expect(new Set(all.map((e) => e.slug)).size).toBe(all.length)
-expect(all.length).toBeGreaterThanOrEqual(800)
-expect(all.every((e) => e.status === 'draft')).toBe(true)
-expect(launch.every((s) => all.some((e) => e.slug === s && e.artFrames.length > 0))).toBe(true)
+expect(mergeSources([repPushUp], [freePushUp], {})).toHaveLength(1)
+expect(mergeSources([repPushUp], [freePushUp], {})[0].source).toBe('repdb')
+expect(mergeSources([repBridge], [freeButtLift], { 'glute-bridge': 'Butt_Lift_Bridge' })).toHaveLength(1)
+expect(merged.every((e) => e.status === 'draft')).toBe(true)
+test('validateImport reports duplicate slugs')
+test('validateImport reports fewer than 800 exercises')
+test('validateImport reports a launch slug that is missing')
+test('validateImport reports a launch move with one frame, but accepts a one-frame hold')
 // tests/db/seed.test.ts
 test('second run inserts nothing and keeps an edited Uzbek name')
 ```
 
 - [ ] **Step 2:** Run. Expected: FAIL.
-- [ ] **Step 3:** Implement. Existing `(source, source_id)` pairs are skipped. Copy art only for the source chosen in Task 1. Draft-only photos load in admin from a pinned `free-exercise-db` commit.
+- [ ] **Step 3:** Implement. Existing `(source, source_id)` pairs are skipped. `npm run repdb:fetch` downloads the free ZIP and extracts only `free.json` and `images/flat/`. The seed script uploads frames to the `exercise-art` bucket: readable by address, not listable, writable by editors and admins. Draft-only photos load in admin from a pinned `free-exercise-db` commit.
 - [ ] **Step 4:** Run. Expected: PASS.
 - [ ] **Step 5:** Show Soloxiddin the launch list for approval. Commit.
 - [ ] **Step 6:** Run `npm run seed` against development twice. Expected: 800+ inserted, then 0.

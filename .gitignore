@@ -7,3 +7,4 @@ node_modules/
 spikes/art/index.html
 spikes/art/assets/
 **/repdb/
+data/repdb/
