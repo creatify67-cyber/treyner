@@ -16,11 +16,13 @@ type Props = {
   chosen?: Muscle | null
   /** Makes the drawing a picker. The page must also offer the same choice as a list, for keyboards and screen readers. */
   onSelect?: (muscle: Muscle) => void
+  /** The summary under the drawing; 'hidden' keeps it for screen readers only. */
+  caption?: 'visible' | 'hidden'
   className?: string
 }
 
 /** Front and back body maps from `body-muscles`, with a spoken summary. */
-export function MuscleMap({ main, helpers = [], pulse = false, chosen = null, onSelect, className }: Props) {
+export function MuscleMap({ main, helpers = [], pulse = false, chosen = null, onSelect, caption = 'visible', className }: Props) {
   const t = useTranslations('MuscleMap')
   const names = useTranslations('Muscle')
   const format = useFormatter()
@@ -33,7 +35,7 @@ export function MuscleMap({ main, helpers = [], pulse = false, chosen = null, on
           <BodyView key={view} view={view} main={main} helpers={helpersOnly} chosen={chosen} onSelect={onSelect} />
         ))}
       </div>
-      <figcaption className="sr-only">
+      <figcaption className={caption === 'hidden' ? 'sr-only' : 'text-center text-sm text-muted-foreground'}>
         {main.length > 0 && t('main', { list: format.list(main.map((muscle) => names(muscle))) })}{' '}
         {helpersOnly.length > 0 && t('helpers', { list: format.list(helpersOnly.map((muscle) => names(muscle))) })}
       </figcaption>
