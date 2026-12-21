@@ -5,6 +5,6 @@ export function saveProblem({ code, message }: { code?: string; message: string 
   if (code === '23514' && /exercise_incomplete|workout_incomplete|plan_incomplete|reviewed_text_is_complete/.test(message)) return 'incomplete'
   if (code === '23505' && /(workouts|plans)_slug_key/.test(message)) return 'taken'
   if (code === '23505') return 'conflict'
-  if (code === '42501') return 'forbidden'
+  if (code === '42501' || (code === '23514' && /own_account/.test(message))) return 'forbidden'
   return 'invalid'
 }

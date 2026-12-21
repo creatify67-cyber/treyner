@@ -21,6 +21,13 @@ export default async function AdminLayout({ children }: LayoutProps<'/[locale]/a
           <AdminLink href="/admin/workouts">{t('workouts')}</AdminLink>
           <AdminLink href="/admin/plans">{t('plans')}</AdminLink>
           <AdminLink href="/admin/translations">{t('translations')}</AdminLink>
+          {user.role === 'admin' && (
+            <>
+              <AdminLink href="/admin/users">{t('users')}</AdminLink>
+              <AdminLink href="/admin/settings">{t('settings')}</AdminLink>
+              <AdminLink href="/admin/audit">{t('audit')}</AdminLink>
+            </>
+          )}
         </nav>
         <div className="flex flex-col gap-4 md:mt-auto">
           <LanguageSwitcher />

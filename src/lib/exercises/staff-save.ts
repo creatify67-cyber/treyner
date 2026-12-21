@@ -13,6 +13,8 @@ export async function isStaff() {
   return user?.role === 'editor' || user?.role === 'admin'
 }
 
+export const isAdmin = async () => (await getCurrentUser())?.role === 'admin'
+
 export function finish(
   data: { updated_at: string } | null,
   error: { code?: string; message: string } | null,
