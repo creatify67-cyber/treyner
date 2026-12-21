@@ -159,3 +159,27 @@ test('a timed exercise paused partway still counts in full when it runs out, als
   expect(summary(state).exercises[0]).toMatchObject({ skipped: false, secondsDone: 30 })
   expect(summary(state).durationSeconds).toBe(35)
 })
+
+test('clock text: minutes and seconds, hours when needed', async () => {
+  const { formatClock } = await import('@/components/player/format')
+  expect([formatClock(0), formatClock(9.4), formatClock(75), formatClock(3725)]).toEqual(['0:00', '0:09', '1:15', '1:02:05'])
+})
+
+test('a first meeting pauses at the exercise and opens its learn card; a known exercise does not', async () => {
+  const { empty, update } = await import('@/lib/player/model')
+  const items = [timed(10, 5), counted(5)]
+  const none = new Set<string>()
+  let model = update(empty, { type: 'start', now: 0, items, seen: none, logId: 'log' })
+  expect(model.learning).toBeNull()
+  model = update(model, { type: 'tick', now: s(5), seen: none })
+  expect(model.learning).toBe(0)
+  expect(view(model.player!, s(60)).remaining).toBe(10)
+  model = update(model, { type: 'learned', now: s(60) })
+  expect(model.learning).toBeNull()
+  expect(view(model.player!, s(65)).remaining).toBe(5)
+
+  const known = new Set(['r5'])
+  model = update(model, { type: 'tick', now: s(80), seen: known })
+  expect(view(model.player!, s(80)).step).toMatchObject({ kind: 'exercise', item: 1 })
+  expect(model.learning).toBeNull()
+})

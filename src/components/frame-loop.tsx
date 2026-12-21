@@ -5,11 +5,20 @@ import { useEffect, useRef } from 'react'
 import { frameOpacities, loopAt } from '@/lib/exercises/loop'
 import type { Tempo } from '@/lib/exercises/types'
 
-type Props = { frames: string[]; tempo: Tempo; alt: string }
+type Props = {
+  frames: string[]
+  tempo: Tempo
+  alt: string
+  /** Holds the current position. */
+  paused?: boolean
+  /** Seconds into the movement to begin at, so the figure matches a clock that started earlier. */
+  startAt?: number
+}
 
 /** Plays an exercise by cross-fading its pictures. People who prefer less motion see the effort position. */
-export function FrameLoop({ frames, tempo, alt }: Props) {
+export function FrameLoop({ frames, tempo, alt, paused = false, startAt = 0 }: Props) {
   const layers = useRef<(HTMLDivElement | null)[]>([])
+  const position = useRef(startAt)
   const { down, hold, up } = tempo
   const count = frames.length
 
@@ -23,13 +32,16 @@ export function FrameLoop({ frames, tempo, alt }: Props) {
       show(1)
       return
     }
-    const started = performance.now()
+    show(loopAt(position.current, { down, hold, up }).progress)
+    if (paused) return
+    const begun = performance.now() - position.current * 1000
     let request = requestAnimationFrame(function tick(now) {
-      show(loopAt(Math.max(0, now - started) / 1000, { down, hold, up }).progress)
+      position.current = Math.max(0, now - begun) / 1000
+      show(loopAt(position.current, { down, hold, up }).progress)
       request = requestAnimationFrame(tick)
     })
     return () => cancelAnimationFrame(request)
-  }, [count, down, hold, up])
+  }, [count, down, hold, up, paused])
 
   return (
     <div role="img" aria-label={alt} className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted">

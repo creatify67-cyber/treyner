@@ -88,6 +88,13 @@ export async function makePublishedExercise(
 ): Promise<TestExercise & { slug: string }> {
   const exercise = await makeExercise()
   const db = service()
+  // Saving review_status with the change keeps the English text reviewed.
+  const english = await db
+    .from('exercise_translations')
+    .update({ phase_labels: ['Down', 'Hold', 'Up'], review_status: 'reviewed' })
+    .eq('exercise_id', exercise.id)
+    .eq('language', 'en')
+  if (english.error) throw english.error
   for (const language of ['uz', 'ru']) {
     const text = await db.from('exercise_translations').insert({
       exercise_id: exercise.id,
