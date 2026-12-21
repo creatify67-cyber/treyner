@@ -13,7 +13,8 @@ export function TextField({ label, hint, error, ...input }: Props) {
         // Read out after the field's name, not as part of it.
         aria-describedby={[hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined}
         aria-invalid={error ? true : undefined}
-        className="h-11 w-full rounded-lg border border-input aria-invalid:border-destructive bg-card px-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        // An iPhone draws a date as wide as it likes, unless it gives up its native shape.
+        className="h-11 w-full min-w-0 [&[type^=date]]:appearance-none rounded-lg border border-input aria-invalid:border-destructive bg-card px-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       />
       {hint && <p id={`${id}-hint`}>{hint}</p>}
       {error && (

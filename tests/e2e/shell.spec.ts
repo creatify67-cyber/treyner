@@ -73,6 +73,13 @@ test('unknown page is a 404 in the current language', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Страница не найдена')
 })
 
+test('the date of a weigh-in gives up the native shape, which on an iPhone is wider than its place', async ({ page }) => {
+  await page.goto('/en/progress/body')
+  const date = page.getByLabel('Date')
+  await expect(date).toHaveCSS('appearance', 'none')
+  await expect(date).toHaveCSS('min-width', '0px')
+})
+
 for (const path of ['/', '/ru', '/en', '/start', '/ru/profile', '/plans']) {
   test(`${path} fits a 360 px screen`, async ({ page }) => {
     await page.goto(path)
