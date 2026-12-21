@@ -13,6 +13,12 @@ export function loopAt(seconds: number, { down, hold, up }: Tempo): { progress: 
   return { progress: 1 - smooth((time - down - hold) / up), phase: 'up' }
 }
 
+/**
+ * A frame nobody sees. Not 0: when something on the page goes from 0 to visible while a finger is down,
+ * Safari takes the tap for a look at a menu and never sends the click. "Done" was lost that way.
+ */
+export const UNSEEN = 0.001
+
 /** Opacity per frame. Frames stay sharp and change over in the middle of the step between them. */
 export function frameOpacities(progress: number, count: number): number[] {
   if (count < 2) return Array(count).fill(1)
@@ -20,5 +26,5 @@ export function frameOpacities(progress: number, count: number): number[] {
   const from = Math.min(Math.floor(position), count - 2)
   const blend = smooth(clamp((position - from - 0.3) / 0.4))
   // The frame underneath stays solid, so the background never shines through.
-  return Array.from({ length: count }, (_, index) => (index === from ? 1 : index === from + 1 ? blend : 0))
+  return Array.from({ length: count }, (_, index) => (index === from ? 1 : index === from + 1 ? Math.max(UNSEEN, blend) : UNSEEN))
 }

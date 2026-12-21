@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useRef } from 'react'
-import { frameOpacities, loopAt } from '@/lib/exercises/loop'
+import { frameOpacities, loopAt, UNSEEN } from '@/lib/exercises/loop'
 import type { Tempo } from '@/lib/exercises/types'
 
 type Props = {
@@ -52,7 +52,7 @@ export function FrameLoop({ frames, tempo, alt, paused = false, startAt = 0 }: P
             layers.current[index] = layer
           }}
           className="absolute inset-0"
-          style={{ opacity: index === 0 ? 1 : 0 }}
+          style={{ opacity: index === 0 ? 1 : UNSEEN }}
         >
           <Image src={src} alt="" fill unoptimized className="object-contain" />
         </div>
