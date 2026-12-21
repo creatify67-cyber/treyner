@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test'
 
-const port = 3100
+// E2E_PORT=3000 runs against a dev server that is already running there.
+const port = Number(process.env.E2E_PORT ?? 3100)
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -16,5 +17,7 @@ export default defineConfig({
     command: `npm run build && npm run start -- -p ${port}`,
     port,
     timeout: 120_000,
+    // Locally a running server on this port is reused, for quick runs while working. CI always builds.
+    reuseExistingServer: !process.env.CI,
   },
 })

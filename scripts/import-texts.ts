@@ -1,0 +1,158 @@
+// Adds our own texts and the starter workouts to Supabase as drafts. Safe to run again: text a
+// person changed or reviewed is kept, existing workouts are left alone, and nothing is published.
+import { createClient } from '@supabase/supabase-js'
+import { readFileSync } from 'node:fs'
+import { planTempo, planTexts, type LaunchText, type TextRow } from '../src/lib/import/texts.ts'
+import { loadImport } from './import-data.ts'
+
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+const key = process.env.SUPABASE_SECRET_KEY
+if (!url || !key) {
+  throw new Error('Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY in .env.local first')
+}
+const supabase = createClient(url, key, { auth: { persistSession: false } })
+const read = (name: string) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'))
+
+const languages = ['uz', 'ru', 'en'] as const
+const texts: Record<string, Record<string, LaunchText>> = Object.fromEntries(
+  languages.map((language) => [language, read(`launch-texts/${language}`)]),
+)
+const { items, launch } = loadImport()
+const imported = Object.fromEntries(items.map((item) => [item.slug, item.en]))
+
+function must<T>({ data, error }: { data: T; error: { message: string } | null }, what: string): NonNullable<T> {
+  if (error || data === null) throw new Error(`${what}: ${error?.message ?? 'nothing came back'}`)
+  return data as NonNullable<T>
+}
+
+const exercises = must(
+  await supabase
+    .from('exercises')
+    .select(
+      `id, slug, status, tempo, updated_at, exercise_translations (
+        language, name, instructions, cues, common_mistake, breathing_cue, phase_labels,
+        review_status, reviewed_at, updated_at)`,
+    )
+    .in('slug', launch)
+    .is('deleted_at', null),
+  'Could not read exercises',
+)
+
+const rows = exercises.flatMap((exercise) =>
+  exercise.exercise_translations.map(
+    (row): TextRow => ({
+      exerciseId: exercise.id,
+      language: row.language,
+      name: row.name,
+      instructions: row.instructions,
+      cues: row.cues,
+      commonMistake: row.common_mistake,
+      breathingCue: row.breathing_cue,
+      phaseLabels: row.phase_labels,
+      reviewStatus: row.review_status,
+      reviewedAt: row.reviewed_at,
+      updatedAt: row.updated_at,
+    }),
+  ),
+)
+const columns = (text: LaunchText) => ({
+  name: text.name,
+  instructions: text.instructions,
+  cues: text.cues,
+  common_mistake: text.commonMistake,
+  breathing_cue: text.breathingCue,
+  phase_labels: text.phaseLabels,
+})
+
+const plan = planTexts({ exercises, rows, imported, texts })
+if (plan.add.length > 0) {
+  const { error } = await supabase.from('exercise_translations').upsert(
+    plan.add.map(({ exerciseId, language, text }) => ({ exercise_id: exerciseId, language, ...columns(text) })),
+    { onConflict: 'exercise_id,language', ignoreDuplicates: true },
+  )
+  if (error) throw new Error(`Could not add texts: ${error.message}`)
+}
+
+/** Runs the jobs ten at a time. */
+async function inParallel<T>(jobs: T[], run: (job: T) => Promise<void>) {
+  const queue = jobs.values()
+  await Promise.all(
+    Array.from({ length: 10 }, async () => {
+      for (const job of queue) await run(job)
+    }),
+  )
+}
+
+await inParallel(plan.replace, async ({ exerciseId, language, updatedAt, text }) => {
+  const { error } = await supabase
+    .from('exercise_translations')
+    .update(columns(text))
+    .eq('exercise_id', exerciseId)
+    .eq('language', language)
+    .eq('review_status', 'draft')
+    .eq('updated_at', updatedAt)
+  if (error) throw new Error(`Could not replace text: ${error.message}`)
+})
+console.log(`Texts: ${plan.add.length} added, ${plan.replace.length} imported ones replaced, ${plan.kept} kept as they are`)
+
+const speeds = planTempo(
+  exercises.map(({ id, slug, status, tempo, updated_at }) => ({ id, slug, status, tempo, updatedAt: updated_at })),
+  read('launch-tempo'),
+)
+await inParallel(speeds, async ({ id, tempo, updatedAt }) => {
+  const { error } = await supabase.from('exercises').update({ tempo }).eq('id', id).eq('updated_at', updatedAt)
+  if (error) throw new Error(`Could not set the speed: ${error.message}`)
+})
+console.log(`Speeds: ${speeds.length} set`)
+
+type StarterWorkout = {
+  slug: string
+  level: string
+  goal: string
+  bodyArea: string
+  texts: Record<(typeof languages)[number], { title: string; description: string }>
+  rounds: number
+  items: { exercise: string; reps?: number; seconds?: number; rest: number }[]
+}
+const starters: StarterWorkout[] = read('starter-workouts')
+const present = new Set(
+  must(
+    await supabase.from('workouts').select('slug').in('slug', starters.map((workout) => workout.slug)),
+    'Could not read workouts',
+  ).map((workout) => workout.slug),
+)
+const idOf = new Map(exercises.map((exercise) => [exercise.slug, exercise.id]))
+
+let added = 0
+for (const workout of starters) {
+  if (present.has(workout.slug)) continue
+  const planned = Array.from({ length: workout.rounds }, () => workout.items)
+    .flat()
+    .map(({ exercise, reps, seconds, rest }, position) => {
+      const exerciseId = idOf.get(exercise)
+      if (!exerciseId) throw new Error(`${workout.slug} needs ${exercise}, which is not in the database`)
+      return { position, exercise_id: exerciseId, reps: reps ?? null, seconds: seconds ?? null, rest_seconds: rest }
+    })
+  const { id } = must(
+    await supabase
+      .from('workouts')
+      .insert({ slug: workout.slug, level: workout.level, goal: workout.goal, body_area: workout.bodyArea })
+      .select('id')
+      .single(),
+    `Could not add ${workout.slug}`,
+  )
+  const [titles, steps] = await Promise.all([
+    supabase
+      .from('workout_translations')
+      .insert(languages.map((language) => ({ workout_id: id, language, ...workout.texts[language] }))),
+    supabase.from('workout_items').insert(planned.map((item) => ({ workout_id: id, ...item }))),
+  ])
+  const error = titles.error ?? steps.error
+  if (error) {
+    // Take back the half-made workout, so the next run can add it whole.
+    await supabase.from('workouts').delete().eq('id', id)
+    throw new Error(`Could not add ${workout.slug}: ${error.message}`)
+  }
+  added += 1
+}
+console.log(`Starter workouts: ${added} added, ${present.size} already there. Everything is a draft until reviewed.`)

@@ -78,5 +78,5 @@ export type TranslationInput = {
   reviewed: boolean
 }
 
-export type SaveProblem = 'conflict' | 'incomplete' | 'forbidden' | 'invalid'
+export type SaveProblem = 'conflict' | 'incomplete' | 'forbidden' | 'invalid' | 'taken'
 export type SaveResult = { ok: true; updatedAt: string } | { ok: false; reason: SaveProblem }

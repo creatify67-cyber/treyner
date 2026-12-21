@@ -127,3 +127,14 @@
     @apply font-sans;
   }
 }
+/* Main muscles throb while a rep is pushed; still for people who ask for less motion. */
+@keyframes muscle-pulse {
+  50% {
+    fill-opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .muscle-pulse path[data-main] {
+    animation: muscle-pulse 1.2s ease-in-out infinite;
+  }
+}

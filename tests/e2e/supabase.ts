@@ -81,3 +81,91 @@ export async function makeExercise(): Promise<TestExercise> {
 export async function removeExercise(exercise?: TestExercise) {
   if (exercise) await service().from('exercises').delete().eq('id', exercise.id)
 }
+
+/** A published exercise with reviewed text in all three languages. Its name is the same in each. */
+export async function makePublishedExercise(
+  over: { tempo?: object; primary_muscles?: string[]; equipment?: string[]; met?: number } = {},
+): Promise<TestExercise & { slug: string }> {
+  const exercise = await makeExercise()
+  const db = service()
+  // Saving review_status with the change keeps the English text reviewed.
+  const english = await db
+    .from('exercise_translations')
+    .update({ phase_labels: ['Down', 'Hold', 'Up'], review_status: 'reviewed' })
+    .eq('exercise_id', exercise.id)
+    .eq('language', 'en')
+  if (english.error) throw english.error
+  for (const language of ['uz', 'ru']) {
+    const text = await db.from('exercise_translations').insert({
+      exercise_id: exercise.id,
+      language,
+      name: exercise.name,
+      cues: ['One', 'Two', 'Three'],
+      common_mistake: 'Mistake',
+      breathing_cue: 'Breathe',
+      phase_labels: ['Down', 'Hold', 'Up'],
+      review_status: 'reviewed',
+    })
+    if (text.error) throw text.error
+  }
+  const published = await db.from('exercises').update({ status: 'published', ...over }).eq('id', exercise.id)
+  if (published.error) throw published.error
+  // makeExercise uses the same text for the address and the name.
+  return { ...exercise, slug: exercise.name }
+}
+
+/** Removes only the workout this run made. Run it before removing the workout's exercises. */
+export async function removeWorkout(slug?: string) {
+  if (slug) await service().from('workouts').delete().eq('slug', slug)
+}
+
+type Item = { exercise: TestExercise; reps?: number; seconds?: number; rest?: number }
+
+/** A workout with reviewed titles in all three languages; published unless told otherwise. */
+export async function makeWorkout(options: {
+  slug: string
+  items: Item[]
+  titles: { uz: string; ru: string; en: string }
+  level?: string
+  goal?: string
+  body_area?: string
+  publish?: boolean
+}) {
+  const db = service()
+  const { data, error } = await db
+    .from('workouts')
+    .insert({
+      slug: options.slug,
+      level: options.level ?? 'beginner',
+      goal: options.goal ?? 'stay-fit',
+      body_area: options.body_area ?? 'full-body',
+    })
+    .select('id')
+    .single()
+  if (error) throw error
+  const items = await db.from('workout_items').insert(
+    options.items.map((item, position) => ({
+      workout_id: data.id,
+      position,
+      exercise_id: item.exercise.id,
+      reps: item.reps ?? null,
+      seconds: item.reps ? null : (item.seconds ?? 30),
+      rest_seconds: item.rest ?? 15,
+    })),
+  )
+  if (items.error) throw items.error
+  const texts = await db.from('workout_translations').insert(
+    Object.entries(options.titles).map(([language, title]) => ({
+      workout_id: data.id,
+      language,
+      title,
+      review_status: 'reviewed',
+    })),
+  )
+  if (texts.error) throw texts.error
+  if (options.publish !== false) {
+    const published = await db.from('workouts').update({ status: 'published' }).eq('id', data.id)
+    if (published.error) throw published.error
+  }
+  return data.id as string
+}

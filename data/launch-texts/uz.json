@@ -1,0 +1,2002 @@
+{
+  "push-up": {
+    "name": "Otjimaniya",
+    "cues": [
+      "Tanangiz boshdan tovongacha bir chiziqda boʻlsin",
+      "Tirsaklarni yonga emas, orqaga qarating",
+      "Koʻkrak polga tegay deguncha tushing"
+    ],
+    "commonMistake": "Belni osiltirish yoki dumbani koʻtarib yuborish",
+    "breathingCue": "Tushganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Tushing",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Qoʻl va oyoq uchiga tayaning, qoʻllar yelkadan biroz keng",
+      "Tirsaklarni bukib, koʻkrakni polga yaqinlashtiring",
+      "Polni itarib, qoʻllarni toʻliq yozing"
+    ]
+  },
+  "knee-push-ups": {
+    "name": "Tizzada otjimaniya",
+    "cues": [
+      "Boshdan tizzagacha toʻgʻri chiziq saqlang",
+      "Qorinni doim tarang tuting",
+      "Tirsaklarni orqaga qiya qarating"
+    ],
+    "commonMistake": "Butun tana oʻrniga faqat beldan egilish",
+    "breathingCue": "Tushganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Tushing",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Tiz choʻkib, tana toʻgʻri boʻlguncha qoʻllarni oldinga suring",
+      "Koʻkrakni polga yaqinlashtiring",
+      "Qoʻllarni toʻliq yozib koʻtariling"
+    ]
+  },
+  "wall-push-ups": {
+    "name": "Devorda otjimaniya",
+    "cues": [
+      "Toʻgʻri turing, tovonlar polda boʻlsin",
+      "Tirsaklarni tanaga qiya tuting",
+      "Faqat boshni emas, butun tanani harakatlantiring"
+    ],
+    "commonMistake": "Devorga faqat bosh bilan engashish",
+    "breathingCue": "Devorga yaqinlashganda nafas oling, itarganda chiqaring",
+    "phaseLabels": [
+      "Yaqinlashing",
+      "Ushlang",
+      "Itaring"
+    ],
+    "instructions": [
+      "Devordan bir qoʻl uzoqlikda turib, kaftlarni yelka balandligida qoʻying",
+      "Tirsaklarni bukib, koʻkrakni devorga yaqinlashtiring",
+      "Qoʻllar toʻgʻrilanguncha devorni itaring"
+    ]
+  },
+  "wide-grip-push-ups": {
+    "name": "Keng otjimaniya",
+    "cues": [
+      "Qoʻllarni yelkadan kengroq qoʻying",
+      "Qorin tarang, tos tekis tursin",
+      "Tirsak yelka balandligiga yetganda toʻxtang"
+    ],
+    "commonMistake": "Qoʻllarni yelka ogʻriydigan darajada keng qoʻyish",
+    "breathingCue": "Tushganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Tushing",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Otjimaniya holatini oling, qoʻllarni keng qoʻying",
+      "Koʻkrakni qoʻllar orasiga tushiring",
+      "Tanani toʻgʻri tutib koʻtariling"
+    ]
+  },
+  "close-grip-push-ups": {
+    "name": "Tor otjimaniya",
+    "cues": [
+      "Qoʻllar yelka ostida boʻlsin",
+      "Tirsaklarni biqinga yaqin olib oʻting",
+      "Boshdan tovongacha toʻgʻri turing"
+    ],
+    "commonMistake": "Tirsaklarni yonga yoyib yuborish",
+    "breathingCue": "Tushganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Tushing",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Otjimaniya holatini oling, qoʻllarni yelka ostida bir-biriga yaqin qoʻying",
+      "Tirsaklarni qovurgʻaga yaqin tutib tushing",
+      "Qoʻllar toʻgʻrilanguncha koʻtariling"
+    ]
+  },
+  "diamond-push-ups": {
+    "name": "Olmos otjimaniya",
+    "cues": [
+      "Bosh va koʻrsatkich barmoqlardan romb yasang",
+      "Romb koʻkrak ostida boʻlsin",
+      "Tirsaklarni tanaga yaqin tuting"
+    ],
+    "commonMistake": "Qoʻllarni juda oldinga qoʻyib, bilakni zoʻriqtirish",
+    "breathingCue": "Tushganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Tushing",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Otjimaniya holatini oling, kaftlarni koʻkrak ostida romb shaklida qoʻying",
+      "Koʻkrakni qoʻllarga yaqinlashtiring",
+      "Qoʻllar toʻgʻrilanguncha koʻtariling"
+    ]
+  },
+  "spiderman-push-up": {
+    "name": "Oʻrgimchak otjimaniya",
+    "cues": [
+      "Tizzani shu tomondagi tirsakka torting",
+      "Tosni tekis tuting",
+      "Har safar oyoqni almashtiring"
+    ],
+    "commonMistake": "Tirsakka yetish uchun tosni burish",
+    "breathingCue": "Tushganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Tushib torting",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Otjimaniya holatini oling",
+      "Tushayotganda bir tizzani yondan tirsakka torting",
+      "Koʻtarilib, oyoqni joyiga qoʻying va ikkinchi oyoq bilan takrorlang"
+    ]
+  },
+  "archer-push-ups": {
+    "name": "Kamonchi otjimaniya",
+    "cues": [
+      "Tushayotganda ogʻirlikni bir qoʻlga oʻtkazing",
+      "Ikkinchi qoʻl uzun va toʻgʻri tursin",
+      "Tosni tekis tuting"
+    ],
+    "commonMistake": "Shoshilib, tanani yonga tashlab yuborish",
+    "breathingCue": "Tushganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Bir yonga tushing",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Otjimaniya holatini oling, qoʻllarni juda keng qoʻying",
+      "Bir qoʻlni bukib, oʻsha tomonga tushing, ikkinchisi toʻgʻri qolsin",
+      "Oʻrtaga qaytib, tomonni almashtiring"
+    ]
+  },
+  "plyo-push-up": {
+    "name": "Chapakli otjimaniya",
+    "cues": [
+      "Qoʻllar poldan uziladigan darajada tez itaring",
+      "Tirsaklarni bukib, yumshoq tushing",
+      "Havoda tanani toʻgʻri tuting"
+    ],
+    "commonMistake": "Toʻgʻri va qotgan qoʻllarga tushish",
+    "breathingCue": "Tushganda nafas oling, itarganda chiqaring",
+    "phaseLabels": [
+      "Itaring",
+      "Havoda",
+      "Yumshoq tushing"
+    ],
+    "instructions": [
+      "Otjimaniya holatini oling",
+      "Pastga tushib, qoʻllar poldan uzilguncha tez itaring",
+      "Tirsaklarni bukib yumshoq tushing va davom eting"
+    ]
+  },
+  "bicycle-crunch": {
+    "name": "Velosiped mashqi",
+    "cues": [
+      "Tirsakni qarama-qarshi tizzaga yaqinlashtiring",
+      "Bel polga tegib tursin",
+      "Sekin bajaring, har safar tomonni almashtiring"
+    ],
+    "commonMistake": "Qoʻllar bilan boʻyinni tortish",
+    "breathingCue": "Burilganda nafas chiqaring, almashtirganda oling",
+    "phaseLabels": [
+      "Buriling",
+      "Ushlang",
+      "Almashtiring"
+    ],
+    "instructions": [
+      "Chalqancha yoting, qoʻllar bosh ortida, tizzalar bukilgan va koʻtarilgan",
+      "Bir oyoqni yozib, ikkinchi tizzani qarama-qarshi tirsakka yaqinlashtiring",
+      "Velosiped haydagandek sekin almashtiring"
+    ]
+  },
+  "bird-dog": {
+    "name": "Qoʻl va oyoqni choʻzish",
+    "cues": [
+      "Bir qoʻlni oldinga, qarshi oyoqni orqaga choʻzing",
+      "Belda piyola turgandek tekis turing",
+      "Sekin harakat qiling, oxirida biroz toʻxtang"
+    ],
+    "commonMistake": "Belni egib yuborish yoki yonga ogʻdirish",
+    "breathingCue": "Choʻzilganda nafas chiqaring, qaytganda oling",
+    "phaseLabels": [
+      "Choʻziling",
+      "Ushlang",
+      "Qayting"
+    ],
+    "instructions": [
+      "Qoʻl va tizzalarga tayaning",
+      "Bir qoʻlni oldinga, qarshi oyoqni orqaga tana balandligigacha choʻzing",
+      "Sekin qaytib, tomonni almashtiring"
+    ]
+  },
+  "cross-body-crunch": {
+    "name": "Qiya press",
+    "cues": [
+      "Yelkani qarama-qarshi tizzaga yaqinlashtiring",
+      "Bel polga tegib tursin",
+      "Barmoqlar quloq ortida yengil tursin"
+    ],
+    "commonMistake": "Yelkani koʻtarish oʻrniga tirsakni silkitish",
+    "breathingCue": "Koʻtarilganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Burilib koʻtariling",
+      "Ushlang",
+      "Tushing"
+    ],
+    "instructions": [
+      "Chalqancha yotib, bir oyoqni ikkinchi tizza ustiga qoʻying",
+      "Yelkani koʻtarib, tepadagi tizza tomon buriling",
+      "Sekin tushing, takrorlarni tugatib, tomonni almashtiring"
+    ]
+  },
+  "crunches": {
+    "name": "Press",
+    "cues": [
+      "Boʻyin bilan emas, qorin bilan koʻtariling",
+      "Bel polga tegib tursin",
+      "Iyak va koʻkrak orasida ozgina joy qoldiring"
+    ],
+    "commonMistake": "Boshni qoʻl bilan oldinga tortish",
+    "breathingCue": "Koʻtarilganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Koʻtariling",
+      "Ushlang",
+      "Tushing"
+    ],
+    "instructions": [
+      "Chalqancha yoting, tizzalar bukilgan, tovonlar polda",
+      "Bosh va yelkani poldan koʻtaring",
+      "Oʻzingizni tashlamay, sekin tushing"
+    ]
+  },
+  "dead-bug": {
+    "name": "Chalqancha qoʻl-oyoq yozish",
+    "cues": [
+      "Belni polga bosib turing",
+      "Qarama-qarshi qoʻl va oyoqni birga tushiring",
+      "Bel tekis turadigan joygacha tushiring"
+    ],
+    "commonMistake": "Belning poldan koʻtarilib ketishi",
+    "breathingCue": "Qoʻl-oyoqni tushirganda nafas chiqaring, qaytganda oling",
+    "phaseLabels": [
+      "Yozing",
+      "Ushlang",
+      "Qayting"
+    ],
+    "instructions": [
+      "Chalqancha yoting, qoʻllar tepada, tizzalar tos ustida bukilgan",
+      "Bir qoʻlni bosh ortiga, qarshi oyoqni oldinga yozing",
+      "Qaytib, tomonni almashtiring"
+    ]
+  },
+  "flutter-kicks": {
+    "name": "Oyoqlarni tez silkitish",
+    "cues": [
+      "Oyoqlar toʻgʻri va past tursin",
+      "Belni polga bosib turing",
+      "Kichik va tez harakat qiling"
+    ],
+    "commonMistake": "Belni egib yuborish",
+    "breathingCue": "Qisqa va bir tekis nafas oling",
+    "phaseLabels": [
+      "Silkiting",
+      "Silkiting",
+      "Silkiting"
+    ],
+    "instructions": [
+      "Chalqancha yotib, qoʻllarni dumba ostiga qoʻying",
+      "Ikkala oyoqni poldan biroz koʻtaring",
+      "Polga tekkizmay, navbat bilan tez silkiting"
+    ]
+  },
+  "heel-touches": {
+    "name": "Tovonga tegish",
+    "cues": [
+      "Yelkalar doim koʻtarilib tursin",
+      "Yon tomondan tovonga choʻziling",
+      "Boʻyindan emas, beldan egiling"
+    ],
+    "commonMistake": "Takrorlar orasida boshni orqaga tashlash",
+    "breathingCue": "Choʻzilganda nafas chiqaring, oʻrtada oling",
+    "phaseLabels": [
+      "Choʻziling",
+      "Ushlang",
+      "Qayting"
+    ],
+    "instructions": [
+      "Chalqancha yoting, tizzalar bukilgan, yelkalar biroz koʻtarilgan",
+      "Bir yonga egilib, qoʻlni tovonga tekkizing",
+      "Oʻrtadan oʻtib, ikkinchi tomonga egiling"
+    ]
+  },
+  "high-plank": {
+    "name": "Baland planka",
+    "cues": [
+      "Tanani bir chiziqda tuting",
+      "Toʻgʻri qoʻllar bilan polni itaring",
+      "Qorin va dumbani siqing"
+    ],
+    "commonMistake": "Tosni tushirib yoki koʻtarib yuborish",
+    "breathingCue": "Tinch nafas oling, nafasni ushlab turmang",
+    "phaseLabels": [
+      "Ushlang",
+      "Ushlang",
+      "Ushlang"
+    ],
+    "instructions": [
+      "Kaftlarni yelka ostiga qoʻying, qoʻllar toʻgʻri",
+      "Oyoqlarni orqaga qoʻyib, tanani toʻgʻrilang",
+      "Shu holatda turib, nafas oling"
+    ]
+  },
+  "hollow-body-hold": {
+    "name": "Qayiqcha holati",
+    "cues": [
+      "Belni polga bosib turing",
+      "Oyoqlar toʻgʻri, barmoqlar choʻzilgan boʻlsin",
+      "Qoʻllarni quloq yonidan orqaga choʻzing"
+    ],
+    "commonMistake": "Belning poldan koʻtarilib ketishi",
+    "breathingCue": "Qisqa va bir tekis nafas oling",
+    "phaseLabels": [
+      "Ushlang",
+      "Ushlang",
+      "Ushlang"
+    ],
+    "instructions": [
+      "Chalqancha yotib, qoʻllarni bosh ortiga choʻzing",
+      "Yelka va oyoqlarni poldan biroz koʻtaring",
+      "Belni polga bosib, shu holatda turing"
+    ]
+  },
+  "lying-leg-raise": {
+    "name": "Yotib oyoq koʻtarish",
+    "cues": [
+      "Oyoqlar toʻgʻri yoki sal bukilgan boʻlsin",
+      "Belni polga bosib turing",
+      "Sekin tushiring, polga yetmay toʻxtang"
+    ],
+    "commonMistake": "Oyoqni silkitish yoki belni egish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Chalqancha yotib, qoʻllarni dumba ostiga qoʻying",
+      "Oyoqlarni tepaga qaraguncha koʻtaring",
+      "Polga tekkizmay, sekin tushiring"
+    ]
+  },
+  "mountain-climbers": {
+    "name": "Alpinist",
+    "cues": [
+      "Qoʻllar yelka ostida boʻlsin",
+      "Tizzani koʻkrakka tez torting",
+      "Tosni past va tekis tuting"
+    ],
+    "commonMistake": "Tosni tepaga-pastga sakratish",
+    "breathingCue": "Bir tekis nafas oling, tizza tortilganda chiqaring",
+    "phaseLabels": [
+      "Torting",
+      "Almashtiring",
+      "Torting"
+    ],
+    "instructions": [
+      "Baland planka holatini oling",
+      "Bir tizzani koʻkrakka torting",
+      "Joyida yugurgandek oyoqlarni tez almashtiring"
+    ]
+  },
+  "plank": {
+    "name": "Planka",
+    "cues": [
+      "Bilaklarga tayaning, tirsak yelka ostida boʻlsin",
+      "Qorin va dumbani siqing",
+      "Boshdan tovongacha toʻgʻri chiziq saqlang"
+    ],
+    "commonMistake": "Belning osilib qolishi",
+    "breathingCue": "Tinch nafas oling, nafasni ushlab turmang",
+    "phaseLabels": [
+      "Ushlang",
+      "Ushlang",
+      "Ushlang"
+    ],
+    "instructions": [
+      "Bilaklarni polga qoʻying, tirsaklar yelka ostida",
+      "Oyoqlarni orqaga qoʻyib, tosni tana bilan bir chiziqqa koʻtaring",
+      "Qimirlamay turib, nafas oling"
+    ]
+  },
+  "plank-knee-tuck": {
+    "name": "Plankada tizza tortish",
+    "cues": [
+      "Yelkalar kaftlar ustida tursin",
+      "Bir tizzani koʻkrakka sekin torting",
+      "Tosni tekis tuting"
+    ],
+    "commonMistake": "Dumbani juda baland koʻtarish",
+    "breathingCue": "Tortganda nafas chiqaring, qaytarganda oling",
+    "phaseLabels": [
+      "Torting",
+      "Ushlang",
+      "Qaytaring"
+    ],
+    "instructions": [
+      "Baland planka holatini oling",
+      "Polga tekkizmay, bir tizzani koʻkrakka torting",
+      "Oyoqni joyiga qoʻyib, ikkinchisiga oʻting"
+    ]
+  },
+  "reverse-crunches": {
+    "name": "Teskari press",
+    "cues": [
+      "Faqat oyoqni emas, dumbani ham poldan koʻtaring",
+      "Silkinmang, qorin bilan ishlang",
+      "Sekin va nazorat bilan tushiring"
+    ],
+    "commonMistake": "Dumbani koʻtarish uchun oyoqni silkitish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Yigʻing",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Chalqancha yoting, tizzalar bukib koʻtarilgan, qoʻllar yonda",
+      "Tizzalarni koʻkrakka tortib, dumbani koʻtaring",
+      "Oyoq polga tegay deguncha sekin tushiring"
+    ]
+  },
+  "reverse-plank": {
+    "name": "Teskari planka",
+    "cues": [
+      "Tana toʻgʻrilanguncha tosni koʻtaring",
+      "Qoʻllar yelka ostida boʻlsin",
+      "Dumbani siqing"
+    ],
+    "commonMistake": "Tosning tushib ketishi",
+    "breathingCue": "Tinch nafas oling, nafasni ushlab turmang",
+    "phaseLabels": [
+      "Ushlang",
+      "Ushlang",
+      "Ushlang"
+    ],
+    "instructions": [
+      "Oyoqlarni uzatib oʻtiring, qoʻllarni orqaga qoʻying",
+      "Kaft va tovonlarga tayanib, tosni koʻtaring",
+      "Tanani toʻgʻri tutib, nafas oling"
+    ]
+  },
+  "russian-twist": {
+    "name": "Oʻtirib burilish",
+    "cues": [
+      "Faqat qoʻlni emas, yelkani ham buring",
+      "Orqa toʻgʻri, koʻkrak ochiq boʻlsin",
+      "Tovonlar qimirlamasin"
+    ],
+    "commonMistake": "Orqani bukchaytirish",
+    "breathingCue": "Burilganda nafas chiqaring, oʻrtada oling",
+    "phaseLabels": [
+      "Buriling",
+      "Ushlang",
+      "Qayting"
+    ],
+    "instructions": [
+      "Tizzalarni bukib oʻtiring, biroz orqaga engashing, qoʻllarni birlashtiring",
+      "Yelkani bir yonga burib, qoʻlni bel yoniga olib boring",
+      "Oʻrtaga qaytib, ikkinchi tomonga buriling"
+    ]
+  },
+  "scissor-kicks": {
+    "name": "Oyoq qaychisi",
+    "cues": [
+      "Ikkala oyoq toʻgʻri tursin",
+      "Bel polga tegib tursin",
+      "Oyoqlarni sekin va nazorat bilan almashtiring"
+    ],
+    "commonMistake": "Belning poldan koʻtarilishi",
+    "breathingCue": "Bir tekis nafas oling",
+    "phaseLabels": [
+      "Almashtiring",
+      "Ushlang",
+      "Almashtiring"
+    ],
+    "instructions": [
+      "Chalqancha yotib, qoʻllarni dumba ostiga qoʻying",
+      "Bir oyoqni baland koʻtaring, ikkinchisi pol ustida tursin",
+      "Oyoqlarni qaychidek almashtiring"
+    ]
+  },
+  "side-plank": {
+    "name": "Yon planka",
+    "cues": [
+      "Tirsak yelka ostida boʻlsin",
+      "Tosni koʻtarib, tanani toʻgʻrilang",
+      "Biqin mushaklarini siqing"
+    ],
+    "commonMistake": "Tosning polga tushib ketishi",
+    "breathingCue": "Tinch nafas oling, nafasni ushlab turmang",
+    "phaseLabels": [
+      "Ushlang",
+      "Ushlang",
+      "Ushlang"
+    ],
+    "instructions": [
+      "Yonboshlab yoting, tirsak yelka ostida",
+      "Boshdan oyoqqacha toʻgʻri boʻlguncha tosni koʻtaring",
+      "Ushlab turing, keyin tomonni almashtiring"
+    ]
+  },
+  "side-plank-leg-lift": {
+    "name": "Yon plankada oyoq koʻtarish",
+    "cues": [
+      "Tosni doim baland tuting",
+      "Tosni burmay, ustki oyoqni koʻtaring",
+      "Sekin va nazorat bilan bajaring"
+    ],
+    "commonMistake": "Oyoq koʻtarilganda tosni tushirib yuborish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Yon plankada tanani toʻgʻri tuting",
+      "Ustki oyoqni toʻgʻri holda biroz koʻtaring",
+      "Sekin tushiring, takrorlarni tugatib, tomonni almashtiring"
+    ]
+  },
+  "sit-ups": {
+    "name": "Yotib-turish",
+    "cues": [
+      "Tovonlar poldan uzilmasin",
+      "Qorin kuchi bilan oxirigacha turing",
+      "Sekin va nazorat bilan yoting"
+    ],
+    "commonMistake": "Tezlashish uchun qoʻllarni silkitish",
+    "breathingCue": "Turganda nafas chiqaring, yotganda oling",
+    "phaseLabels": [
+      "Turing",
+      "Ushlang",
+      "Yoting"
+    ],
+    "instructions": [
+      "Chalqancha yoting, tizzalar bukilgan, qoʻllar koʻkrakda",
+      "Koʻkrak tizzaga yaqinlashguncha turing",
+      "Polga sekin yoting"
+    ]
+  },
+  "v-ups": {
+    "name": "V shaklida koʻtarilish",
+    "cues": [
+      "Oyoqlar toʻgʻri tursin",
+      "Qoʻllarni oyoq uchiga choʻzing",
+      "Beldan bir tekis bukiling"
+    ],
+    "commonMistake": "Tizzani bukish yoki orqani bukchaytirish",
+    "breathingCue": "Bukilganda nafas chiqaring, yotganda oling",
+    "phaseLabels": [
+      "Bukiling",
+      "Ushlang",
+      "Yoting"
+    ],
+    "instructions": [
+      "Chalqancha yoting, qoʻllar bosh ortida, oyoqlar toʻgʻri",
+      "Qoʻl va oyoqlarni bir vaqtda koʻtarib, yaqinlashtiring",
+      "Polga tekkizmay, sekin tushing"
+    ]
+  },
+  "bodyweight-reverse-lunge": {
+    "name": "Orqaga vipad",
+    "cues": [
+      "Oldingi tizza tovon ustida qoladigan qilib uzoqroq qadamlang",
+      "Oldingi tovon bilan itaring",
+      "Koʻkrakni baland tuting"
+    ],
+    "commonMistake": "Oldingi tizzaning ichkariga kirib ketishi",
+    "breathingCue": "Tushganda nafas oling, turganda chiqaring",
+    "phaseLabels": [
+      "Orqaga qadam",
+      "Ushlang",
+      "Turing"
+    ],
+    "instructions": [
+      "Oyoqlarni tos kengligida qoʻyib, tik turing",
+      "Bir oyoqni orqaga qoʻyib, ikkala tizzani buking",
+      "Oldingi oyoq bilan itarib turing va oyoqni almashtiring"
+    ]
+  },
+  "bodyweight-squat": {
+    "name": "Oʻtirib-turish",
+    "cues": [
+      "Tizzalar oyoq uchi yoʻnalishida boʻlsin",
+      "Stulga oʻtirgandek orqaga oʻtiring",
+      "Koʻkrak ochiq, tovonlar polda boʻlsin"
+    ],
+    "commonMistake": "Tizzalarning ichkariga kirib ketishi",
+    "breathingCue": "Oʻtirganda nafas oling, turganda chiqaring",
+    "phaseLabels": [
+      "Oʻtiring",
+      "Ushlang",
+      "Turing"
+    ],
+    "instructions": [
+      "Oyoqlarni yelka kengligida qoʻying, uchlari biroz tashqariga",
+      "Tizzalarni bukib, dumbani orqaga oling",
+      "Butun oyoq kafti bilan itarib turing"
+    ]
+  },
+  "cossack-squat": {
+    "name": "Yon tomonga chuqur oʻtirish",
+    "cues": [
+      "Toʻgʻri oyoqning tovoni polda qolsin",
+      "Bukilgan oyoq ustiga orqaga oʻtiring",
+      "Koʻkrakni baland tuting"
+    ],
+    "commonMistake": "Bukilgan oyoqning tovonini koʻtarish",
+    "breathingCue": "Oʻtirganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Yonga oʻtiring",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Oyoqlarni juda keng qoʻying",
+      "Bir tizzani bukib, oʻsha tomonga oʻtiring, ikkinchi oyoq toʻgʻri tursin",
+      "Oʻrtaga qaytib, tomonni almashtiring"
+    ]
+  },
+  "fire-hydrant": {
+    "name": "Tizzani yonga koʻtarish",
+    "cues": [
+      "Tos polga parallel tursin",
+      "Tizzani yon tomonga koʻtaring",
+      "Orqani tekis tuting"
+    ],
+    "commonMistake": "Tanani boshqa tomonga ogʻdirish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Qoʻl va tizzalarga tayaning",
+      "Bukilgan tizzani tos balandligigacha yonga koʻtaring",
+      "Sekin tushiring, takrorlarni tugatib, oyoqni almashtiring"
+    ]
+  },
+  "frog-pump": {
+    "name": "Qurbaqa koʻprigi",
+    "cues": [
+      "Oyoq kaftlarini bir-biriga bosing",
+      "Tepada dumbani siqing",
+      "Qovurgʻalarni pastda tuting"
+    ],
+    "commonMistake": "Tepada belni egib yuborish",
+    "breathingCue": "Koʻtarilganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Chalqancha yoting, oyoq kaftlari birlashgan, tizzalar yonga ochiq",
+      "Dumbani siqib, tosni koʻtaring",
+      "Sekin tushirib, takrorlang"
+    ]
+  },
+  "glute-bridge": {
+    "name": "Dumba koʻprigi",
+    "cues": [
+      "Tovonlar bilan itaring",
+      "Tepada dumbani siqing",
+      "Tana toʻgʻri chiziq boʻlganda toʻxtang"
+    ],
+    "commonMistake": "Balandroq chiqish uchun belni egish",
+    "breathingCue": "Koʻtarilganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Chalqancha yoting, tizzalar bukilgan, tovonlar dumbaga yaqin",
+      "Tovonlar bilan itarib, tosni koʻtaring",
+      "Sekin polga tushiring"
+    ]
+  },
+  "glute-kickback": {
+    "name": "Oyoqni orqaga koʻtarish",
+    "cues": [
+      "Oyoqni bel bilan emas, dumba bilan koʻtaring",
+      "Tosni tekis tuting",
+      "Tepada biroz toʻxtang"
+    ],
+    "commonMistake": "Belni egib yuborish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Qoʻl va tizzalarga tayaning",
+      "Bukilgan oyoqni son tana bilan tenglashguncha orqaga koʻtaring",
+      "Sekin tushiring, takrorlarni tugatib, oyoqni almashtiring"
+    ]
+  },
+  "jump-squat": {
+    "name": "Sakrab oʻtirib-turish",
+    "cues": [
+      "Butun oyoq kaftiga yumshoq tushing",
+      "Tizzalar oyoq uchi yoʻnalishida boʻlsin",
+      "Toʻxtamay keyingi oʻtirishga oʻting"
+    ],
+    "commonMistake": "Toʻgʻri va qotgan tizzaga tushish",
+    "breathingCue": "Oʻtirganda nafas oling, sakraganda chiqaring",
+    "phaseLabels": [
+      "Sakrang",
+      "Havoda",
+      "Yumshoq tushing"
+    ],
+    "instructions": [
+      "Oyoqlarni yelka kengligida qoʻying",
+      "Oʻtirib, tepaga sakrang",
+      "Tizzalarni bukib, yumshoq tushing"
+    ]
+  },
+  "lunge": {
+    "name": "Oldinga vipad",
+    "cues": [
+      "Oldingi tizza tovon ustida tursin",
+      "Yetarlicha uzun qadam tashlang",
+      "Orqani toʻgʻri tuting"
+    ],
+    "commonMistake": "Oldingi tizzaning oyoq uchidan ancha oʻtib ketishi",
+    "breathingCue": "Tushganda nafas oling, qaytganda chiqaring",
+    "phaseLabels": [
+      "Oldinga qadam",
+      "Ushlang",
+      "Qayting"
+    ],
+    "instructions": [
+      "Oyoqlarni juftlab, tik turing",
+      "Oldinga qadam tashlab, ikkala tizzani toʻgʻri burchakka yaqin buking",
+      "Oldingi oyoq bilan itarib qayting va oyoqni almashtiring"
+    ]
+  },
+  "side-lunge": {
+    "name": "Yonga vipad",
+    "cues": [
+      "Ikkala tovon polda qolsin",
+      "Bukilgan oyoq ustiga orqaga oʻtiring",
+      "Ikkinchi oyoq toʻgʻri tursin"
+    ],
+    "commonMistake": "Orqani oldinga bukish",
+    "breathingCue": "Tushganda nafas oling, qaytganda chiqaring",
+    "phaseLabels": [
+      "Yonga qadam",
+      "Ushlang",
+      "Qayting"
+    ],
+    "instructions": [
+      "Oyoqlarni juftlab turing",
+      "Yonga keng qadam tashlab, oʻsha tizzani buking",
+      "Oʻrtaga itarib qayting va tomonni almashtiring"
+    ]
+  },
+  "single-leg-glute-bridge": {
+    "name": "Bir oyoqda dumba koʻprigi",
+    "cues": [
+      "Poldagi tovon bilan itaring",
+      "Tosni tekis tuting",
+      "Tepada dumbani siqing"
+    ],
+    "commonMistake": "Tosning boʻsh oyoq tomoni tushib ketishi",
+    "breathingCue": "Koʻtarilganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Chalqancha yoting, bir tovon polda, ikkinchi oyoq toʻgʻri",
+      "Tovon bilan itarib, tosni koʻtaring",
+      "Sekin tushiring, takrorlarni tugatib, oyoqni almashtiring"
+    ]
+  },
+  "skater-jump": {
+    "name": "Konkichi sakrashi",
+    "cues": [
+      "Bir oyoqqa yumshoq tushing",
+      "Tushganda tizzani buking",
+      "Koʻkrakni baland tuting"
+    ],
+    "commonMistake": "Toʻgʻri tizzaga tushish",
+    "breathingCue": "Sakraganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Sakrang",
+      "Tushing",
+      "Ushlang"
+    ],
+    "instructions": [
+      "Tizzani biroz bukib, bir oyoqda turing",
+      "Yon tomonga, ikkinchi oyoqqa sakrang",
+      "Yumshoq tushib, boʻsh oyoqni orqaga oʻtkazing"
+    ]
+  },
+  "split-squat": {
+    "name": "Joyida vipad",
+    "cues": [
+      "Oldingi tovon polda qolsin",
+      "Oldinga emas, tik pastga tushing",
+      "Koʻkrakni baland tuting"
+    ],
+    "commonMistake": "Oldingi tizzani juda oldinga surish",
+    "breathingCue": "Tushganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Koʻtariling",
+      "Ushlang",
+      "Tushing"
+    ],
+    "instructions": [
+      "Bir oyoqni ancha oldinga qoʻyib turing",
+      "Ikkala tizzani bukib, tik pastga tushing",
+      "Oldingi oyoq bilan itarib koʻtariling, keyin tomonni almashtiring"
+    ]
+  },
+  "squat-pulse": {
+    "name": "Past holatda tebranish",
+    "cues": [
+      "Doim pastda turing",
+      "Bir necha santimetr harakat qiling",
+      "Ogʻirlik butun oyoq kaftida boʻlsin"
+    ],
+    "commonMistake": "Orada juda baland turib ketish",
+    "breathingCue": "Qisqa va bir tekis nafas oling",
+    "phaseLabels": [
+      "Tepaga",
+      "Pastda turing",
+      "Pastga"
+    ],
+    "instructions": [
+      "Oʻtirish holatini oling",
+      "Bir necha santimetr koʻtarilib, yana tushing",
+      "Tugaguncha son mushaklarini boʻshashtirmang"
+    ]
+  },
+  "wall-sit": {
+    "name": "Devorga suyanib oʻtirish",
+    "cues": [
+      "Tizzalar toʻpiq ustida boʻlsin",
+      "Orqani devorga bosib turing",
+      "Sonlar polga deyarli parallel tursin"
+    ],
+    "commonMistake": "Qoʻllar bilan tizzaga tayanish",
+    "breathingCue": "Tinch nafas oling, nafasni ushlab turmang",
+    "phaseLabels": [
+      "Ushlang",
+      "Ushlang",
+      "Ushlang"
+    ],
+    "instructions": [
+      "Orqani devorga tirab, oyoqlarni oldinga qoʻying",
+      "Tizzalar toʻgʻri burchak hosil qilguncha pastga siljing",
+      "Shu holatda turib, nafas oling"
+    ]
+  },
+  "walking-lunge": {
+    "name": "Yurib vipad",
+    "cues": [
+      "Uzun qadam tashlang, tanani tik tuting",
+      "Oldingi tizza tovon ustida tursin",
+      "Oldingi tovon bilan itaring"
+    ],
+    "commonMistake": "Koʻkrakni oldinga engashtirish",
+    "breathingCue": "Tushganda nafas oling, qadam tashlaganda chiqaring",
+    "phaseLabels": [
+      "Qadam",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Tik turing",
+      "Oldinga qadam tashlab, ikkala tizzani buking",
+      "Koʻtarilib, orqadagi oyoqni keyingi qadamga oʻtkazing"
+    ]
+  },
+  "plyo-lunge": {
+    "name": "Sakrab vipad",
+    "cues": [
+      "Sakrab, havoda oyoqlarni almashtiring",
+      "Tizzalarni bukib, yumshoq tushing",
+      "Koʻkrakni baland tuting"
+    ],
+    "commonMistake": "Orqa tizzani polga urish",
+    "breathingCue": "Sakraganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Sakrang",
+      "Almashtiring",
+      "Tushing"
+    ],
+    "instructions": [
+      "Ikkala tizzani bukib, vipad holatida turing",
+      "Tepaga sakrab, havoda oyoqlarni almashtiring",
+      "Ikkinchi tomonda vipad holatiga tushing"
+    ]
+  },
+  "standing-hip-abduction": {
+    "name": "Turib oyoqni yonga koʻtarish",
+    "cues": [
+      "Tik turing, yonga ogʻmang",
+      "Oyoqni son kuchi bilan koʻtaring",
+      "Oyoq uchi oldinga qarasin"
+    ],
+    "commonMistake": "Oyoqni silkitish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Devor yoki stulni ushlab, tik turing",
+      "Toʻgʻri oyoqni yonga koʻtaring",
+      "Sekin tushiring, takrorlarni tugatib, oyoqni almashtiring"
+    ]
+  },
+  "bodyweight-calf-raise": {
+    "name": "Oyoq uchiga koʻtarilish",
+    "cues": [
+      "Tovonlarni imkon qadar baland koʻtaring",
+      "Bosh barmoqqa tayaning",
+      "Sekin tushing"
+    ],
+    "commonMistake": "Pastda sakrab yuborish",
+    "breathingCue": "Koʻtarilganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Koʻtariling",
+      "Ushlang",
+      "Tushing"
+    ],
+    "instructions": [
+      "Oyoqlarni tos kengligida qoʻyib, tik turing",
+      "Oyoq uchiga koʻtariling",
+      "Tovonlarni sekin polga tushiring"
+    ]
+  },
+  "single-leg-calf-raise": {
+    "name": "Bir oyoq uchiga koʻtarilish",
+    "cues": [
+      "Muvozanat uchun bir qoʻl bilan devorni ushlang",
+      "Oyoq uchiga toʻliq koʻtariling",
+      "Sekin tushing"
+    ],
+    "commonMistake": "Oyoqning tashqi chetiga ogʻish",
+    "breathingCue": "Koʻtarilganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Koʻtariling",
+      "Ushlang",
+      "Tushing"
+    ],
+    "instructions": [
+      "Devorni yengil ushlab, bir oyoqda turing",
+      "Oyoq uchiga baland koʻtariling",
+      "Sekin tushing, takrorlarni tugatib, oyoqni almashtiring"
+    ]
+  },
+  "bodyweight-good-morning": {
+    "name": "Oldinga engashish",
+    "cues": [
+      "Shunchaki egilmang, dumbani orqaga oling",
+      "Orqani toʻgʻri tuting",
+      "Tizzalar sal bukilgan boʻlsin"
+    ],
+    "commonMistake": "Orqani bukchaytirish",
+    "breathingCue": "Engashganda nafas oling, turganda chiqaring",
+    "phaseLabels": [
+      "Engashing",
+      "Ushlang",
+      "Turing"
+    ],
+    "instructions": [
+      "Qoʻllarni bosh ortiga qoʻyib, tik turing",
+      "Dumbani orqaga olib, koʻkrakni oldinga engashtiring",
+      "Dumbani siqib turing"
+    ]
+  },
+  "superman": {
+    "name": "Supermen",
+    "cues": [
+      "Koʻkrak va oyoqlarni birga koʻtaring",
+      "Boʻyin toʻgʻri tursin, polga qarang",
+      "Dumbani siqing"
+    ],
+    "commonMistake": "Boshni juda baland koʻtarish",
+    "breathingCue": "Koʻtarilganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Qorin bilan yotib, qoʻllarni oldinga choʻzing",
+      "Qoʻl, koʻkrak va oyoqlarni poldan koʻtaring",
+      "Sekin tushirib, takrorlang"
+    ]
+  },
+  "pike-push-ups": {
+    "name": "Tik otjimaniya",
+    "cues": [
+      "Dumbani baland tuting, tana teskari V boʻlsin",
+      "Bosh tepasini polga yaqinlashtiring",
+      "Tirsaklar orqaga qarasin"
+    ],
+    "commonMistake": "Dumbani tushirib yuborish",
+    "breathingCue": "Tushganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Tushing",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Qoʻl va oyoqlarni polga qoʻyib, dumbani baland koʻtaring",
+      "Tirsaklarni bukib, boshni qoʻllar orasiga tushiring",
+      "Qoʻllar toʻgʻrilanguncha koʻtariling"
+    ]
+  },
+  "downward-dog-to-plank": {
+    "name": "Teskari V dan plankaga",
+    "cues": [
+      "Ikki holat orasida sekin harakatlaning",
+      "Qoʻllar toʻgʻri tursin",
+      "Plankada tanani toʻgʻri tuting"
+    ],
+    "commonMistake": "Plankada belning osilib qolishi",
+    "breathingCue": "Oldinga oʻtganda nafas oling, qaytganda chiqaring",
+    "phaseLabels": [
+      "Oldinga",
+      "Ushlang",
+      "Orqaga"
+    ],
+    "instructions": [
+      "Dumbani koʻtarib, tanani teskari V holatiga keltiring",
+      "Tana toʻgʻrilanguncha oldinga, plankaga oʻting",
+      "Dumbani orqaga va tepaga olib qayting"
+    ]
+  },
+  "inchworm": {
+    "name": "Qurt yurishi",
+    "cues": [
+      "Oyoqlarni imkon qadar toʻgʻri tuting",
+      "Qoʻllar bilan kichik qadam tashlang",
+      "Plankada qorinni tarang tuting"
+    ],
+    "commonMistake": "Plankada tosni tushirib yuborish",
+    "breathingCue": "Bir tekis nafas oling, qoʻllar oldinga yurganda chiqaring",
+    "phaseLabels": [
+      "Oldinga",
+      "Planka",
+      "Qayting"
+    ],
+    "instructions": [
+      "Turib oldinga engashing, qoʻllar polga tegsin",
+      "Qoʻllar bilan plankagacha oldinga yuring",
+      "Oyoqlarni qoʻllarga yaqinlashtirib, turing"
+    ]
+  },
+  "jumping-jacks": {
+    "name": "Qoʻl-oyoqni ochib sakrash",
+    "cues": [
+      "Oyoq uchiga yumshoq tushing",
+      "Qoʻllarni toʻliq tepaga koʻtaring",
+      "Bir xil maromda sakrang"
+    ],
+    "commonMistake": "Tovonga qattiq tushish",
+    "breathingCue": "Bir tekis nafas oling, ikki sakrashda bir marta",
+    "phaseLabels": [
+      "Oching",
+      "Ushlang",
+      "Yoping"
+    ],
+    "instructions": [
+      "Oyoqlar juft, qoʻllar yonda turing",
+      "Sakrab oyoqlarni oching, qoʻllarni tepaga koʻtaring",
+      "Sakrab boshlangʻich holatga qayting"
+    ]
+  },
+  "bear-crawl": {
+    "name": "Ayiq yurishi",
+    "cues": [
+      "Tizzalar poldan sal koʻtarilib tursin",
+      "Qarama-qarshi qoʻl va oyoqni birga qoʻying",
+      "Orqani tekis tuting"
+    ],
+    "commonMistake": "Dumbani baland koʻtarib yuborish",
+    "breathingCue": "Yurganda bir tekis nafas oling",
+    "phaseLabels": [
+      "Qadam",
+      "Qadam",
+      "Qadam"
+    ],
+    "instructions": [
+      "Qoʻl va oyoq uchiga tayaning, tizzalar poldan sal baland",
+      "Qarama-qarshi qoʻl va oyoq bilan oldinga qadamlang",
+      "Orqani tekis tutib, sekin yuring"
+    ]
+  },
+  "crab-dips": {
+    "name": "Orqaga tayanib tushish",
+    "cues": [
+      "Dumba polga tegmasin",
+      "Tirsaklarni toʻgʻri orqaga buking",
+      "Kaftlar bilan itaring"
+    ],
+    "commonMistake": "Tirsaklarni yonga yoyib yuborish",
+    "breathingCue": "Tushganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Tushing",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Oʻtirib, qoʻllarni orqaga qoʻying va dumbani koʻtaring",
+      "Tirsaklarni bukib, tanani biroz tushiring",
+      "Qoʻllar toʻgʻrilanguncha koʻtariling"
+    ]
+  },
+  "worlds-greatest-stretch": {
+    "name": "Vipadda koʻkrak ochish",
+    "cues": [
+      "Orqadagi oyoq toʻgʻri va tarang tursin",
+      "Koʻkrakni oldingi oyoq tomonga oching",
+      "Sekin bajaring va nafas oling"
+    ],
+    "commonMistake": "Holatlardan shoshib oʻtib ketish",
+    "breathingCue": "Chuqur nafas oling, burilganda chiqaring",
+    "phaseLabels": [
+      "Oching",
+      "Ushlang",
+      "Qayting"
+    ],
+    "instructions": [
+      "Oldinga uzun qadam tashlab, ikkala qoʻlni polga qoʻying",
+      "Bir qoʻlni koʻtarib, koʻkrakni oldingi oyoq tomonga buring",
+      "Qoʻlni tushirib, tomonni almashtiring"
+    ]
+  },
+  "childs-pose": {
+    "name": "Bola holati",
+    "cues": [
+      "Dumbani tovonlarga tushiring",
+      "Qoʻllarni oldinga choʻzib, boshni boʻshashtiring",
+      "Nafasni orqaga yoʻnaltirib, sekin oling"
+    ],
+    "commonMistake": "Nafasni ushlash yoki dumbani kuch bilan bosish",
+    "breathingCue": "Sekin va chuqur nafas oling",
+    "phaseLabels": [
+      "Boʻshashing",
+      "Nafas oling",
+      "Boʻshashing"
+    ],
+    "instructions": [
+      "Tiz choʻkib, tovonlarga oʻtiring",
+      "Qoʻllarni oldinga surib, peshonani polga qoʻying",
+      "Sekin nafas olib, boʻshashing"
+    ]
+  },
+  "cobra-stretch": {
+    "name": "Kobra choʻzilishi",
+    "cues": [
+      "Asosan orqa bilan koʻtariling, qoʻl yordam bersin",
+      "Yelkalarni quloqdan uzoq tuting",
+      "Tos polda qolsin"
+    ],
+    "commonMistake": "Qoʻl bilan qattiq itarib, belni ortiqcha egish",
+    "breathingCue": "Koʻtarilganda nafas oling, tushganda chiqaring",
+    "phaseLabels": [
+      "Koʻtariling",
+      "Ushlang",
+      "Tushing"
+    ],
+    "instructions": [
+      "Qorin bilan yotib, kaftlarni yelka ostiga qoʻying",
+      "Tosni poldan uzmay, koʻkrakni sekin koʻtaring",
+      "Ushlab turing, keyin sekin tushing"
+    ]
+  },
+  "downward-dog": {
+    "name": "Teskari V choʻzilishi",
+    "cues": [
+      "Dumbani tepaga va orqaga oling",
+      "Kaftlarni polga bosing",
+      "Oyoq tortilsa, tizzani sal buking"
+    ],
+    "commonMistake": "Oyoqni toʻgʻri tutaman deb orqani bukchaytirish",
+    "breathingCue": "Sekin va chuqur nafas oling",
+    "phaseLabels": [
+      "Bosing",
+      "Ushlang",
+      "Bosing"
+    ],
+    "instructions": [
+      "Qoʻl va tizzalarga tayaning",
+      "Dumbani tepaga koʻtarib, teskari V shaklini oling",
+      "Tovonlarni pol tomonga bosib, nafas oling"
+    ]
+  },
+  "kneeling-hip-flexor-stretch": {
+    "name": "Tizzada son choʻzish",
+    "cues": [
+      "Oldinga siljishdan oldin dumbani ostga torting",
+      "Orqadagi oyoq dumbasini siqing",
+      "Koʻkrakni baland tuting"
+    ],
+    "commonMistake": "Belni egib yuborish",
+    "breathingCue": "Sekin va chuqur nafas oling",
+    "phaseLabels": [
+      "Siljing",
+      "Ushlang",
+      "Boʻshating"
+    ],
+    "instructions": [
+      "Bir tizzada turib, ikkinchi oyoqni oldinga qoʻying",
+      "Dumbani ostga tortib, biroz oldinga siljing",
+      "Ushlab turing, keyin tomonni almashtiring"
+    ]
+  },
+  "seated-forward-fold": {
+    "name": "Oʻtirib oldinga engashish",
+    "cues": [
+      "Bosh bilan emas, koʻkrak bilan engashing",
+      "Tizzalar sal bukilgan boʻlsin",
+      "Sekin choʻziling, silkinmang"
+    ],
+    "commonMistake": "Barmoqqa yetish uchun orqani bukchaytirish",
+    "breathingCue": "Engashganda nafas chiqaring, keyin sekin nafas oling",
+    "phaseLabels": [
+      "Engashing",
+      "Ushlang",
+      "Boʻshating"
+    ],
+    "instructions": [
+      "Oyoqlarni oldinga uzatib oʻtiring",
+      "Beldan engashib, oyoq uchiga choʻziling",
+      "Choʻzilgan holda turib, nafas oling"
+    ]
+  },
+  "standing-quad-stretch": {
+    "name": "Turib son oldini choʻzish",
+    "cues": [
+      "Tizzalarni bir-biriga yaqin tuting",
+      "Tovonni dumbaga yumshoq torting",
+      "Tik turing, biror narsani ushlab oling"
+    ],
+    "commonMistake": "Tizzani yonga tortib yuborish",
+    "breathingCue": "Sekin va chuqur nafas oling",
+    "phaseLabels": [
+      "Torting",
+      "Ushlang",
+      "Qoʻyib yuboring"
+    ],
+    "instructions": [
+      "Devor yoki stulni ushlab, tik turing",
+      "Bir tizzani bukib, oyoq uchini orqada ushlang",
+      "Ushlab turing, keyin oyoqni almashtiring"
+    ]
+  },
+  "standing-calf-stretch": {
+    "name": "Turib boldir choʻzish",
+    "cues": [
+      "Orqadagi tovon polda qolsin",
+      "Orqadagi tizza toʻgʻri tursin",
+      "Butun tana bilan oldinga engashing"
+    ],
+    "commonMistake": "Orqadagi tovonni koʻtarish",
+    "breathingCue": "Sekin va chuqur nafas oling",
+    "phaseLabels": [
+      "Engashing",
+      "Ushlang",
+      "Boʻshating"
+    ],
+    "instructions": [
+      "Devorga qarab, bir oyoqni orqaga qoʻying",
+      "Orqadagi tovonni koʻtarmay, oldinga engashing",
+      "Ushlab turing, keyin oyoqni almashtiring"
+    ]
+  },
+  "cross-body-shoulder-stretch": {
+    "name": "Yelkani choʻzish",
+    "cues": [
+      "Yelkani quloqdan uzoq, pastda tuting",
+      "Qoʻlni ikkinchi qoʻl bilan yumshoq torting",
+      "Koʻkrak oldinga qarasin"
+    ],
+    "commonMistake": "Butun tanani burib yuborish",
+    "breathingCue": "Sekin va chuqur nafas oling",
+    "phaseLabels": [
+      "Torting",
+      "Ushlang",
+      "Qoʻyib yuboring"
+    ],
+    "instructions": [
+      "Tik turing yoki oʻtiring",
+      "Toʻgʻri qoʻlni koʻkrak oldidan oʻtkazib, ikkinchi qoʻl bilan ushlang",
+      "Ushlab turing, keyin tomonni almashtiring"
+    ]
+  },
+  "overhead-triceps-stretch": {
+    "name": "Tritsepsni choʻzish",
+    "cues": [
+      "Tirsak tepaga qarasin",
+      "Tirsakni orqaga yumshoq bosing",
+      "Qovurgʻalarni pastda tuting"
+    ],
+    "commonMistake": "Belni egib yuborish",
+    "breathingCue": "Sekin va chuqur nafas oling",
+    "phaseLabels": [
+      "Bosing",
+      "Ushlang",
+      "Qoʻyib yuboring"
+    ],
+    "instructions": [
+      "Tik turib yoki oʻtirib, bir qoʻlni koʻtaring",
+      "Tirsakni bukib, kaftni boʻyin ortiga qoʻying",
+      "Ikkinchi qoʻl bilan tirsakni yumshoq bosing, ushlang, keyin almashtiring"
+    ]
+  },
+  "supine-spinal-twist": {
+    "name": "Yotib belni burish",
+    "cues": [
+      "Ikkala yelka polda qolsin",
+      "Tizzalarni yonga sekin tushiring",
+      "Tizzaga teskari tomonga qarang"
+    ],
+    "commonMistake": "Yelkani poldan koʻtarish",
+    "breathingCue": "Sekin va chuqur nafas oling",
+    "phaseLabels": [
+      "Buriling",
+      "Ushlang",
+      "Qayting"
+    ],
+    "instructions": [
+      "Chalqancha yoting, tizzalar bukilgan, qoʻllar yonga ochiq",
+      "Ikkala tizzani bir yonga tushiring",
+      "Ushlab turing, keyin qaytib, tomonni almashtiring"
+    ]
+  },
+  "neck-side-stretch": {
+    "name": "Boʻyinni yonga choʻzish",
+    "cues": [
+      "Yelkalarni boʻshashtiring",
+      "Boshni yumshoq eging, kuch ishlatmang",
+      "Yuz oldinga qarasin"
+    ],
+    "commonMistake": "Boshni qoʻl bilan qattiq tortish",
+    "breathingCue": "Sekin va chuqur nafas oling",
+    "phaseLabels": [
+      "Eging",
+      "Ushlang",
+      "Qayting"
+    ],
+    "instructions": [
+      "Tik oʻtiring yoki turing",
+      "Boshni bir yelka tomonga eging",
+      "Ushlab turing, sekin qaytib, tomonni almashtiring"
+    ]
+  },
+  "db-goblet-squat": {
+    "name": "Gantel bilan oʻtirib-turish",
+    "cues": [
+      "Gantelni koʻkrakka yaqin tuting",
+      "Tirsaklar tizzalar ichida boʻlsin",
+      "Tovonlar polda qolsin"
+    ],
+    "commonMistake": "Gantel sizni oldinga tortib ketishi",
+    "breathingCue": "Oʻtirganda nafas oling, turganda chiqaring",
+    "phaseLabels": [
+      "Oʻtiring",
+      "Ushlang",
+      "Turing"
+    ],
+    "instructions": [
+      "Oyoqlarni yelka kengligida qoʻying, gantelni koʻkrakda ushlang",
+      "Koʻkrakni baland tutib, oyoqlar orasiga oʻtiring",
+      "Tovonlar bilan itarib turing"
+    ]
+  },
+  "dumbbell-romanian-deadlift": {
+    "name": "Gantel bilan oldinga engashish",
+    "cues": [
+      "Dumbani orqaga oling",
+      "Gantellar oyoqqa yaqin yursin",
+      "Orqani toʻgʻri tuting"
+    ],
+    "commonMistake": "Dumbani orqaga olish oʻrniga oʻtirib ketish",
+    "breathingCue": "Engashganda nafas oling, turganda chiqaring",
+    "phaseLabels": [
+      "Engashing",
+      "Ushlang",
+      "Turing"
+    ],
+    "instructions": [
+      "Gantellarni son oldida ushlab, tik turing",
+      "Dumbani orqaga olib, gantellarni oyoq boʻylab tushiring",
+      "Dumbani siqib turing"
+    ]
+  },
+  "dumbbell-split-squat": {
+    "name": "Gantel bilan joyida vipad",
+    "cues": [
+      "Gantellarni yonda tuting",
+      "Tik pastga tushing",
+      "Oldingi tovon polda qolsin"
+    ],
+    "commonMistake": "Oldingi oyoq ustiga engashish",
+    "breathingCue": "Tushganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Tushing",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Bir oyoqni oldinga qoʻying, har qoʻlda gantel",
+      "Ikkala tizzani bukib, tik pastga tushing",
+      "Oldingi oyoq bilan itarib koʻtariling, keyin tomonni almashtiring"
+    ]
+  },
+  "bent-over-db-row": {
+    "name": "Engashib gantel tortish",
+    "cues": [
+      "Orqa toʻgʻri, koʻkrak ochiq boʻlsin",
+      "Tirsaklarni belga torting",
+      "Boʻyin orqa bilan bir chiziqda tursin"
+    ],
+    "commonMistake": "Orqani bukchaytirish",
+    "breathingCue": "Tortganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Torting",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Orqani toʻgʻri tutib engashing, gantellar osilib tursin",
+      "Gantellarni bel tomonga torting",
+      "Sekin tushiring"
+    ]
+  },
+  "renegade-row": {
+    "name": "Plankada gantel tortish",
+    "cues": [
+      "Tos imkon qadar qimirlamasin",
+      "Tirsakni bel tomonga torting",
+      "Ikkinchi qoʻlni polga bosing"
+    ],
+    "commonMistake": "Har tortishda tanani burib yuborish",
+    "breathingCue": "Tortganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Torting",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Qoʻllarni gantellarga qoʻyib, baland planka holatini oling",
+      "Bir gantelni biqinga torting",
+      "Tushirib, qoʻlni almashtiring"
+    ]
+  },
+  "dumbbell-floor-press": {
+    "name": "Polda yotib gantel koʻtarish",
+    "cues": [
+      "Tirsaklar tanaga 45 daraja burchakda boʻlsin",
+      "Koʻkrak ustidan tik tepaga koʻtaring",
+      "Qoʻl polga tekkanda biroz toʻxtang"
+    ],
+    "commonMistake": "Tirsaklarni polga urib sakratish",
+    "breathingCue": "Tushirganda nafas oling, koʻtarganda chiqaring",
+    "phaseLabels": [
+      "Tushiring",
+      "Ushlang",
+      "Koʻtaring"
+    ],
+    "instructions": [
+      "Chalqancha yoting, tizzalar bukilgan, gantellar koʻkrak ustida",
+      "Tirsaklar polga tekkuncha tushiring",
+      "Gantellarni tik tepaga koʻtaring"
+    ]
+  },
+  "dumbbell-shoulder-press": {
+    "name": "Gantelni yelkadan koʻtarish",
+    "cues": [
+      "Qovurgʻalar pastda, qorin tarang tursin",
+      "Oldinga emas, tik tepaga koʻtaring",
+      "Tirsaklar tanadan sal oldinda boʻlsin"
+    ],
+    "commonMistake": "Belni egib yuborish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Turib yoki oʻtirib, gantellarni yelkada ushlang",
+      "Qoʻllar toʻgʻrilanguncha tepaga koʻtaring",
+      "Sekin yelkaga tushiring"
+    ]
+  },
+  "arnold-press": {
+    "name": "Arnold pressi",
+    "cues": [
+      "Kaftlar oʻzingizga qaragan holda boshlang",
+      "Koʻtarganda kaftlarni oldinga buring",
+      "Toʻxtamay, bir tekis harakatlaning"
+    ],
+    "commonMistake": "Juda tez bajarib, nazoratni yoʻqotish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Burib koʻtaring",
+      "Ushlang",
+      "Burib tushiring"
+    ],
+    "instructions": [
+      "Gantellarni koʻkrak oldida, kaftlar oʻzingizga qaratib ushlang",
+      "Tirsaklarni ochib, kaftlarni oldinga burgancha tepaga koʻtaring",
+      "Xuddi shu yoʻl bilan qaytaring"
+    ]
+  },
+  "lateral-raise": {
+    "name": "Gantelni yonga koʻtarish",
+    "cues": [
+      "Yelka balandligigacha koʻtaring, undan oshirmang",
+      "Tirsaklar sal bukilgan boʻlsin",
+      "Harakatni tirsak boshlasin"
+    ],
+    "commonMistake": "Ogʻirlikni koʻtarish uchun tanani silkitish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Gantellarni yonda ushlab, tik turing",
+      "Qoʻllarni yelka balandligigacha yonga koʻtaring",
+      "Sekin tushiring"
+    ]
+  },
+  "bicep-curl": {
+    "name": "Bitseps uchun gantel",
+    "cues": [
+      "Tirsaklar biqinda qolsin",
+      "Tepada mushakni siqing",
+      "Sekin va oxirigacha tushiring"
+    ],
+    "commonMistake": "Ogʻirlikni koʻtarish uchun orqani silkitish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Gantellarni kaftlar oldinga qaratib ushlab, tik turing",
+      "Tirsaklarni bukib, gantellarni yelkaga koʻtaring",
+      "Qoʻllar toʻgʻrilanguncha sekin tushiring"
+    ]
+  },
+  "hammer-curl": {
+    "name": "Bolgʻa usulida gantel",
+    "cues": [
+      "Kaftlar bir-biriga qarasin",
+      "Tirsaklar qimirlamasin",
+      "Sekin tushiring"
+    ],
+    "commonMistake": "Tirsaklarni oldinga chiqarish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Gantellarni kaftlar songa qaratib ushlab, tik turing",
+      "Tirsaklarni bukib, gantellarni yelkaga koʻtaring",
+      "Sekin tushiring"
+    ]
+  },
+  "overhead-tricep-extension": {
+    "name": "Gantelni bosh ortidan koʻtarish",
+    "cues": [
+      "Tirsaklar oldinga qarasin",
+      "Qovurgʻalarni pastda tuting",
+      "Bosh ortiga sekin tushiring"
+    ],
+    "commonMistake": "Tirsaklarni keng yoyib yuborish",
+    "breathingCue": "Tushirganda nafas oling, yozganda chiqaring",
+    "phaseLabels": [
+      "Tushiring",
+      "Ushlang",
+      "Yozing"
+    ],
+    "instructions": [
+      "Bitta gantelni ikki qoʻllab bosh ustida ushlang",
+      "Tirsaklarni bukib, bosh ortiga tushiring",
+      "Qoʻllarni yozib, tepaga qaytaring"
+    ]
+  },
+  "tricep-kickback": {
+    "name": "Gantelni orqaga yozish",
+    "cues": [
+      "Qoʻlning yuqori qismi qimirlamasin, tanaga yaqin tursin",
+      "Qoʻlni toʻliq yozing",
+      "Orqani tekis tuting"
+    ],
+    "commonMistake": "Qoʻlning yuqori qismini silkitish",
+    "breathingCue": "Yozganda nafas chiqaring, bukganda oling",
+    "phaseLabels": [
+      "Yozing",
+      "Ushlang",
+      "Buking"
+    ],
+    "instructions": [
+      "Orqani tekis tutib engashing, tirsaklar biqinda bukilgan",
+      "Qoʻllarni yozib, gantellarni orqaga oling",
+      "Tirsaklarni sekin buking"
+    ]
+  },
+  "rear-delt-fly": {
+    "name": "Engashib qoʻl yoyish",
+    "cues": [
+      "Orqani tekis tutib engashing",
+      "Kaft bilan emas, tirsak bilan koʻtaring",
+      "Tirsaklar sal bukilgan boʻlsin"
+    ],
+    "commonMistake": "Yelkalarni quloqqa koʻtarib yuborish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Beldan engashing, gantellar osilib tursin",
+      "Qoʻllarni yonga yoyib koʻtaring",
+      "Sekin tushiring"
+    ]
+  },
+  "dumbbell-calf-raise": {
+    "name": "Gantel bilan oyoq uchiga koʻtarilish",
+    "cues": [
+      "Imkon qadar baland koʻtariling",
+      "Tanani toʻgʻri tuting",
+      "Sekin tushing"
+    ],
+    "commonMistake": "Pastda sakrab yuborish",
+    "breathingCue": "Koʻtarilganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Koʻtariling",
+      "Ushlang",
+      "Tushing"
+    ],
+    "instructions": [
+      "Gantellarni yonda ushlab, tik turing",
+      "Oyoq uchiga koʻtariling",
+      "Tovonlarni sekin tushiring"
+    ]
+  },
+  "dead-hang": {
+    "name": "Turnikda osilib turish",
+    "cues": [
+      "Turnikni ikki qoʻllab mahkam ushlang",
+      "Oyoqlarni boʻshashtirib, osilib turing",
+      "Yelkalar sal tarang tursin"
+    ],
+    "commonMistake": "Tanani tebratish",
+    "breathingCue": "Tinch nafas oling, nafasni ushlab turmang",
+    "phaseLabels": [
+      "Ushlang",
+      "Ushlang",
+      "Ushlang"
+    ],
+    "instructions": [
+      "Turnikni yelka kengligida ushlang",
+      "Qoʻllar toʻgʻri, oyoqlar boʻsh holda osiling",
+      "Shu holatda turib, nafas oling"
+    ]
+  },
+  "negative-pull-ups": {
+    "name": "Turnikdan sekin tushish",
+    "cues": [
+      "Iyak turnikdan balandda boshlang",
+      "Imkon qadar sekin tushing",
+      "Qorinni tarang tuting"
+    ],
+    "commonMistake": "Pastga tez tushib ketish",
+    "breathingCue": "Tushayotganda nafasni sekin chiqaring",
+    "phaseLabels": [
+      "Tushing",
+      "Osiling",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Quti yoki stulga chiqib, iyakni turnikdan baland qiling",
+      "Qoʻllar toʻgʻrilanguncha sekin tushing",
+      "Yana chiqib, takrorlang"
+    ]
+  },
+  "pull-up": {
+    "name": "Turnikda tortilish",
+    "cues": [
+      "Tirsaklarni pastga, biqinga torting",
+      "Iyakni turnikdan oshiring",
+      "Oxirigacha nazorat bilan tushing"
+    ],
+    "commonMistake": "Oyoqlarni silkitish",
+    "breathingCue": "Tortilganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Tortiling",
+      "Ushlang",
+      "Tushing"
+    ],
+    "instructions": [
+      "Turnikni kaftlar oldinga qaratib ushlab, osiling",
+      "Iyak turnikdan oshguncha tortiling",
+      "Qoʻllar toʻgʻrilanguncha sekin tushing"
+    ]
+  },
+  "chin-ups": {
+    "name": "Teskari ushlab tortilish",
+    "cues": [
+      "Kaftlar oʻzingizga qarasin",
+      "Orqa va bitsepsni siqing",
+      "Oxirigacha nazorat bilan tushing"
+    ],
+    "commonMistake": "Yarim yoʻlda toʻxtab qolish",
+    "breathingCue": "Tortilganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Tortiling",
+      "Ushlang",
+      "Tushing"
+    ],
+    "instructions": [
+      "Turnikni kaftlar oʻzingizga qaratib ushlab, osiling",
+      "Iyak turnikdan oshguncha tortiling",
+      "Qoʻllar toʻgʻrilanguncha sekin tushing"
+    ]
+  },
+  "scapular-pull-ups": {
+    "name": "Kurak bilan tortilish",
+    "cues": [
+      "Qoʻllar toʻgʻri tursin",
+      "Yelkalarni quloqdan pastga torting",
+      "Kichik va sekin harakat qiling"
+    ],
+    "commonMistake": "Tirsaklarni bukish",
+    "breathingCue": "Tortganda nafas chiqaring, boʻshashganda oling",
+    "phaseLabels": [
+      "Pastga torting",
+      "Ushlang",
+      "Boʻshating"
+    ],
+    "instructions": [
+      "Qoʻllarni toʻgʻri tutib, turnikda osiling",
+      "Tirsaklarni bukmay, kuraklarni pastga torting",
+      "Sekin boʻshashib, osilgan holatga qayting"
+    ]
+  },
+  "hanging-knee-raise": {
+    "name": "Osilib tizza koʻtarish",
+    "cues": [
+      "Silkinmay, qorin bilan tizzani koʻtaring",
+      "Tepada dumbani biroz oldinga buking",
+      "Sekin tushiring"
+    ],
+    "commonMistake": "Tanani tebratish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Qoʻllarni toʻgʻri tutib, turnikda osiling",
+      "Tizzalarni koʻkrak tomonga koʻtaring",
+      "Oyoqlarni sekin tushiring"
+    ]
+  },
+  "banded-standing-row": {
+    "name": "Rezina bilan tortish",
+    "cues": [
+      "Orqani toʻgʻri tuting",
+      "Tirsaklarni tana boʻylab orqaga torting",
+      "Kuraklarni bir-biriga yaqinlashtiring"
+    ],
+    "commonMistake": "Yelkalarni quloqqa koʻtarib yuborish",
+    "breathingCue": "Tortganda nafas chiqaring, qaytarganda oling",
+    "phaseLabels": [
+      "Torting",
+      "Ushlang",
+      "Qaytaring"
+    ],
+    "instructions": [
+      "Rezinani koʻkrak balandligida mahkamlab, ikki uchini ushlang",
+      "Qoʻllarni qovurgʻaga torting",
+      "Qoʻllar toʻgʻrilanguncha sekin qaytaring"
+    ]
+  },
+  "band-pull-apart": {
+    "name": "Rezinani yonga choʻzish",
+    "cues": [
+      "Qoʻllar toʻgʻri, yelka balandligida tursin",
+      "Qoʻl bilan emas, orqa bilan torting",
+      "Yelkalarni pastda tuting"
+    ],
+    "commonMistake": "Yelkalarni quloqqa koʻtarib yuborish",
+    "breathingCue": "Choʻzganda nafas chiqaring, qaytarganda oling",
+    "phaseLabels": [
+      "Choʻzing",
+      "Ushlang",
+      "Qaytaring"
+    ],
+    "instructions": [
+      "Rezinani oldingizda, qoʻllarni toʻgʻri tutib ushlang",
+      "Koʻkrakka tekkuncha ikki yonga choʻzing",
+      "Sekin qaytaring"
+    ]
+  },
+  "banded-overhead-press": {
+    "name": "Rezinani tepaga koʻtarish",
+    "cues": [
+      "Rezina ustida mustahkam turing",
+      "Qovurgʻalarni pastda tuting",
+      "Tik tepaga koʻtaring"
+    ],
+    "commonMistake": "Belni egib yuborish",
+    "breathingCue": "Koʻtarganda nafas chiqaring, tushirganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Rezinani oyoq bilan bosib, uchlarini yelkada ushlang",
+      "Qoʻllar toʻgʻrilanguncha tepaga koʻtaring",
+      "Sekin yelkaga tushiring"
+    ]
+  },
+  "banded-push-up": {
+    "name": "Rezina bilan otjimaniya",
+    "cues": [
+      "Rezina orqaning yuqorisida tekis tursin",
+      "Tanani toʻgʻri tuting",
+      "Koʻkrak polga yaqinlashguncha tushing"
+    ],
+    "commonMistake": "Belning osilib qolishi",
+    "breathingCue": "Tushganda nafas oling, koʻtarilganda chiqaring",
+    "phaseLabels": [
+      "Tushing",
+      "Ushlang",
+      "Koʻtariling"
+    ],
+    "instructions": [
+      "Rezinani orqaning yuqorisidan oʻtkazib, uchlarini kaft ostida ushlang",
+      "Koʻkrakni polga yaqinlashtiring",
+      "Rezina qarshiligini yengib koʻtariling"
+    ]
+  },
+  "banded-glute-bridge": {
+    "name": "Rezina bilan dumba koʻprigi",
+    "cues": [
+      "Tizzalar bilan rezinani yonga itaring",
+      "Tovonlar bilan itaring",
+      "Tepada dumbani siqing"
+    ],
+    "commonMistake": "Tizzalarning ichkariga kirib ketishi",
+    "breathingCue": "Koʻtarilganda nafas chiqaring, tushganda oling",
+    "phaseLabels": [
+      "Koʻtaring",
+      "Ushlang",
+      "Tushiring"
+    ],
+    "instructions": [
+      "Halqa rezinani tizza ustiga taqib, chalqancha yoting, tovonlar polda",
+      "Tizzalarni yonga itarib, tosni koʻtaring",
+      "Sekin tushiring"
+    ]
+  },
+  "banded-lateral-walk": {
+    "name": "Rezina bilan yonga yurish",
+    "cues": [
+      "Tizzalar bukilgan va yonga itarilgan boʻlsin",
+      "Kichik qadam tashlang",
+      "Rezina doim tarang tursin"
+    ],
+    "commonMistake": "Tizzalarning ichkariga kirib ketishi",
+    "breathingCue": "Yurganda bir tekis nafas oling",
+    "phaseLabels": [
+      "Qadam",
+      "Qadam",
+      "Qadam"
+    ],
+    "instructions": [
+      "Halqa rezinani tizza ustiga taqib, tizzalarni biroz buking",
+      "Rezinani boʻshatmay, yonga qadamlang",
+      "Shuncha qadam bilan orqaga qayting"
+    ]
+  },
+  "banded-squat": {
+    "name": "Rezina bilan oʻtirib-turish",
+    "cues": [
+      "Tizzalar bilan rezinani yonga itaring",
+      "Orqaga va pastga oʻtiring",
+      "Tovonlar polda qolsin"
+    ],
+    "commonMistake": "Tizzalarning ichkariga kirib ketishi",
+    "breathingCue": "Oʻtirganda nafas oling, turganda chiqaring",
+    "phaseLabels": [
+      "Oʻtiring",
+      "Ushlang",
+      "Turing"
+    ],
+    "instructions": [
+      "Halqa rezinani tizza ustiga taqib, oyoqlarni yelka kengligida qoʻying",
+      "Tizzalarni yonga itarib, orqaga va pastga oʻtiring",
+      "Tovonlar bilan itarib turing"
+    ]
+  },
+  "banded-clamshell": {
+    "name": "Rezina bilan tizza ochish",
+    "cues": [
+      "Tovonlar birga tursin",
+      "Tosni burmay, tizzani oching",
+      "Sekin bajaring"
+    ],
+    "commonMistake": "Tosning orqaga ogʻib ketishi",
+    "breathingCue": "Ochganda nafas chiqaring, yopganda oling",
+    "phaseLabels": [
+      "Oching",
+      "Ushlang",
+      "Yoping"
+    ],
+    "instructions": [
+      "Halqa rezinani tizza ustiga taqib, tizzalarni bukkancha yonboshlang",
+      "Tovonlarni ajratmay, ustki tizzani oching",
+      "Sekin yoping, takrorlarni tugatib, tomonni almashtiring"
+    ]
+  },
+  "banded-good-morning": {
+    "name": "Rezina bilan engashish",
+    "cues": [
+      "Dumbani orqaga oling",
+      "Orqani toʻgʻri tuting",
+      "Tizzalar sal bukilgan boʻlsin"
+    ],
+    "commonMistake": "Orqani bukchaytirish",
+    "breathingCue": "Engashganda nafas oling, turganda chiqaring",
+    "phaseLabels": [
+      "Engashing",
+      "Ushlang",
+      "Turing"
+    ],
+    "instructions": [
+      "Rezinani oyoq bilan bosib, yelkadan oʻtkazing",
+      "Dumbani orqaga olib, oldinga engashing",
+      "Dumbani siqib turing"
+    ]
+  }
+}

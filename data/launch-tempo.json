@@ -1,0 +1,102 @@
+{
+  "jumping-jacks": {
+    "down": 0.5,
+    "hold": 0,
+    "up": 0.5
+  },
+  "mountain-climbers": {
+    "down": 0.5,
+    "hold": 0,
+    "up": 0.5
+  },
+  "flutter-kicks": {
+    "down": 0.5,
+    "hold": 0,
+    "up": 0.5
+  },
+  "squat-pulse": {
+    "down": 0.5,
+    "hold": 0.5,
+    "up": 0.5
+  },
+  "plyo-push-up": {
+    "down": 0.5,
+    "hold": 0.5,
+    "up": 1
+  },
+  "jump-squat": {
+    "down": 0.5,
+    "hold": 0.5,
+    "up": 1
+  },
+  "plyo-lunge": {
+    "down": 0.5,
+    "hold": 0.5,
+    "up": 1
+  },
+  "skater-jump": {
+    "down": 0.5,
+    "hold": 0.5,
+    "up": 1
+  },
+  "scissor-kicks": {
+    "down": 1,
+    "hold": 0.5,
+    "up": 1
+  },
+  "bicycle-crunch": {
+    "down": 1,
+    "hold": 0.5,
+    "up": 1
+  },
+  "heel-touches": {
+    "down": 1,
+    "hold": 0.5,
+    "up": 1
+  },
+  "russian-twist": {
+    "down": 1,
+    "hold": 0.5,
+    "up": 1
+  },
+  "plank-knee-tuck": {
+    "down": 1,
+    "hold": 0.5,
+    "up": 1
+  },
+  "bear-crawl": {
+    "down": 1,
+    "hold": 0,
+    "up": 1
+  },
+  "banded-lateral-walk": {
+    "down": 1,
+    "hold": 0,
+    "up": 1
+  },
+  "walking-lunge": {
+    "down": 1,
+    "hold": 0.5,
+    "up": 1
+  },
+  "inchworm": {
+    "down": 3,
+    "hold": 1,
+    "up": 3
+  },
+  "downward-dog-to-plank": {
+    "down": 2,
+    "hold": 1,
+    "up": 2
+  },
+  "worlds-greatest-stretch": {
+    "down": 2,
+    "hold": 3,
+    "up": 2
+  },
+  "negative-pull-ups": {
+    "down": 4,
+    "hold": 1,
+    "up": 1
+  }
+}

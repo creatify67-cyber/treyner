@@ -22,6 +22,12 @@ export default function CreditsPage() {
           free-exercise-db
         </a>
       </section>
+      <section className="flex flex-col gap-1">
+        <h2 className="font-semibold">{t('muscleMap')}</h2>
+        <a href="https://github.com/vulovix/body-muscles" lang="en" className={linkStyle}>
+          Body Muscles by Ivan Vulović (Apache-2.0)
+        </a>
+      </section>
       <Link href="/" className={linkStyle}>
         {t('home')}
       </Link>
