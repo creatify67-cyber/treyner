@@ -1,3 +1,4 @@
+import { isDay, isMoment } from '@/lib/progress/days'
 import { bodyFields, bodyLimits, type BodyEntry, type BodyField } from './types'
 
 const inLimits = (field: BodyField, value: number) => value >= bodyLimits[field][0] && value <= bodyLimits[field][1]
@@ -12,21 +13,13 @@ export function parseMeasure(field: BodyField, text: string): number | null | 'i
   return inLimits(field, value) ? value : 'invalid'
 }
 
-export const isDay = (value: unknown): value is string =>
-  typeof value === 'string' &&
-  /^\d{4}-\d{2}-\d{2}$/.test(value) &&
-  !Number.isNaN(Date.parse(`${value}T00:00:00Z`)) &&
-  new Date(`${value}T00:00:00Z`).toISOString().startsWith(value)
-
 export const MAX_ENTRIES = 50
 
 function parseBodyEntry(value: unknown): BodyEntry | null {
   if (typeof value !== 'object' || value === null) return null
   const fields = value as Record<string, unknown>
   const { date, editedAt } = fields
-  if (!isDay(date) || typeof editedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}T/.test(editedAt) || Number.isNaN(Date.parse(editedAt))) {
-    return null
-  }
+  if (!isDay(date) || !isMoment(editedAt)) return null
   const measures = {} as Record<BodyField, number | null>
   for (const field of bodyFields) {
     const measure = fields[field]

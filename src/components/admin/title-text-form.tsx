@@ -5,15 +5,24 @@ import { useId, useState } from 'react'
 import { TextField } from '@/components/text-field'
 import { Button } from '@/components/ui/button'
 import type { Locale } from '@/i18n/routing'
-import { saveWorkoutText } from '@/lib/workouts/actions'
+import type { SaveResult } from '@/lib/exercises/types'
 import type { WorkoutText } from '@/lib/workouts/types'
 import { SaveMessage } from './save-message'
 import { TextStateBadge } from './status-badge'
 import { useSave } from './use-save'
 
-type Props = { workoutId: string; language: Locale; text?: WorkoutText; english?: WorkoutText; published: boolean }
+type Values = { language: Locale; title: string; description: string; reviewed: boolean }
+type Props = {
+  language: Locale
+  text?: WorkoutText
+  english?: WorkoutText
+  onSave: (values: Values, version: string | null) => Promise<SaveResult>
+  /** Shown while something published has unsaved changes. */
+  warning?: string
+}
 
-export function WorkoutTextForm({ workoutId, language, text, english, published }: Props) {
+/** Title and description in one language, for workouts and plans. */
+export function TitleTextForm({ language, text, english, onSave, warning }: Props) {
   const t = useTranslations('Admin')
   const descriptionId = useId()
   const { save, edited, ...progress } = useSave(text?.updated_at ?? null)
@@ -24,7 +33,7 @@ export function WorkoutTextForm({ workoutId, language, text, english, published 
     edited()
   }
   const submit = (reviewed: boolean) =>
-    save((version) => saveWorkoutText({ workoutId, language, ...draft, reviewed }, version))
+    save((version) => onSave({ language, ...draft, reviewed }, version))
   const state = !text ? 'missing' : text.review_status === 'reviewed' ? 'reviewed' : 'needs-review'
   const hint = (value?: string | null) => (english && value ? `${t('english')}: ${value}` : undefined)
 
@@ -68,7 +77,7 @@ export function WorkoutTextForm({ workoutId, language, text, english, published 
           </p>
         )}
       </div>
-      {published && progress.dirty && <p>{t('workoutUnpublishWarning')}</p>}
+      {warning && progress.dirty && <p>{warning}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <Button
           type="button"

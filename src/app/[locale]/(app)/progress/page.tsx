@@ -6,6 +6,7 @@ import { getCurrentUser } from '@/lib/auth/current-user'
 import { listBody } from '@/lib/body/queries'
 import { listDayLogs } from '@/lib/logs/queries'
 import { GUEST } from '@/lib/logs/types'
+import { listUserPlans } from '@/lib/plans/user-queries'
 import { listTrained } from '@/lib/progress/queries'
 
 export default function ProgressPage() {
@@ -22,7 +23,7 @@ export default function ProgressPage() {
 
 async function Results() {
   const user = await getCurrentUser()
-  if (!user) return <ProgressView key={GUEST} owner={GUEST} logs={[]} trained={[]} body={[]} />
-  const [logs, trained, body] = await Promise.all([listDayLogs(), listTrained(), listBody()])
-  return <ProgressView key={user.id} owner={user.id} logs={logs} trained={trained} body={body} />
+  if (!user) return <ProgressView key={GUEST} owner={GUEST} logs={[]} trained={[]} body={[]} plans={[]} />
+  const [logs, trained, body, plans] = await Promise.all([listDayLogs(), listTrained(), listBody(), listUserPlans()])
+  return <ProgressView key={user.id} owner={user.id} logs={logs} trained={trained} body={body} plans={plans} />
 }

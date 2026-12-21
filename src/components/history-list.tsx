@@ -5,22 +5,23 @@ import { formatClock } from '@/components/player/format'
 import { useFormat } from '@/i18n/format'
 import { Link } from '@/i18n/navigation'
 import { logsOf } from '@/lib/logs/store'
-import { GUEST, type HistoryRow } from '@/lib/logs/types'
+import { GUEST, type HistoryRow, type LocalLog } from '@/lib/logs/types'
 import { usePhone } from '@/lib/logs/use-phone'
 
 type Props = { owner: string; rows: HistoryRow[] }
+const none: LocalLog[] = []
 
 /** The account's workouts, plus any on this phone that have not reached it yet. */
 export function HistoryList({ owner, rows }: Props) {
   const t = useTranslations('History')
   const player = useTranslations('Player')
   const format = useFormat()
-  const { items: local } = usePhone(owner, logsOf)
+  const { items: local } = usePhone(owner, logsOf, none)
 
   const known = new Set(rows.map((row) => row.id))
   const items = [
     ...rows.map((row) => ({ ...row, waiting: false })),
-    ...(local ?? []).filter((log) => !known.has(log.id)).map((log) => ({ ...log, waiting: owner !== GUEST && !log.synced })),
+    ...(local ?? none).filter((log) => !known.has(log.id)).map((log) => ({ ...log, waiting: owner !== GUEST && !log.synced })),
   ].sort((a, b) => b.startedAt.localeCompare(a.startedAt))
 
   return (

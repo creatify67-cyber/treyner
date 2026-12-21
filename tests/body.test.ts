@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { parseBodyEntries, parseMeasure } from '@/lib/body/parse'
-import { adopt, editTime, mergeBody, newestWeight } from '@/lib/body/rules'
+import { adopt, mergeBody, newestWeight } from '@/lib/body/rules'
+import { editTime } from '@/lib/merge'
 import type { BodyEntry, LocalBody } from '@/lib/body/types'
 
 const entry = (over: Partial<BodyEntry> = {}): BodyEntry => ({

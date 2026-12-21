@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { Onest } from 'next/font/google'
 import { InlineScript } from '@/components/inline-script'
 import { themeScript } from '@/components/theme'
+import { ThemeSync } from '@/components/theme-sync'
 import { routing } from '@/i18n/routing'
 import '../globals.css'
 
@@ -31,7 +32,10 @@ export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'
         <InlineScript html={themeScript} />
       </head>
       <body className="min-h-full">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <ThemeSync />
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   )

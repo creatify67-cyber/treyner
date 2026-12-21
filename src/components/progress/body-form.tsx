@@ -5,9 +5,9 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { TextField } from '@/components/text-field'
 import { Button } from '@/components/ui/button'
 import { useFormat } from '@/i18n/format'
-import { isDay, parseMeasure } from '@/lib/body/parse'
-import { bodyFields, type BodyEntry, type BodyField } from '@/lib/body/types'
-import type { DayValues } from './measurements'
+import { parseMeasure } from '@/lib/body/parse'
+import { bodyFields, type BodyEntry, type BodyField, type DayValues } from '@/lib/body/types'
+import { isDay } from '@/lib/progress/days'
 
 type Props = {
   entries: readonly BodyEntry[]

@@ -19,6 +19,7 @@ export default async function AdminLayout({ children }: LayoutProps<'/[locale]/a
         <nav aria-label={t('menu')} data-testid="admin-menu" className="flex flex-col gap-1">
           <AdminLink href="/admin/exercises">{t('exercises')}</AdminLink>
           <AdminLink href="/admin/workouts">{t('workouts')}</AdminLink>
+          <AdminLink href="/admin/plans">{t('plans')}</AdminLink>
           <AdminLink href="/admin/translations">{t('translations')}</AdminLink>
         </nav>
         <div className="flex flex-col gap-4 md:mt-auto">

@@ -2,6 +2,7 @@
 // person changed or reviewed is kept, existing workouts are left alone, and nothing is published.
 import { createClient } from '@supabase/supabase-js'
 import { readFileSync } from 'node:fs'
+import { planDays } from '../src/lib/import/plan-days.ts'
 import { planTempo, planTexts, type LaunchText, type TextRow } from '../src/lib/import/texts.ts'
 import { loadImport } from './import-data.ts'
 
@@ -156,3 +157,49 @@ for (const workout of starters) {
   added += 1
 }
 console.log(`Starter workouts: ${added} added, ${present.size} already there. Everything is a draft until reviewed.`)
+
+type StarterPlan = {
+  slug: string
+  kind: string
+  level: string
+  featured: boolean
+  week: (string | null)[]
+  end: (string | null)[]
+  texts: Record<(typeof languages)[number], { title: string; description: string }>
+}
+const starterPlans: StarterPlan[] = read('starter-plans')
+const presentPlans = new Set(
+  must(await supabase.from('plans').select('slug').in('slug', starterPlans.map((plan) => plan.slug)), 'Could not read plans').map((plan) => plan.slug),
+)
+const workoutIds = new Map(
+  must(await supabase.from('workouts').select('id, slug').is('deleted_at', null), 'Could not read workouts').map((workout) => [workout.slug, workout.id]),
+)
+
+let addedPlans = 0
+for (const plan of starterPlans) {
+  if (presentPlans.has(plan.slug)) continue
+  const days = planDays(plan).map((slug, index) => {
+    if (slug !== null && !workoutIds.has(slug)) throw new Error(`${plan.slug} needs ${slug}, which is not in the database`)
+    return { day: index + 1, workout_id: slug && workoutIds.get(slug) }
+  })
+  const { id } = must(
+    await supabase
+      .from('plans')
+      .insert({ slug: plan.slug, kind: plan.kind, level: plan.level, featured: plan.featured })
+      .select('id')
+      .single(),
+    `Could not add ${plan.slug}`,
+  )
+  const [titles, calendar] = await Promise.all([
+    supabase.from('plan_translations').insert(languages.map((language) => ({ plan_id: id, language, ...plan.texts[language] }))),
+    supabase.from('plan_days').insert(days.map((day) => ({ plan_id: id, ...day }))),
+  ])
+  const error = titles.error ?? calendar.error
+  if (error) {
+    // Take back the half-made plan, so the next run can add it whole.
+    await supabase.from('plans').delete().eq('id', id)
+    throw new Error(`Could not add ${plan.slug}: ${error.message}`)
+  }
+  addedPlans += 1
+}
+console.log(`Starter challenges: ${addedPlans} added, ${presentPlans.size} already there. They are drafts until reviewed.`)

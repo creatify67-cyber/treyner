@@ -5,11 +5,10 @@ import { useState } from 'react'
 import { ListSkeleton } from '@/components/list-skeleton'
 import { Button } from '@/components/ui/button'
 import { Link, useRouter } from '@/i18n/navigation'
-import { uploadBody } from '@/lib/body/actions'
-import { editTime, mergeBody } from '@/lib/body/rules'
-import { bodyOf, saveBody } from '@/lib/body/store'
-import type { BodyEntry } from '@/lib/body/types'
-import { syncNow } from '@/lib/logs/sync'
+import { recordBody } from '@/lib/body/record'
+import { mergeBody } from '@/lib/body/rules'
+import { bodyOf } from '@/lib/body/store'
+import type { BodyEntry, DayValues, LocalBody } from '@/lib/body/types'
 import { GUEST } from '@/lib/logs/types'
 import { usePhone } from '@/lib/logs/use-phone'
 import { useToday } from '@/lib/progress/use-today'
@@ -17,8 +16,7 @@ import { BodyForm } from './body-form'
 import { BodyList } from './body-list'
 import { WeightChart } from './weight-chart'
 
-export type DayValues = Omit<BodyEntry, 'editedAt'>
-
+const none: LocalBody[] = []
 const cleared = (date: string): DayValues => ({
   date,
   weightKg: null,
@@ -35,7 +33,7 @@ export function Measurements({ owner, account }: { owner: string; account: BodyE
   const history = useTranslations('History')
   const router = useRouter()
   const today = useToday()
-  const { items: phone, reload } = usePhone(owner, bodyOf)
+  const { items: phone, reload } = usePhone(owner, bodyOf, none)
   // A new number starts the form afresh on that day.
   const [form, setForm] = useState<{ number: number; date: string | null }>({ number: 0, date: null })
   const [notice, setNotice] = useState<{ removed: DayValues } | 'failed' | null>(null)
@@ -45,21 +43,11 @@ export function Measurements({ owner, account }: { owner: string; account: BodyE
   const entries = mergeBody(account, phone).map((entry) => ({ ...entry, waiting: entry.waiting && owner !== GUEST }))
 
   const store = async (values: DayValues): Promise<boolean> => {
-    const earlier = [...account, ...phone].filter((entry) => entry.date === values.date)
-    const replaces = earlier.sort((a, b) => Date.parse(a.editedAt) - Date.parse(b.editedAt)).at(-1)
-    const entry = { ...values, editedAt: editTime(Date.now(), replaces) }
-    try {
-      await saveBody({ ...entry, owner, synced: false })
-    } catch {
-      // No storage on this phone: send it straight to the account, if there is one.
-      const sent = owner === GUEST ? null : await uploadBody([entry], owner).catch(() => null)
-      if (!sent?.stored.includes(entry.date)) return false
-      router.refresh()
-      return true
-    }
+    const kept = await recordBody(owner, values, [...account, ...phone])
+    // Only then: without a connection a refresh would take the page away.
+    if (kept === 'account') router.refresh()
     await reload()
-    if (owner !== GUEST) void syncNow(owner)
-    return true
+    return kept !== 'nowhere'
   }
 
   const remove = async ({ date, weightKg, waistCm, chestCm, hipsCm, armCm, thighCm }: BodyEntry) => {

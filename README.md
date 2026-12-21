@@ -37,7 +37,7 @@ On Vercel the app needs only the two or three that start with `NEXT_PUBLIC_`.
    Supabase's built-in email only reaches members of your Supabase team. Before real people sign up, connect an email service under Authentication, Emails, SMTP Settings.
 3. Run `npm run repdb:fetch` to download the pictures. They stay out of git.
 4. Run `npm run seed`. It is safe to run again: it never changes exercises that are already there.
-5. Run `npm run texts`. It adds our own texts for the 100 launch exercises in three languages, plus six starter workouts, all as drafts. It is safe to run again: it keeps anything a person changed or reviewed, and it never publishes.
+5. Run `npm run texts`. It adds our own texts for the 100 launch exercises in three languages, plus six starter workouts and two 30-day challenges, all as drafts. It is safe to run again: it keeps anything a person changed or reviewed, and it never publishes.
 
 ## Create the first admin
 
@@ -51,6 +51,11 @@ The admin pages are at `/admin`. Editors and admins can open them; everyone else
 
 | Page | What it does |
 |---|---|
+| `/` | Today: the workout of the day, the week, the streak and the challenge |
+| `/start` | A few questions that make a four-week plan |
+| `/my-plan` | Every day of the plan and the challenge someone follows |
+| `/plans`, `/plans/<name>` | Public plans and challenges, and one of them to join |
+| `/profile` | Answers, language, theme, account and credits |
 | `/workouts`, `/workouts/<name>` | The workout library with search and filters, and one workout |
 | `/workouts/<name>/play` | The player: countdown, movement, captions, rest, beeps, finish screen |
 | `/exercises`, `/exercises/<name>` | The exercise library, the muscle map, and how to do one exercise |
@@ -58,6 +63,7 @@ The admin pages are at `/admin`. Editors and admins can open them; everyone else
 | `/progress/body` | Weight and measurements: chart, form and list |
 | `/history` | Finished workouts |
 | `/admin/workouts` | The workout builder |
+| `/admin/plans` | Plans and challenges, day by day |
 
 Visitors only see what is published.
 
@@ -68,12 +74,21 @@ Texts from `npm run texts` are drafts, so the library is empty until someone che
 1. In `/admin/exercises`, open an exercise, read each language, correct it, and mark it as reviewed.
 2. When all three languages are reviewed, publish the exercise.
 3. In `/admin/workouts`, do the same for a workout. It can be published once all its exercises are.
+4. In `/admin/plans`, do the same for a plan or challenge. It can be published once all its workouts are. The featured challenge is offered on Home.
 
 Changing a reviewed text makes it a draft again. An exercise that goes back to draft takes the workouts that use it offline too.
 
 ## Finished workouts
 
 The phone saves a finished workout first, in the browser's own storage (IndexedDB, database `treyner`), and then sends it to the account. Without a connection it waits and is sent when the phone is online again. Guests' workouts stay on the phone and move into the first account that signs in there. Other accounts on the same phone never see them.
+
+## Plans
+
+- The starter plan comes from simple rules in `src/lib/plans/starter.ts`: only workouts the person has the equipment and level for, those that fit the goal and focus first, and a change of workout from day to day. The same answers give the same plan.
+- A plan someone follows is their own copy, made on the day they start. Changing or withdrawing a public plan does not change the days of people already in it.
+- Days are calendar days from the start. A day is done when its own workout was finished on that day.
+- A rest day keeps a streak going but does not add to it.
+- If a workout of a plan goes offline, Home says so for that day and offers another.
 
 ## Progress
 

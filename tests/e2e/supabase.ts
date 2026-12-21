@@ -13,8 +13,20 @@ const key = process.env.SUPABASE_SECRET_KEY
 /** True when the tests can use the development project. */
 export const hasSupabase = Boolean(url && key && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
 
+/** Tries again when the connection drops before an answer; an answer, good or bad, is passed on. */
+const patientFetch: typeof fetch = async (...request) => {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await fetch(...request)
+    } catch (error) {
+      if (attempt === 4) throw error
+      await new Promise((resolve) => setTimeout(resolve, 300 * attempt))
+    }
+  }
+}
+
 export const service = (): SupabaseClient =>
-  createClient(url!, key!, { auth: { persistSession: false } })
+  createClient(url!, key!, { auth: { persistSession: false }, global: { fetch: patientFetch } })
 
 export type TestUser = { id: string; email: string; password: string }
 
@@ -197,4 +209,30 @@ export async function addLogs(user: TestUser, logs: Log[], exercises: { logId: s
     })),
   )
   if (done.error) throw done.error
+}
+
+/** Removes only the plan this run made. Run it before removing the plan's workouts. */
+export async function removePlan(slug?: string) {
+  if (slug) await service().from('plans').delete().eq('slug', slug)
+}
+
+/** A public plan or challenge with reviewed texts; null is a rest day. */
+export async function makePlan(options: { slug: string; title: string; days: (string | null)[]; kind?: string; featured?: boolean }) {
+  const db = service()
+  const { data, error } = await db
+    .from('plans')
+    .insert({ slug: options.slug, kind: options.kind ?? 'challenge', level: 'beginner', featured: options.featured ?? false })
+    .select('id')
+    .single()
+  if (error) throw error
+  const id = data.id as string
+  const days = await db.from('plan_days').insert(options.days.map((workout_id, index) => ({ plan_id: id, day: index + 1, workout_id })))
+  if (days.error) throw days.error
+  const texts = await db.from('plan_translations').insert(
+    ['uz', 'ru', 'en'].map((language) => ({ plan_id: id, language, title: options.title, description: 'Words about it', review_status: 'reviewed' })),
+  )
+  if (texts.error) throw texts.error
+  const published = await db.from('plans').update({ status: 'published' }).eq('id', id)
+  if (published.error) throw published.error
+  return id
 }

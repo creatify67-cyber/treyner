@@ -1,25 +1,39 @@
 import { addDays, daysBetween, weekdayOf } from './days'
 
 /** What the sums need from a finished workout. */
-export type DayLog = { id: string; localDate: string; durationSeconds: number; kcal: number }
+export type DayLog = {
+  id: string
+  localDate: string
+  durationSeconds: number
+  kcal: number
+  /** Which workout it was, for plans. */
+  workoutId?: string | null
+}
 
 /**
  * Consecutive days with a workout. A day that is not over does not end a streak, so without a
- * workout today it counts up to yesterday.
+ * workout today it counts up to yesterday. Rest days of a plan neither end it nor add to it.
  */
-export function streaks(days: Iterable<string>, today: string): { current: number; longest: number } {
+export function streaks(
+  days: Iterable<string>,
+  today: string,
+  rest: ReadonlySet<string> = new Set(),
+): { current: number; longest: number } {
   const active = new Set(days)
+  const goesOn = (day: string) => active.has(day) || rest.has(day)
   let longest = 0
-  for (const day of active) {
-    if (active.has(addDays(day, -1))) continue
-    let length = 1
-    while (active.has(addDays(day, length))) length += 1
+  for (const first of new Set([...active, ...rest])) {
+    if (goesOn(addDays(first, -1))) continue
+    let length = 0
+    for (let day = first; goesOn(day); day = addDays(day, 1)) if (active.has(day)) length += 1
     longest = Math.max(longest, length)
   }
+
+  const tomorrow = addDays(today, 1)
   // After a flight west the last workout can be dated tomorrow.
-  const last = [1, 0, -1].map((offset) => addDays(today, offset)).find((day) => active.has(day))
+  let day = active.has(tomorrow) ? tomorrow : goesOn(today) ? today : addDays(today, -1)
   let current = 0
-  if (last) while (active.has(addDays(last, -current))) current += 1
+  for (; goesOn(day); day = addDays(day, -1)) if (active.has(day)) current += 1
   return { current, longest }
 }
 

@@ -63,12 +63,12 @@ Badges, web push, reminders, custom workout builder, share card and food log (al
 
 | Table | Change |
 |---|---|
-| `profiles` | Add `days_per_week`, `focus_areas`; remove `role`, `is_premium` |
+| `profiles` | Add `days_per_week`, `focus_areas`, `answered_at`; remove `role`, `is_premium` |
 | `user_roles`, `account_flags` | New |
 | `exercises` | Split primary and secondary muscles; add `met`, `art_source`, `art_frames`, `tempo`, `source`, `source_id` |
 | `exercise_translations` | Add `cues` (3), `common_mistake`, `breathing_cue`, `phase_labels`, `review_status` |
-| `plans` | Add `owner_id`, empty for public plans and set for a generated starter plan |
-| `user_plans` | Current day is calculated, not stored |
+| `plans` | Public plans and challenges only |
+| `user_plans` | Keeps the days as they were at the start, also for a generated starter plan, so later edits never change them; current day is calculated, not stored |
 | `workout_logs` | Id made on the phone; add `local_date` so streaks follow the user's own day |
 | `app_settings`, `lessons`, `lesson_translations` | New |
 

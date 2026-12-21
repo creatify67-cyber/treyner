@@ -4,7 +4,28 @@
     "description": "Your guide to working out at home"
   },
   "Home": {
-    "title": "Home"
+    "title": "Today",
+    "week": "This week",
+    "weekDay": "{day}: {state}",
+    "noPlanTitle": "Get a plan made for you",
+    "noPlanText": "Answer a few questions and get four weeks of workouts.",
+    "makePlan": "Make my plan",
+    "yourPlan": "Your plan",
+    "yourChallenge": "Your challenge",
+    "dayOf": "Day {day} of {length}",
+    "restTitle": "Rest day",
+    "next": "Next: {title}, {day}",
+    "doneToday": "Done for today. Well done!",
+    "start": "Start",
+    "again": "Do it again",
+    "unavailable": "Today's workout is not available right now.",
+    "chooseAnother": "Choose another workout",
+    "over": "Finished! You did {done} of {total} workouts.",
+    "newPlan": "Make a new plan",
+    "newChallenge": "Choose a new challenge",
+    "whole": "Whole plan",
+    "promo": "Try a challenge",
+    "all": "All plans and challenges"
   },
   "Language": {
     "label": "Language"
@@ -153,14 +174,29 @@
     "workoutDetails": "Details",
     "countByShort": "Count by",
     "howManyShort": "How many",
-    "restShort": "Rest (s)"
+    "restShort": "Rest (s)",
+    "plans": "Plans and challenges",
+    "newPlan": "New plan or challenge",
+    "planCount": "{count, plural, =0 {No plans yet} one {# plan} other {# plans}}",
+    "kind": "Kind",
+    "days": "Days",
+    "length": "Number of days",
+    "dayNumber": "Day {n}",
+    "restDay": "Rest",
+    "copyWeek": "Copy days 1–7 to the rest",
+    "daySummary": "{workouts, plural, one {# workout} other {# workouts}}, {rest, plural, one {# rest day} other {# rest days}}",
+    "draftWorkout": "{title} (Draft)",
+    "featured": "Featured",
+    "featuredHint": "Shown on Home to people without a challenge.",
+    "planPublishHelp": "Publishing needs at least one workout, every workout published, and reviewed text in all three languages.",
+    "planUnpublishWarning": "This plan is published. Saving a draft takes it offline. People already in it go on."
   },
   "SaveProblem": {
     "conflict": "Someone saved this after you opened it. Copy your text, then reload the page.",
     "incomplete": "Something is still missing for publishing or review.",
     "forbidden": "You are not allowed to do this. Try signing in again.",
     "invalid": "Not saved. Check the fields and try again.",
-    "taken": "Another workout already uses this address."
+    "taken": "This address is already in use."
   },
   "Muscle": {
     "neck": "Neck",
@@ -291,7 +327,10 @@
     "steps": "How to do it",
     "withThisExercise": "Workouts with this exercise",
     "loading": "Loading…",
-    "progress": "Progress"
+    "progress": "Progress",
+    "library": "Library",
+    "plans": "Plans",
+    "profile": "Profile"
   },
   "Player": {
     "start": "Start",
@@ -407,5 +446,81 @@
     "intro": "Record your weight now and then to see how it changes.",
     "showAll": "Show all ({count})",
     "emptyPeriod": "No entries in this period."
+  },
+  "PlanKind": {
+    "plan": "Plan",
+    "challenge": "Challenge"
+  },
+  "DayState": {
+    "done": "workout done",
+    "planned": "workout planned",
+    "missed": "missed",
+    "rest": "rest day",
+    "none": "nothing planned"
+  },
+  "Plans": {
+    "title": "Plans and challenges",
+    "challenges": "Challenges",
+    "plans": "Plans",
+    "about": "{days, plural, one {# day} other {# days}}, {workouts, plural, one {# workout} other {# workouts}}",
+    "none": "No plans are published yet.",
+    "calendar": "Day by day",
+    "day": "Day {n}",
+    "dayLabel": "Day {n}, {date}: {what}, {state}",
+    "plainDay": "Day {n}: {what}",
+    "rest": "Rest",
+    "notAvailable": "Not available now",
+    "startToday": "Start today",
+    "replacesPlan": "This replaces your current plan.",
+    "replacesChallenge": "Your current challenge will end.",
+    "following": "You are in it: day {day} of {length}.",
+    "mine": "My plan",
+    "stop": "Stop",
+    "stopped": "Stopped.",
+    "nothing": "You are not following a plan.",
+    "done": "done",
+    "missed": "missed",
+    "today": "today",
+    "upcoming": "still to come",
+    "progress": "{done} of {total} workouts done",
+    "see": "See the workout",
+    "restLabel": "Day {n}, {date}: {what}"
+  },
+  "Onboarding": {
+    "goal": "What is your goal?",
+    "level": "How fit are you now?",
+    "beginner": "I am just starting, or coming back after a long break.",
+    "intermediate": "I train now and then.",
+    "advanced": "I train several times a week.",
+    "days": "How many days a week will you train?",
+    "daysHint": "Three days is a good start.",
+    "focus": "What do you want to work on most?",
+    "focusHint": "Choose nothing for the whole body.",
+    "equipment": "What equipment do you have?",
+    "equipmentHint": "Choose nothing if you have none.",
+    "weight": "How much do you weigh?",
+    "weightHint": "It makes calorie estimates closer. You can skip this.",
+    "result": "Your first week",
+    "resultText": "Four weeks, {count, plural, one {# workout} other {# workouts}}. It starts today.",
+    "startPlan": "Start my plan",
+    "next": "Next",
+    "back": "Back",
+    "close": "Close",
+    "step": "Question {n} of {total}",
+    "nothingFits": "No workout fits these answers yet. Go back and try other equipment or another level."
+  },
+  "Profile": {
+    "title": "Profile",
+    "answers": "Your answers",
+    "change": "Change answers and plan",
+    "daysAWeek": "Days a week",
+    "focus": "Focus",
+    "wholeBody": "Whole body",
+    "equipment": "Equipment",
+    "none": "None",
+    "settings": "Settings",
+    "account": "Account",
+    "goal": "Goal",
+    "level": "Level"
   }
 }

@@ -16,3 +16,5 @@ export type BodyEntry = { date: string; editedAt: string } & Record<BodyField, n
 
 /** An entry on this phone. `owner` is a user id, or GUEST. */
 export type LocalBody = BodyEntry & { owner: string; synced: boolean }
+
+export type DayValues = Omit<BodyEntry, 'editedAt'>
