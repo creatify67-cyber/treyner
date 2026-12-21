@@ -15,6 +15,8 @@ async function problems(page: Page) {
       runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'],
     })
     const found = violations.flatMap(({ id, nodes }) => nodes.slice(0, 5).map((node) => `${id}: ${node.target.join(' ')} — ${node.failureSummary.split('\n').slice(1, 3).join(' ').trim()}`))
+    // Fields are as wide as the phone's font makes them, so they have to be able to shrink.
+    document.querySelectorAll('input').forEach((input) => input.setAttribute('size', '40'))
     if (document.documentElement.scrollWidth > window.innerWidth) found.push(`the page is ${document.documentElement.scrollWidth}px wide`)
     for (const element of document.querySelectorAll('a, button, input:not([type=hidden]), select, summary')) {
       const box = (element.closest('label') ?? element).getBoundingClientRect()

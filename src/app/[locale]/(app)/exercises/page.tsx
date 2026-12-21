@@ -74,14 +74,14 @@ async function Explorer({ searchParams }: Pick<PageProps<'/[locale]/exercises'>,
 
       <form role="search" className="flex gap-2">
         {muscle && <input type="hidden" name="muscle" value={muscle} />}
-        <label className="flex flex-1 flex-col gap-1 text-sm text-muted-foreground">
+        <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm text-muted-foreground">
           {t('search')}
           <input
             type="search"
             name="q"
             defaultValue={filters.q}
             maxLength={100}
-            className="h-11 rounded-lg border border-input bg-card px-3 text-base text-foreground"
+            className="h-11 w-full rounded-lg border border-input bg-card px-3 text-base text-foreground"
           />
         </label>
         <Button type="submit" className="h-11 self-end px-4 text-base">
