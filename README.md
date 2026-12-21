@@ -3,7 +3,7 @@
 A guided home-workout app in Uzbek, Russian and English.
 
 - Design: `docs/superpowers/specs/2026-12-20-treyner-v2-design.md`
-- Plan: `docs/superpowers/plans/2026-12-20-treyner-v2-phase-0-1.md`
+- Plans: `docs/superpowers/plans/`
 
 ## Run it
 
@@ -37,6 +37,7 @@ On Vercel the app needs only the two or three that start with `NEXT_PUBLIC_`.
    Supabase's built-in email only reaches members of your Supabase team. Before real people sign up, connect an email service under Authentication, Emails, SMTP Settings.
 3. Run `npm run repdb:fetch` to download the pictures. They stay out of git.
 4. Run `npm run seed`. It is safe to run again: it never changes exercises that are already there.
+5. Run `npm run texts`. It adds our own texts for the 100 launch exercises in three languages, plus six starter workouts, all as drafts. It is safe to run again: it keeps anything a person changed or reviewed, and it never publishes.
 
 ## Create the first admin
 
@@ -45,6 +46,32 @@ On Vercel the app needs only the two or three that start with `NEXT_PUBLIC_`.
 3. Run `npm run admin:create`.
 
 The admin pages are at `/admin`. Editors and admins can open them; everyone else sees "not found".
+
+## What is in the app
+
+| Page | What it does |
+|---|---|
+| `/workouts`, `/workouts/<name>` | The workout library with search and filters, and one workout |
+| `/workouts/<name>/play` | The player: countdown, movement, captions, rest, beeps, finish screen |
+| `/exercises`, `/exercises/<name>` | The exercise library, the muscle map, and how to do one exercise |
+| `/history` | Finished workouts |
+| `/admin/workouts` | The workout builder |
+
+Visitors only see what is published.
+
+## Review and publish
+
+Texts from `npm run texts` are drafts, so the library is empty until someone checks them.
+
+1. In `/admin/exercises`, open an exercise, read each language, correct it, and mark it as reviewed.
+2. When all three languages are reviewed, publish the exercise.
+3. In `/admin/workouts`, do the same for a workout. It can be published once all its exercises are.
+
+Changing a reviewed text makes it a draft again. An exercise that goes back to draft takes the workouts that use it offline too.
+
+## Finished workouts
+
+The phone saves a finished workout first, in the browser's own storage (IndexedDB, database `treyner`), and then sends it to the account. Without a connection it waits and is sent when the phone is online again. Guests' workouts stay on the phone and move into the first account that signs in there. Other accounts on the same phone never see them.
 
 ## Checks
 

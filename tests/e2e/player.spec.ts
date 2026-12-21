@@ -75,6 +75,22 @@ test('player: countdown, done for reps, rest with +20 s, pause, skip and back', 
   await expect(page.getByRole('heading', { name: 'Well done! Workout finished' })).toBeVisible()
 })
 
+const seenOnPhone = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<IDBValidKey[]>((resolve, reject) => {
+        const opening = indexedDB.open('treyner')
+        opening.onerror = () => reject(opening.error)
+        opening.onsuccess = () => {
+          const keys = opening.result.transaction('seen').objectStore('seen').getAllKeys()
+          keys.onsuccess = () => {
+            opening.result.close()
+            resolve(keys.result)
+          }
+        }
+      }),
+  )
+
 test('a first-time exercise shows its learn card first; the second time it does not', async ({ page }) => {
   await open(page)
   await page.clock.runFor(5_000)
@@ -85,6 +101,8 @@ test('a first-time exercise shows its learn card first; the second time it does 
   await button(page, 'Got it').click()
   await expect(card).toHaveCount(0)
 
+  // The phone needs a few milliseconds to note it; a script can reload faster than that.
+  await expect.poll(() => seenOnPhone(page)).toContain(plank.id)
   // Leaving mid-workout asks first; the reload is allowed here. Time runs while the page loads.
   page.once('dialog', (dialog) => void dialog.accept())
   await page.clock.resume()

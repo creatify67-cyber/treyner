@@ -77,7 +77,7 @@ test('editor builds a workout from search results, reorders it, publishes it, an
     await expect(panel(page).getByTestId('save-message')).toHaveText('Saved.')
   }
   await page.getByRole('button', { name: 'Publish', exact: true }).click()
-  await expect(page.getByTestId('workout-status')).toHaveText('Published')
+  await expect(page.getByTestId('workout-status').filter({ visible: true })).toHaveText('Published')
 
   await page.reload()
   await open(page, 'Exercises')
