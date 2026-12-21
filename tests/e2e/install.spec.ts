@@ -103,8 +103,15 @@ test.describe('on an iPhone', () => {
   })
   test('Profile explains the steps with the words the phone uses', async ({ page }) => {
     await page.goto('/ru/profile')
-    await expect(page.getByRole('region', { name: 'Приложение на телефоне' }).getByRole('listitem')).toHaveCount(3)
-    await expect(page.getByText('На экран «Домой»')).toBeVisible()
+    const steps = page.getByRole('region', { name: 'Приложение на телефоне' }).getByRole('listitem')
+    await expect(steps).toHaveCount(3)
+    // iOS 18 shows Share itself, iOS 26 hides it under •••, iOS 27 under ≡ beside the address.
+    await expect(steps.nth(0)).toContainText('Поделиться')
+    await expect(steps.nth(0)).toContainText('≡')
+    await expect(steps.nth(0)).toContainText('•••')
+    // iOS 27 shows this one only after the arrow at the end of the row.
+    await expect(steps.nth(1)).toContainText('На экран «Домой»')
+    await expect(steps.nth(1)).toContainText('⌄')
     await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', /apple-180\.png/)
   })
 })

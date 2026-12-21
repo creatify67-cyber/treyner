@@ -756,8 +756,8 @@
     "close": "Close",
     "menu": "Open your browser's menu and choose “Install app” or “Add to Home screen”.",
     "inApp": "First open this page in Safari or Chrome, then add it to your home screen.",
-    "iphoneShare": "In Safari, tap Share. On newer iPhones it is under •••.",
-    "iphoneAdd": "Choose “Add to Home Screen”.",
+    "iphoneShare": "In Safari, tap Share. If you don't see it, first open ≡ or ••• beside the address.",
+    "iphoneAdd": "Choose “Add to Home Screen”. If it is not there, first tap the down arrow ⌄.",
     "iphoneConfirm": "Tap “Add”.",
     "iphoneSignIn": "The app works apart from Safari, so sign in once more. Workouts done without an account stay in Safari."
   }
