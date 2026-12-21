@@ -29,6 +29,18 @@ test('dark mode survives reload', async ({ page }) => {
   await expect(page.getByTestId('theme-toggle')).toHaveValue('dark')
 })
 
+test("the phone's own controls follow a theme chosen here", async ({ page }) => {
+  // Otherwise the arrows of a choice are black on dark blue.
+  const controls = () => html(page).evaluate((root) => getComputedStyle(root).colorScheme)
+  await page.goto('/profile')
+  expect(await controls()).toBe('light')
+  await page.getByTestId('theme-toggle').selectOption('dark')
+  await expect.poll(controls).toBe('dark')
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.getByTestId('theme-toggle').selectOption('light')
+  await expect.poll(controls).toBe('light')
+})
+
 test('dark mode survives a language change', async ({ page }) => {
   await page.goto('/profile')
   await page.getByTestId('theme-toggle').selectOption('dark')
