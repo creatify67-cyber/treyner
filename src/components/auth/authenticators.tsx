@@ -60,7 +60,7 @@ export function Authenticators({ list, next }: Props) {
           <p>{t('scan')}</p>
           {/* The code is dark on nothing, so it needs a light ground in dark mode too. */}
           {/* eslint-disable-next-line @next/next/no-img-element -- a picture made for this moment, not a file */}
-          <img src={started.qr} alt={t('qr')} width={200} height={200} className="self-center rounded-xl bg-white p-3" />
+          <img src={started.qr} alt={t('qr')} width={264} height={264} className="self-center rounded-xl bg-white p-3" />
           <p className="text-sm text-muted-foreground">{t('orType')}</p>
           <code data-testid="authenticator-key" className="rounded-lg bg-muted p-3 text-sm break-all select-all">
             {started.secret}
