@@ -290,7 +290,8 @@
     "breathing": "Breathing",
     "steps": "How to do it",
     "withThisExercise": "Workouts with this exercise",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "history": "History"
   },
   "Player": {
     "start": "Start",
@@ -324,6 +325,21 @@
     "weightNote": "Calories are estimated for a 70 kg body.",
     "backToWorkouts": "Back to workouts",
     "about": "{count} exercises · about {minutes} min",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "saving": "Saving…",
+    "savedSynced": "Saved to your history.",
+    "savedLocal": "Saved on this phone. It will be sent to your account when you are online.",
+    "savedGuest": "Saved on this phone. Create an account and your results move into it.",
+    "saveFailed": "This workout could not be saved. Browser storage may be turned off.",
+    "seeHistory": "See your history",
+    "signUp": "Create an account"
+  },
+  "History": {
+    "title": "History",
+    "empty": "Nothing here yet. Start your first workout!",
+    "waiting": "Waiting to sync",
+    "guest": "These workouts are only on this phone. Create an account and they move into it.",
+    "signUp": "Create an account",
+    "findWorkout": "Choose a workout"
   }
 }

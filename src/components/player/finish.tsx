@@ -1,10 +1,16 @@
 'use client'
 
 import { useFormatter, useTranslations } from 'next-intl'
+import { useEffect, useMemo, useState } from 'react'
 import { MuscleMap } from '@/components/muscle-map'
 import { Link } from '@/i18n/navigation'
 import type { PublicExercise } from '@/lib/content/types'
 import type { Muscle } from '@/lib/import/types'
+import { uploadLogs } from '@/lib/logs/actions'
+import { buildLog } from '@/lib/logs/build'
+import { logsOf, saveLocal } from '@/lib/logs/store'
+import { SYNCED_EVENT, syncNow } from '@/lib/logs/sync'
+import { GUEST } from '@/lib/logs/types'
 import { summary, type PlayerState } from '@/lib/player/machine'
 import { formatClock } from './format'
 import type { PlayerWorkout } from './player'
@@ -13,7 +19,62 @@ type Props = { workout: PlayerWorkout; exercises: PublicExercise[]; player: Play
 
 const union = (lists: Muscle[][]) => [...new Set(lists.flat())]
 
-export function Finish({ exercises, player }: Props) {
+type Saved = 'saving' | 'synced' | 'local' | 'guest' | 'failed'
+const messages = {
+  saving: 'saving',
+  synced: 'savedSynced',
+  local: 'savedLocal',
+  guest: 'savedGuest',
+  failed: 'saveFailed',
+} as const
+
+/** Saves the workout on the phone first, then sends it to the account when there is one. */
+function useSaved({ workout, player, logId, owner }: Omit<Props, 'exercises'>): Saved {
+  const [saved, setSaved] = useState<Saved>('saving')
+  const log = useMemo(() => buildLog({ workout, player, logId }), [workout, player, logId])
+
+  useEffect(() => {
+    let live = true
+    const report = (next: Saved) => {
+      if (live) setSaved(next)
+    }
+    const check = async () => {
+      const mine = (await logsOf(owner).catch(() => [])).find((item) => item.id === log.id)
+      if (mine?.synced) report('synced')
+    }
+    void (async () => {
+      try {
+        await saveLocal({ ...log, owner, synced: false })
+      } catch {
+        // No storage on this phone: send it straight to the account, if there is one.
+        const sent = owner === GUEST ? null : await uploadLogs([log]).catch(() => null)
+        report(sent?.stored.includes(log.id) ? 'synced' : 'failed')
+        return
+      }
+      report(owner === GUEST ? 'guest' : 'local')
+      if (owner !== GUEST) {
+        await syncNow(owner)
+        await check()
+      }
+    })()
+    const online = () => {
+      if (owner !== GUEST) void syncNow(owner)
+    }
+    window.addEventListener(SYNCED_EVENT, check)
+    window.addEventListener('online', online)
+    return () => {
+      live = false
+      window.removeEventListener(SYNCED_EVENT, check)
+      window.removeEventListener('online', online)
+    }
+  }, [log, owner])
+
+  return saved
+}
+
+export function Finish(props: Props) {
+  const { exercises, player } = props
+  const saved = useSaved(props)
   const t = useTranslations('Player')
   const format = useFormatter()
   const result = summary(player)
@@ -41,9 +102,23 @@ export function Finish({ exercises, player }: Props) {
           className="mx-auto w-full max-w-xs"
         />
       </section>
+      <p role="status" data-testid="save-status" className="rounded-xl border p-3">
+        {t(messages[saved])}{' '}
+        {saved === 'guest' && (
+          <Link href="/sign-up?next=/history" className="text-primary underline underline-offset-4">
+            {t('signUp')}
+          </Link>
+        )}
+      </p>
+      <Link
+        href="/history"
+        className="mt-auto flex h-12 items-center justify-center rounded-xl border text-base hover:bg-muted"
+      >
+        {t('seeHistory')}
+      </Link>
       <Link
         href="/workouts"
-        className="mt-auto flex h-14 items-center justify-center rounded-xl bg-primary text-lg font-semibold text-primary-foreground hover:bg-primary/90"
+        className="flex h-14 items-center justify-center rounded-xl bg-primary text-lg font-semibold text-primary-foreground hover:bg-primary/90"
       >
         {t('backToWorkouts')}
       </Link>

@@ -1,4 +1,4 @@
-import { BookOpen, Dumbbell, House } from 'lucide-react'
+import { BookOpen, Dumbbell, History, House } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 
@@ -6,6 +6,7 @@ const items = [
   { href: '/', key: 'home', Icon: House },
   { href: '/workouts', key: 'workouts', Icon: Dumbbell },
   { href: '/exercises', key: 'exercises', Icon: BookOpen },
+  { href: '/history', key: 'history', Icon: History },
 ] as const
 
 const isCurrent = (href: string, pathname: string | null) =>

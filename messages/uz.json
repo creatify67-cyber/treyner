@@ -290,7 +290,8 @@
     "breathing": "Nafas",
     "steps": "Qanday bajariladi",
     "withThisExercise": "Shu mashq bor mashgʻulotlar",
-    "loading": "Yuklanmoqda…"
+    "loading": "Yuklanmoqda…",
+    "history": "Tarix"
   },
   "Player": {
     "start": "Boshlash",
@@ -324,6 +325,21 @@
     "weightNote": "Kaloriya 70 kg vazn uchun hisoblangan.",
     "backToWorkouts": "Mashgʻulotlarga qaytish",
     "about": "{count} ta mashq · taxminan {minutes} daqiqa",
-    "loading": "Yuklanmoqda…"
+    "loading": "Yuklanmoqda…",
+    "saving": "Saqlanmoqda…",
+    "savedSynced": "Tarixingizga saqlandi.",
+    "savedLocal": "Telefonda saqlandi. Internet boʻlganda hisobingizga yuboriladi.",
+    "savedGuest": "Telefonda saqlandi. Hisob ochsangiz, natijalaringiz unga koʻchadi.",
+    "saveFailed": "Bu mashgʻulotni saqlab boʻlmadi. Brauzer xotirasi yopiq boʻlishi mumkin.",
+    "seeHistory": "Tarixni koʻrish",
+    "signUp": "Hisob ochish"
+  },
+  "History": {
+    "title": "Tarix",
+    "empty": "Hali mashgʻulot yoʻq. Birinchisini boshlang!",
+    "waiting": "Yuborilishi kutilmoqda",
+    "guest": "Bu mashgʻulotlar faqat shu telefonda. Hisob ochsangiz, ular unga koʻchadi.",
+    "signUp": "Hisob ochish",
+    "findWorkout": "Mashgʻulot tanlash"
   }
 }

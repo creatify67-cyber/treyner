@@ -23,3 +23,5 @@ export type WorkoutLog = {
 export const GUEST = 'guest'
 
 export type LocalLog = WorkoutLog & { owner: string; synced: boolean }
+
+export type HistoryRow = Pick<WorkoutLog, 'id' | 'title' | 'startedAt' | 'localDate' | 'durationSeconds' | 'kcal'>
