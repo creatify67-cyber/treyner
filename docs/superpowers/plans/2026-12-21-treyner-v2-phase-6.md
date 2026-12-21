@@ -35,7 +35,7 @@
 
 1. Two people share a phone: B, or a guest, never sees a page saved for A, also offline and also when A's page was still loading at sign-out (Task 1, Task 2).
 2. A release while pages are saved: offline they still open, with scripts that match (Task 1).
-3. A page that failed, was not found, or was redirected is never saved over a good one (Task 1).
+3. A page that failed or was redirected is never saved over a good one; one that no longer exists is removed (Task 1).
 4. Connected to Wi-Fi without internet: `navigator.onLine` is true but nothing answers (Task 1, Task 2).
 5. The phone's storage is full or off: the app works as before, only not offline (Task 1).
 
@@ -61,7 +61,7 @@
 - Messages in: `{ type: 'visited', path }`, `{ type: 'forget' }`.
 - Reads the response header `x-treyner-account`.
 
-- [ ] **Step 1:** Failing tests: `/workouts/a` is saved with its scripts and its player, and answers when the network fails; `/ru/workouts` and `/en/exercises/b` too; `/admin`, `/en/admin/users`, `/sign-in`, `/progress`, `/` are never saved; offline they answer with the offline page of their language; a query offline is redirected to the saved path; a 404, a redirect, a `noindex` page and a failed answer do not replace a saved page; a page from another account empties the saved ones; an answer asked for before `forget` is not saved; if one script cannot be fetched the page is not saved; a new build fetches saved pages again, keeps the old copy when that fails, and deletes files nobody uses; no answer in 5 s shows the saved copy; POST, RSC and other sites' requests are left alone; a full cache still lets the page through.
+- [ ] **Step 1:** Failing tests: `/workouts/a` is saved with its scripts and its player, and answers when the network fails; `/ru/workouts` and `/en/exercises/b` too; `/admin`, `/en/admin/users`, `/sign-in`, `/progress`, `/` are never saved; offline they answer with the offline page of their language; a query offline is redirected to the saved path; a redirect and a failed answer do not replace a saved page; a 404 or `noindex` page removes it; a page from another account empties the saved ones; an answer asked for before `forget` is not saved; if one script cannot be fetched the page is not saved; a new build fetches saved pages again, keeps the old copy when that fails, and deletes files nobody uses; no answer in 5 s shows the saved copy; POST, RSC and other sites' requests are left alone; a full cache still lets the page through.
 - [ ] **Step 2:** `npx vitest run tests/sw.test.ts` FAIL. **Step 3:** Build. **Step 4:** Pass. **Step 5:** Commit.
 
 ### Task 2: Offline in the app
@@ -94,7 +94,7 @@
 
 ### Task 6: Small deferred items
 
-- [ ] Beeps return after a phone call. No empty gap above My plan. Answers are saved also when no workout fits them. Each with a test where one can fail. Commit.
+- [ ] Beeps return after a phone call. No empty gap above My plan. Each with a test where one can fail. Commit.
 
 ### Task 7: Finish
 

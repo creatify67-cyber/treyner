@@ -113,7 +113,7 @@ Changing a reviewed text makes it a draft again. An exercise that goes back to d
 
 ## Finished workouts
 
-The phone saves a finished workout first, in the browser's own storage (IndexedDB, database `treyner`), and then sends it to the account. Without a connection it waits and is sent when the phone is online again. Guests' workouts stay on the phone and move into the first account that signs in there. Other accounts on the same phone never see them.
+The phone saves a finished workout first, in the browser's own storage (IndexedDB, database `treyner`), and then sends it to the account. Without a connection it waits and is sent when the phone is online again. If sending fails, the open page tries again after 2, 5, 15, 30 and 60 seconds; after that, the next page does. Guests' workouts stay on the phone and move into the first account that signs in there. Other accounts on the same phone never see them.
 
 ## Without a connection
 

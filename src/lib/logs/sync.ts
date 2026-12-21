@@ -26,6 +26,9 @@ const toWorkoutLog = ({ id, workoutId, title, startedAt, localDate, durationSeco
 const batches = <T>(list: T[]) =>
   Array.from({ length: Math.ceil(list.length / BATCH) }, (_, index) => list.slice(index * BATCH, (index + 1) * BATCH))
 
+/** Set when something could not be sent and is worth another try. */
+let left = false
+
 /** Sends what is waiting, fifty at a time. False when this account is no longer the one signed in. */
 async function send<T, S>(
   waiting: T[],
@@ -39,6 +42,7 @@ async function send<T, S>(
     if (!result) return false
     await Promise.all(batch.filter((item) => result.stored.includes(key(item))).map(mark))
     if (result.stored.length > 0) changed()
+    if (result.stored.length < batch.length) left = true
   }
   return true
 }
@@ -91,22 +95,43 @@ async function upload(userId: string) {
 let running: Promise<void> | null = null
 let next: string | null = null
 
+/** Phones say they are online before anything can be reached, so one try is not enough. */
+const PAUSES_MS = [2_000, 5_000, 15_000, 30_000, 60_000]
+let tries = 0
+let timer: ReturnType<typeof setTimeout> | undefined
+
 async function run() {
+  let last = ''
   while (next !== null) {
-    const userId = next
+    last = next
     next = null
-    // Without a connection it quietly gives up; the next page or `online` event tries again.
-    await upload(userId).catch(() => {})
+    left = false
+    await upload(last).catch(() => {
+      left = true
+    })
   }
   running = null
+  // Without a connection there is nothing to wait for here: the `online` event or the next page tries again.
+  if (left && navigator.onLine && tries < PAUSES_MS.length) {
+    timer = setTimeout(() => begin(last), PAUSES_MS[tries])
+    tries += 1
+  }
+}
+
+function begin(userId: string): Promise<void> {
+  next = userId
+  running ??= run()
+  return running
 }
 
 /**
  * Sends what this account still has waiting on the phone. One at a time; a call made meanwhile adds
- * another round, because the round on its way may have missed what was just recorded.
+ * another round, because the round on its way may have missed what was just recorded. What could not
+ * be sent is tried again a few times while the page stays open.
  */
 export function syncNow(userId: string): Promise<void> {
-  next = userId
-  running ??= run()
-  return running
+  // Somebody asked, so the tries start again.
+  clearTimeout(timer)
+  tries = 0
+  return begin(userId)
 }
