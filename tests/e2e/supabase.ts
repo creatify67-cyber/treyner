@@ -122,9 +122,12 @@ export async function makeExercise(): Promise<TestExercise> {
   return { id: data.id, name: slug }
 }
 
-/** Removes only the exercise this run made. */
+/** Removes only the exercise this run made. Remove the workouts and the people who did it first. */
 export async function removeExercise(exercise?: TestExercise) {
-  if (exercise) await service().from('exercises').delete().eq('id', exercise.id)
+  if (!exercise) return
+  const { error } = await service().from('exercises').delete().eq('id', exercise.id)
+  // Said out loud: a published test exercise left behind is there for everybody.
+  if (error) throw error
 }
 
 /** A published exercise with reviewed text in all three languages. Its name is the same in each. */

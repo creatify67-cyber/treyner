@@ -65,9 +65,10 @@ test.describe('with content', () => {
     ;[anna, boris, editor] = await Promise.all([makeUser('user'), makeUser('user'), makeUser('editor')])
   })
   test.afterAll(async () => {
+    // People first: a finished workout of theirs holds on to its exercises.
+    await Promise.all([anna, boris, editor].map((user) => removeUser(user)))
     await removeWorkout(slug)
     await removeExercise(squat)
-    await Promise.all([anna, boris, editor].map((user) => removeUser(user)))
   })
 
   const workoutsOf = async (user: TestUser) => (await service().from('workout_logs').select('title').eq('user_id', user.id)).data!.map(({ title }) => title)

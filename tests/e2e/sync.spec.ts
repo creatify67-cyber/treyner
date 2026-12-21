@@ -12,9 +12,10 @@ test.beforeAll(async () => {
   user = await makeUser('user')
 })
 test.afterAll(async () => {
+  // The person first: their finished workout holds on to its exercises.
+  await removeUser(user)
   await removeWorkout(slug)
   await removeExercise(squat)
-  await removeUser(user)
 })
 
 test('a workout whose sending fails is sent again while the page stays open', async ({ page }) => {
