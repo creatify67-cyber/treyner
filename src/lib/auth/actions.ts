@@ -7,6 +7,7 @@ import { getPathname } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { createServerSupabase } from '@/lib/supabase/server'
 import { authProblem, type AuthProblem } from './auth-problem'
+import { readAccess } from './current-user'
 import { safeNextPath } from './safe-next-path'
 
 export type AuthState =
@@ -39,6 +40,10 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
   const supabase = await createServerSupabase()
   const { error } = await supabase.auth.signInWithPassword({ email, password })
   if (error) return { status: 'problem', problem: authProblem(error), email }
+  if ((await readAccess(supabase))?.disabled) {
+    await supabase.auth.signOut({ scope: 'local' })
+    return { status: 'problem', problem: 'disabled', email }
+  }
   return { status: 'done', next }
 }
 
@@ -72,6 +77,11 @@ export async function setNewPassword(_: AuthState, form: FormData): Promise<Auth
   if (password.length < 8) return { status: 'problem', problem: 'weakPassword', email: '' }
   const supabase = await createServerSupabase()
   const { error } = await supabase.auth.updateUser({ password })
+  // With an authenticator, a new password needs its code first.
+  if (error?.code === 'insufficient_aal') {
+    const query = { next: getPathname({ href: '/new-password', locale }) }
+    return { status: 'done', next: getPathname({ href: { pathname: '/sign-in/code', query }, locale }) }
+  }
   if (error) return { status: 'problem', problem: authProblem(error), email: '' }
   return { status: 'done', next: getPathname({ href: '/', locale }) }
 }

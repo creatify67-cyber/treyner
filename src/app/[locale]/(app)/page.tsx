@@ -1,16 +1,19 @@
 import { useTranslations } from 'next-intl'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
+import { AnnouncementBanner } from '@/components/announcement-banner'
 import { HomeView } from '@/components/home/home-view'
 import { ListSkeleton } from '@/components/list-skeleton'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { listCurrentAnnouncements } from '@/lib/announcements/queries'
 import { getCurrentUser } from '@/lib/auth/current-user'
 import { listPublicPlans, listPublicWorkouts } from '@/lib/content/queries'
 import { listDayLogs } from '@/lib/logs/queries'
 import { GUEST } from '@/lib/logs/types'
 import { listUserPlans } from '@/lib/plans/user-queries'
 import { toPlanWorkout } from '@/lib/plans/workout-info'
+import { getSettings } from '@/lib/settings/queries'
 import { supabaseConfig } from '@/lib/supabase/config'
 
 export default function HomePage() {
@@ -24,6 +27,9 @@ export default function HomePage() {
         </Suspense>
       </div>
       <h1 className="text-3xl font-bold">{t('Home.title')}</h1>
+      <Suspense>
+        <Announcements />
+      </Suspense>
       <Suspense fallback={<ListSkeleton />}>
         <Today />
       </Suspense>
@@ -42,15 +48,20 @@ async function SignInLink() {
   )
 }
 
+async function Announcements() {
+  return <AnnouncementBanner announcements={await listCurrentAnnouncements()} />
+}
+
 async function Today() {
   const [locale, user] = await Promise.all([getLocale() as Promise<Locale>, supabaseConfig() ? getCurrentUser() : null])
-  const [workouts, publicPlans, logs, plans] = await Promise.all([
+  const [workouts, publicPlans, { flags }, logs, plans] = await Promise.all([
     listPublicWorkouts(),
     listPublicPlans(),
+    getSettings(),
     user ? listDayLogs() : [],
     user ? listUserPlans() : [],
   ])
-  const featured = publicPlans.find((plan) => plan.kind === 'challenge' && plan.featured)
+  const featured = flags.challenges ? publicPlans.find((plan) => plan.kind === 'challenge' && plan.featured) : undefined
   return (
     <HomeView
       key={user?.id ?? GUEST}

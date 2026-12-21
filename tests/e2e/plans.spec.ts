@@ -16,6 +16,7 @@ import {
   signIn,
   type TestExercise,
   type TestUser,
+  withoutBrowserCache,
 } from './supabase'
 
 test.skip(!hasSupabase, 'needs the development project keys')
@@ -176,6 +177,7 @@ test('an editor withdraws a challenge: the person in it goes on, a visitor no lo
 })
 
 test('the week, the library tabs and a plan fit a 360 px phone', async ({ page }) => {
+  await withoutBrowserCache(page)
   const user = await newUser()
   await follow(user, Array.from({ length: 30 }, (_, index) => (index % 3 ? null : a)), 4)
   await signIn(page, user, '/en')

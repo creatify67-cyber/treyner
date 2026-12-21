@@ -46,20 +46,23 @@ export const listPublicExercises = cache(async (): Promise<PublicExercise[]> => 
   }
 })
 
-export const getPublicExercise = cache(async (slug: string): Promise<PublicExercise | null> => {
+async function publicExercise(column: 'id' | 'slug', value: string): Promise<PublicExercise | null> {
   const db = await visitorSupabase()
-  if (!db || slug.length > 200) return null
+  if (!db || value.length > 200) return null
   const { data, error } = await db
     .from('exercises')
     .select(exerciseColumns)
-    .eq('slug', slug)
+    .eq(column, value)
     .eq('status', 'published')
     .is('deleted_at', null)
     .maybeSingle()
     .overrideTypes<StoredExercise, { merge: false }>()
   if (error) throw new Error(`Could not load the exercise: ${error.message}`)
   return data && toExercise(data)
-})
+}
+
+export const getPublicExercise = cache((slug: string) => publicExercise('slug', slug))
+export const getPublicExerciseById = cache((id: string) => publicExercise('id', id))
 
 type StoredWorkout = {
   id: string

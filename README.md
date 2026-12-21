@@ -27,8 +27,9 @@ Run `npm run keys` and paste each value when asked, or copy `.env.example` to `.
 | `SUPABASE_SECRET_KEY` | The same page (`sb_secret_…`) | Scripts and browser tests on your computer only. It skips every access rule, so never add it to Vercel |
 | `FIRST_ADMIN_EMAIL` | Your own email | `npm run admin:create` |
 | `NEXT_PUBLIC_GOOGLE_SIGNIN` | `true` once Google is set up in Supabase | Shows the Google button |
+| `ANTHROPIC_API_KEY` | Optional. Claude Console, API keys | AI draft translations in the admin pages. Each draft costs a little; without the key the button is not shown |
 
-On Vercel the app needs only the two or three that start with `NEXT_PUBLIC_`.
+On Vercel the app needs only the two or three that start with `NEXT_PUBLIC_`, and `ANTHROPIC_API_KEY` if you want AI drafts there.
 
 ## Set up Supabase
 
@@ -37,7 +38,7 @@ On Vercel the app needs only the two or three that start with `NEXT_PUBLIC_`.
    Supabase's built-in email only reaches members of your Supabase team. Before real people sign up, connect an email service under Authentication, Emails, SMTP Settings.
 3. Run `npm run repdb:fetch` to download the pictures. They stay out of git.
 4. Run `npm run seed`. It is safe to run again: it never changes exercises that are already there.
-5. Run `npm run texts`. It adds our own texts for the 100 launch exercises in three languages, plus six starter workouts and two 30-day challenges, all as drafts. It is safe to run again: it keeps anything a person changed or reviewed, and it never publishes.
+5. Run `npm run texts`. It adds our own texts for the 100 launch exercises in three languages, plus six starter workouts, two 30-day challenges and two mini-lessons, all as drafts. It is safe to run again: it keeps anything a person changed or reviewed, and it never publishes.
 
 ## Create the first admin
 
@@ -46,6 +47,26 @@ On Vercel the app needs only the two or three that start with `NEXT_PUBLIC_`.
 3. Run `npm run admin:create`.
 
 The admin pages are at `/admin`. Editors and admins can open them; everyone else sees "not found".
+
+| Role | What they can do |
+|---|---|
+| Editor | Dashboard, exercises, workouts, plans, mini-lessons, announcements, translations |
+| Admin | All of that, plus users, settings and the audit log |
+
+The database enforces this, not only the menu. Admins make other people editors or admins under Users. Nobody can change their own role or disable themselves, so one admin always remains.
+
+## Sign-in codes
+
+Staff can protect the admin pages with a code from an authenticator app on their phone.
+
+1. Each person adds their own under Sign-in codes (`/security`). From then on the admin pages, and the database, ask that person for a code after the password. The app itself does not.
+2. Add a second authenticator on another device, in case the phone is lost.
+3. To ask every editor and admin for a code, an admin who signed in with one switches it on in Settings, Sign-in codes. Staff without an authenticator are then taken to the page that adds one. It is off until you do this.
+
+If a phone is lost:
+
+- `npm run admin:reset-code` removes the authenticators of `FIRST_ADMIN_EMAIL`. For somebody else: `npm run admin:reset-code -- their@email`.
+- If nothing else works, run one of these in the Supabase SQL editor. To stop asking everyone: `update app_settings set staff_code_required = false where id = 'app';` To remove one person's authenticators: `delete from auth.mfa_factors where user_id = (select id from auth.users where email = 'their@email');`
 
 ## What is in the app
 
@@ -59,11 +80,20 @@ The admin pages are at `/admin`. Editors and admins can open them; everyone else
 | `/workouts`, `/workouts/<name>` | The workout library with search and filters, and one workout |
 | `/workouts/<name>/play` | The player: countdown, movement, captions, rest, beeps, finish screen |
 | `/exercises`, `/exercises/<name>` | The exercise library, the muscle map, and how to do one exercise |
+| `/lessons`, `/lessons/<name>` | Mini-lessons, once they are switched on in Settings |
 | `/progress` | Streak, totals, a year of activity, the muscles trained in the last 7 days, and the newest weight |
 | `/progress/body` | Weight and measurements: chart, form and list |
 | `/history` | Finished workouts |
+| `/security`, `/sign-in/code` | Authenticators of staff, and the page that asks for a code |
+| `/admin` | Dashboard: accounts, daily active people, workouts, retention, top workouts |
+| `/admin/exercises`, `/admin/translations` | Exercises, and what is not translated yet |
 | `/admin/workouts` | The workout builder |
 | `/admin/plans` | Plans and challenges, day by day |
+| `/admin/lessons` | Mini-lessons: text, a moving figure, a body map |
+| `/admin/announcements` | Messages at the top of Home: who sees them, from when, until when |
+| `/admin/users` | Find people, see their profile and workouts, change roles, disable, export CSV |
+| `/admin/settings` | Default rest, parts of the app on or off, app texts, sign-in codes |
+| `/admin/audit` | Who changed what, and when |
 
 Visitors only see what is published.
 
@@ -75,6 +105,8 @@ Texts from `npm run texts` are drafts, so the library is empty until someone che
 2. When all three languages are reviewed, publish the exercise.
 3. In `/admin/workouts`, do the same for a workout. It can be published once all its exercises are.
 4. In `/admin/plans`, do the same for a plan or challenge. It can be published once all its workouts are. The featured challenge is offered on Home.
+
+5. In `/admin/lessons`, do the same for a mini-lesson, then switch Mini-lessons on in Settings.
 
 Changing a reviewed text makes it a draft again. An exercise that goes back to draft takes the workouts that use it offline too.
 
@@ -89,6 +121,28 @@ The phone saves a finished workout first, in the browser's own storage (IndexedD
 - Days are calendar days from the start. A day is done when its own workout was finished on that day.
 - A rest day keeps a streak going but does not add to it.
 - If a workout of a plan goes offline, Home says so for that day and offers another.
+
+## What staff can see about people
+
+Admins see an email, the answers, and which workouts were finished when. Weight, measurements and calories are private: calories are worked out from weight, so they would give it away. Staff have no access to those tables at all, only to database functions that leave them out. Every CSV export is written to the audit log.
+
+A disabled account cannot sign in, and the database refuses its data. Nothing is deleted; enabling it brings everything back.
+
+## Dashboard
+
+- A person is active on a day when they opened the app while signed in, or finished a workout. People without an account are not counted.
+- 7-day retention: of the people who joined at least 7 days ago, the share active 7 or more days after joining. The same for 30.
+- Sign-ups are counted by the day in Tashkent, visits and workouts by the person's own day.
+
+## Settings
+
+Settings are one row in the database, kept by the app for a minute at a time. Saving in the admin pages refreshes them at once on the server that saved; other servers follow within a few minutes. If they cannot be read, the app uses its built-in settings and texts.
+
+To let admins change another text, add its key to `src/lib/settings/texts.ts` and a name for it under `AppText` in the three message files. Only texts without `{placeholders}`.
+
+## AI drafts
+
+With `ANTHROPIC_API_KEY` set, the text forms of workouts, plans, mini-lessons and announcements offer a draft translation from Claude. It only fills the form: a person reads, corrects and saves it. Exercises have no such button on purpose, because RepDB's licence does not allow its texts as input to an AI.
 
 ## Progress
 
@@ -107,7 +161,7 @@ Show dates, numbers and lists with `useFormat` from `src/i18n/format.ts`, not wi
 | `npm run lint` | Code style |
 | `npm run typecheck` | Types (after a build or `npx next typegen`) |
 | `npm test` | Unit tests |
-| `npm run test:e2e` | Builds the app and tests it in a browser; run `npx playwright install chromium --only-shell` once first. Tests that need accounts are skipped without the Supabase keys. With them, they add their own test accounts and exercises to that project and remove them again |
+| `npm run test:e2e` | Builds the app and tests it in a browser; run `npx playwright install chromium --only-shell` once first. Tests that need accounts are skipped without the Supabase keys. With them, they add their own test accounts and exercises to that project and remove them again. Tests in `tests/e2e/shared` change settings the whole app uses, so they run last; alone: `npx playwright test --project=shared --no-deps` |
 
 ## Languages
 

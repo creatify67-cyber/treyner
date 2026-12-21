@@ -6,6 +6,8 @@ const port = Number(process.env.E2E_PORT ?? 3100)
 export default defineConfig({
   testDir: 'tests/e2e',
   forbidOnly: !!process.env.CI,
+  // Signing in sometimes has to wait its turn.
+  timeout: 60_000,
   use: {
     baseURL: `http://localhost:${port}`,
     locale: 'uz-UZ',
@@ -13,6 +15,11 @@ export default defineConfig({
     actionTimeout: 5_000,
     trace: 'retain-on-failure',
   },
+  projects: [
+    { name: 'app', testIgnore: 'shared/**' },
+    // These change what every page shows, so they wait for the rest. Alone: --project=shared --no-deps
+    { name: 'shared', testMatch: 'shared/**', dependencies: ['app'], workers: 1 },
+  ],
   webServer: {
     command: `npm run build && npm run start -- -p ${port}`,
     port,

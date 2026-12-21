@@ -89,3 +89,49 @@ test.each(["delete from audit_log", "update audit_log set action = 'x'", 'trunca
     await expect(t.asService((db) => db.query(sql))).rejects.toThrow(/permission denied/)
   },
 )
+
+test('every table staff can write is in the audit log', async () => {
+  // From the policies themselves, so a table added later cannot be forgotten.
+  const { rows } = await t.admin.query<{ tablename: string; audited: boolean }>(`
+    select distinct p.tablename, exists (
+      select 1 from pg_trigger g
+      where g.tgrelid = ('public.' || p.tablename)::regclass and g.tgfoid = 'private.write_audit'::regproc
+        and g.tgenabled = 'O' and (g.tgtype & 28) = 28
+    ) as audited
+    from pg_policies p
+    where p.schemaname = 'public' and p.cmd <> 'SELECT'
+      and coalesce(p.qual, '') || coalesce(p.with_check, '') ~ 'has_role.*(admin|editor)'
+      and p.tablename <> 'profiles'
+  `)
+  expect(rows.map((row) => row.tablename).sort()).toEqual([
+    'account_flags',
+    'announcement_translations',
+    'announcements',
+    'app_settings',
+    'exercise_translations',
+    'exercises',
+    'lesson_translations',
+    'lessons',
+    'plan_days',
+    'plan_translations',
+    'plans',
+    'user_roles',
+    'workout_items',
+    'workout_translations',
+    'workouts',
+  ])
+  expect(rows.filter((row) => !row.audited)).toEqual([])
+})
+
+test('texts of announcements and lessons have readable row names', async () => {
+  const [lesson, announcement] = await t.as(editor, async (db) => {
+    const { id: lessonId } = await one<{ id: string }>(db, "insert into lessons (slug) values ('squat') returning id")
+    const { id: announcementId } = await one<{ id: string }>(db, 'insert into announcements default values returning id')
+    await db.query("insert into lesson_translations (lesson_id, language, title) values ($1, 'ru', 'T')", [lessonId])
+    await db.query("insert into announcement_translations (announcement_id, language, title) values ($1, 'uz', 'T')", [announcementId])
+    return [lessonId, announcementId]
+  })
+  expect(await entries('lesson_translations', `${lesson}:ru`)).toHaveLength(1)
+  expect(await entries('announcement_translations', `${announcement}:uz`)).toHaveLength(1)
+  expect(await entries('lessons', lesson)).toHaveLength(1)
+})

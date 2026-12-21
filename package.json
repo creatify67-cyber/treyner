@@ -15,7 +15,8 @@
     "keys": "bash scripts/set-keys.sh",
     "seed": "node --env-file=.env.local scripts/seed-exercises.ts",
     "texts": "node --env-file=.env.local scripts/import-texts.ts",
-    "admin:create": "node --env-file=.env.local scripts/make-first-admin.ts"
+    "admin:create": "node --env-file=.env.local scripts/make-first-admin.ts",
+    "admin:reset-code": "node --env-file=.env.local scripts/reset-admin-code.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

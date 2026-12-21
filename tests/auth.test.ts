@@ -30,6 +30,7 @@ describe('authProblem explains what went wrong', () => {
     ['over_email_send_rate_limit', 'tooMany'],
     ['over_request_rate_limit', 'tooMany'],
     ['email_address_invalid', 'badEmail'],
+    ['mfa_verification_failed', 'wrongCode'],
     ['something_new', 'unknown'],
     [undefined, 'unknown'],
   ])('%s becomes %s', (code, problem) => expect(authProblem({ code })).toBe(problem))

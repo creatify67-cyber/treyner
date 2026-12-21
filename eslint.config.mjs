@@ -22,6 +22,8 @@ const eslintConfig = defineConfig([
     "spikes/**",
     "test-results/**",
     "playwright-report/**",
+    // Scratch files, not in git.
+    ".superpowers/**",
   ]),
 ]);
 

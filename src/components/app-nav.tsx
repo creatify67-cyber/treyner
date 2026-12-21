@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation'
 
 const items = [
   { href: '/', key: 'home', Icon: House, also: ['/my-plan'] },
-  { href: '/workouts', key: 'library', Icon: Dumbbell, also: ['/plans', '/exercises'] },
+  { href: '/workouts', key: 'library', Icon: Dumbbell, also: ['/plans', '/exercises', '/lessons'] },
   { href: '/progress', key: 'progress', Icon: ChartColumn, also: ['/history'] },
   { href: '/profile', key: 'profile', Icon: UserRound, also: ['/credits'] },
 ] as const
