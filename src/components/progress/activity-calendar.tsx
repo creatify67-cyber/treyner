@@ -1,9 +1,9 @@
 'use client'
 
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useFormat } from '@/i18n/format'
 import { addDays } from '@/lib/progress/days'
-import { formatDay } from '@/lib/progress/format'
 import { calendar, type DayLog } from '@/lib/progress/stats'
 import { Legend } from './legend'
 
@@ -12,7 +12,7 @@ const steps: Record<string, number> = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7
 /** A year of days, one column a week. The line under it reads out the day that is pointed at or chosen. */
 export function ActivityCalendar({ logs, today }: { logs: DayLog[]; today: string }) {
   const t = useTranslations('Progress')
-  const locale = useLocale()
+  const format = useFormat()
   const weeks = useMemo(() => calendar(logs, today), [logs, today])
   const cells = useMemo(() => new Map(weeks.flat().map((cell) => [cell.day, cell])), [weeks])
   const active = [...cells.values()].filter((cell) => cell.workouts > 0).reverse()
@@ -55,7 +55,7 @@ export function ActivityCalendar({ logs, today }: { logs: DayLog[]; today: strin
         <ul aria-hidden className="mt-5 text-[11px] leading-[15px] text-muted-foreground">
           {weeks[0].map((cell, index) => (
             <li key={cell.day} className="h-[15px]">
-              {index % 2 === 0 && formatDay(cell.day, locale, { weekday: 'short' })}
+              {index % 2 === 0 && format.day(cell.day, 'weekday')}
             </li>
           ))}
         </ul>
@@ -75,7 +75,7 @@ export function ActivityCalendar({ logs, today }: { logs: DayLog[]; today: strin
             {weeks.map((week, index) => (
               <div key={week[0].day} className="w-[15px]">
                 <span className="block h-5 w-0 text-[11px] leading-4 whitespace-nowrap text-muted-foreground">
-                  {startsMonth(weeks, index) && formatDay(week[0].day, locale, { month: 'short' })}
+                  {startsMonth(weeks, index) && format.day(week[0].day, 'month')}
                 </span>
                 {week.map((cell) => (
                   // The gap belongs to the day, so there is no dead space between them.
@@ -99,8 +99,8 @@ export function ActivityCalendar({ logs, today }: { logs: DayLog[]; today: strin
 
       <p role="status" data-testid="chosen-day" className="font-medium">
         {shown.workouts === 0
-          ? t('emptyDay', { day: longDay(shown.day, locale) })
-          : t('day', { day: longDay(shown.day, locale), count: shown.workouts, minutes: shown.minutes })}
+          ? t('emptyDay', { day: format.day(shown.day, 'long') })
+          : t('day', { day: format.day(shown.day, 'long'), count: shown.workouts, minutes: shown.minutes })}
       </p>
       <Legend title={t('minutesADay')} labels={['0', '1–9', '10–19', '20–29', '30+']} from={0} />
 
@@ -118,7 +118,7 @@ export function ActivityCalendar({ logs, today }: { logs: DayLog[]; today: strin
             <tbody>
               {active.map((cell) => (
                 <tr key={cell.day} className="border-t">
-                  <td className="py-2">{longDay(cell.day, locale)}</td>
+                  <td className="py-2">{format.day(cell.day, 'long')}</td>
                   <td className="py-2 text-right">{cell.workouts}</td>
                   <td className="py-2 text-right">{t('minutes', { minutes: cell.minutes })}</td>
                 </tr>
@@ -131,7 +131,6 @@ export function ActivityCalendar({ logs, today }: { logs: DayLog[]; today: strin
   )
 }
 
-const longDay = (day: string, locale: string) => formatDay(day, locale, { day: 'numeric', month: 'long', year: 'numeric' })
 const month = (week: { day: string }[]) => week[0].day.slice(0, 7)
 
 /** A month is named over its first whole week, unless the next name would touch it. */

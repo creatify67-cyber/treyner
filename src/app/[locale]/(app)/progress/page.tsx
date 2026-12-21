@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import { ListSkeleton } from '@/components/list-skeleton'
 import { ProgressView } from '@/components/progress/progress-view'
 import { getCurrentUser } from '@/lib/auth/current-user'
+import { listBody } from '@/lib/body/queries'
 import { listDayLogs } from '@/lib/logs/queries'
 import { GUEST } from '@/lib/logs/types'
 import { listTrained } from '@/lib/progress/queries'
@@ -21,7 +22,7 @@ export default function ProgressPage() {
 
 async function Results() {
   const user = await getCurrentUser()
-  if (!user) return <ProgressView key={GUEST} owner={GUEST} logs={[]} trained={[]} />
-  const [logs, trained] = await Promise.all([listDayLogs(), listTrained()])
-  return <ProgressView key={user.id} owner={user.id} logs={logs} trained={trained} />
+  if (!user) return <ProgressView key={GUEST} owner={GUEST} logs={[]} trained={[]} body={[]} />
+  const [logs, trained, body] = await Promise.all([listDayLogs(), listTrained(), listBody()])
+  return <ProgressView key={user.id} owner={user.id} logs={logs} trained={trained} body={body} />
 }

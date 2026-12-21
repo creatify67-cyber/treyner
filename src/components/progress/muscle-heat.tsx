@@ -1,9 +1,10 @@
 'use client'
 
 import { ViewSide } from 'body-muscles'
-import { useFormatter, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { useId, useMemo } from 'react'
 import { BodyView } from '@/components/muscle-map'
+import { useFormat } from '@/i18n/format'
 import type { MuscleScore } from '@/lib/progress/muscles'
 import { Legend } from './legend'
 
@@ -13,7 +14,7 @@ const blank = {}
 export function MuscleHeat({ scores }: { scores: MuscleScore[] }) {
   const t = useTranslations('Progress')
   const names = useTranslations('Muscle')
-  const format = useFormatter()
+  const format = useFormat()
   const heading = useId()
   const levels = useMemo(() => new Map(scores.map(({ muscle, level }) => [muscle, level])), [scores])
   const most = scores[0]?.score ?? 1

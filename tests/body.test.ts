@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { parseBodyEntries, parseMeasure } from '@/lib/body/parse'
-import { adopt, mergeBody } from '@/lib/body/rules'
+import { adopt, editTime, mergeBody, newestWeight } from '@/lib/body/rules'
 import type { BodyEntry, LocalBody } from '@/lib/body/types'
 
 const entry = (over: Partial<BodyEntry> = {}): BodyEntry => ({
@@ -77,6 +77,14 @@ describe('the account and the phone together', () => {
       ['2026-12-19', 70, true],
     ])
   })
+  test('the newer edit wins: a sent one shows until the page has it, an older unsent one does not', () => {
+    const later = '2026-12-21T07:00:00.000Z'
+    const shown = (account: BodyEntry, phone: LocalBody) => mergeBody([account], [phone]).map(({ weightKg, waiting }) => [weightKg, waiting])
+    expect(shown(entry(), local({ weightKg: 71, synced: true, editedAt: later }))).toEqual([[71, false]])
+    expect(shown(entry({ editedAt: later }), local({ weightKg: 71 }))).toEqual([[72.5, false]])
+    // The database writes the same moment in its own way.
+    expect(shown(entry({ editedAt: '2026-12-21T06:00:00+00:00' }), local({ weightKg: 71 }))).toEqual([[71, true]])
+  })
   test('a cleared day is not listed, also when it was cleared on the phone and not sent yet', () => {
     const cleared = { weightKg: null }
     expect(mergeBody([entry(cleared)], [])).toEqual([])
@@ -96,4 +104,17 @@ describe("a guest's entry moves into the account", () => {
     const older = local({ editedAt: '2026-12-21T07:00:00.000Z', synced: true })
     expect(adopt(guest, older, 'user-a')).toEqual({ ...guest, owner: 'user-a', synced: false })
   })
+})
+
+test('an edit is always later than the one it replaces, also on a phone with a slow clock', () => {
+  const now = Date.parse('2026-12-21T05:00:00.000Z')
+  expect(editTime(now)).toBe('2026-12-21T05:00:00.000Z')
+  expect(editTime(now, entry())).toBe('2026-12-21T06:00:00.001Z')
+  expect(editTime(now, entry({ editedAt: '2026-12-20T06:00:00.000Z' }))).toBe('2026-12-21T05:00:00.000Z')
+})
+
+test('the newest weight skips days with only measurements', () => {
+  const days = [entry({ weightKg: null, waistCm: 80 }), entry({ date: '2026-12-19', weightKg: 73 }), entry({ date: '2026-12-18', weightKg: 74 })]
+  expect(newestWeight(days)?.weightKg).toBe(73)
+  expect(newestWeight([])).toBeNull()
 })

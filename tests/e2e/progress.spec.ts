@@ -98,6 +98,19 @@ test('the colours and the weekday names line up with what they stand for', async
   expect(Math.abs((await middle(page.getByText('Sun', { exact: true }))) - sunday)).toBeLessThan(2)
 })
 
+test('Uzbek dates and numbers are Uzbek, on Progress and in history', async ({ page }) => {
+  await signIn(page, regular, '/en/progress')
+  await expect(value(page, 'workouts')).toBeVisible()
+  await page.context().clearCookies({ name: 'NEXT_LOCALE' })
+  await page.goto('/progress')
+  await expect(page.getByRole('heading', { name: 'Natijalar' })).toBeVisible()
+  await expect(value(page, 'calories')).toHaveText('1 401 kkal')
+  await expect(value(page, 'chosen-day')).toHaveText(/^\d{1,2}-[a-z]+, \d{4}: mashgʻulot yoʻq$/)
+  await expect(page.getByText('Dush', { exact: true })).toBeVisible()
+  await page.goto('/history')
+  await expect(page.getByRole('listitem').filter({ hasText: 'Dataset' }).first()).toContainText(/(shanba|juma), \d{1,2}-[a-z]+, \d{4}/)
+})
+
 test('the calendar works with the keyboard', async ({ page }) => {
   await signIn(page, regular, '/en/progress')
   const calendar = page.getByRole('group', { name: /Activity by day/ })
