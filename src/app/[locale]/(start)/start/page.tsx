@@ -9,6 +9,9 @@ import { listPublicWorkouts } from '@/lib/content/queries'
 import { GUEST } from '@/lib/logs/types'
 import { getAnswers, listUserPlans } from '@/lib/plans/user-queries'
 import { toPlanWorkout } from '@/lib/plans/workout-info'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('Home.makePlan')
 
 // Its own route group: no navigation bar while answering.
 export default function StartPage() {

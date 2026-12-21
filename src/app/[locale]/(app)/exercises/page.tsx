@@ -13,6 +13,9 @@ import { exerciseFilters, filterExercises, workoutsForMuscle } from '@/lib/conte
 import { listPublicExercises, listPublicWorkouts } from '@/lib/content/queries'
 import { muscles } from '@/lib/import/types'
 import { textParams } from '@/lib/search-params'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('Library.exercises')
 
 export default function ExercisesPage({ searchParams }: PageProps<'/[locale]/exercises'>) {
   const t = useTranslations('Library')

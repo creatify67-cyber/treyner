@@ -5,6 +5,9 @@ import { ListSkeleton } from '@/components/list-skeleton'
 import { getCurrentUser } from '@/lib/auth/current-user'
 import { listWorkoutLogs } from '@/lib/logs/queries'
 import { GUEST } from '@/lib/logs/types'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('History.title')
 
 export default function HistoryPage() {
   const t = useTranslations('History')

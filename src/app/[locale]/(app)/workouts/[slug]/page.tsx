@@ -9,6 +9,12 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { pickText } from '@/lib/content/filters'
 import { getPublicWorkout } from '@/lib/content/queries'
+import { titleFrom } from '@/i18n/title'
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/workouts/[slug]'>) {
+  const slug = decodeURIComponent((await params).slug)
+  return titleFrom((await getPublicWorkout(slug))?.workout.texts)
+}
 
 export default function WorkoutPage({ params }: PageProps<'/[locale]/workouts/[slug]'>) {
   return (

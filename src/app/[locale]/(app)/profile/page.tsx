@@ -9,6 +9,9 @@ import { getCurrentUser } from '@/lib/auth/current-user'
 import { GUEST } from '@/lib/logs/types'
 import { getAnswers } from '@/lib/plans/user-queries'
 import { supabaseConfig } from '@/lib/supabase/config'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('Profile.title')
 
 export default function ProfilePage() {
   const t = useTranslations('Profile')

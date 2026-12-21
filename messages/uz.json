@@ -739,5 +739,13 @@
     "byPeople": "Odamlar",
     "showTable": "Jadval koʻrinishida",
     "day": "Kun"
+  },
+  "Offline": {
+    "title": "Internet yoʻq",
+    "text": "Bu sahifani ochish uchun internet kerak.",
+    "saved": "Bu mashgʻulotlar telefoningizda bor:",
+    "none": "Mashgʻulotni internet borida bir marta oching. Keyin u internetsiz ham ochiladi.",
+    "library": "Barcha mashgʻulotlar",
+    "retry": "Qayta urinish"
   }
 }

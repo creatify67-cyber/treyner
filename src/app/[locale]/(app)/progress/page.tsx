@@ -8,6 +8,9 @@ import { listDayLogs } from '@/lib/logs/queries'
 import { GUEST } from '@/lib/logs/types'
 import { listUserPlans } from '@/lib/plans/user-queries'
 import { listTrained } from '@/lib/progress/queries'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('Progress.title')
 
 export default function ProgressPage() {
   const t = useTranslations('Progress')

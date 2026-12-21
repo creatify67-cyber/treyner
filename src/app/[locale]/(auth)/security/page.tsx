@@ -6,6 +6,9 @@ import { safeNextPath } from '@/lib/auth/safe-next-path'
 import { localDate } from '@/lib/player/local-date'
 import { textParams } from '@/lib/search-params'
 import { createServerSupabase } from '@/lib/supabase/server'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('Security.title')
 
 export const instant = false
 

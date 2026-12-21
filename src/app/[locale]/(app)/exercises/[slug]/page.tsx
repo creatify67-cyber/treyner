@@ -10,6 +10,12 @@ import { pickText } from '@/lib/content/filters'
 import { getPublicExercise, listPublicWorkouts } from '@/lib/content/queries'
 import { listPublicLessons } from '@/lib/lessons/queries'
 import { getSettings } from '@/lib/settings/queries'
+import { titleFrom } from '@/i18n/title'
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/exercises/[slug]'>) {
+  const slug = decodeURIComponent((await params).slug)
+  return titleFrom((await getPublicExercise(slug))?.texts)
+}
 
 export default function ExercisePage({ params }: PageProps<'/[locale]/exercises/[slug]'>) {
   return (

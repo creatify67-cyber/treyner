@@ -739,5 +739,13 @@
     "byPeople": "People",
     "showTable": "Show as a table",
     "day": "Day"
+  },
+  "Offline": {
+    "title": "You are offline",
+    "text": "This page needs a connection.",
+    "saved": "These workouts are on your phone:",
+    "none": "Open a workout once while you are online. After that it opens without a connection too.",
+    "library": "All workouts",
+    "retry": "Try again"
   }
 }

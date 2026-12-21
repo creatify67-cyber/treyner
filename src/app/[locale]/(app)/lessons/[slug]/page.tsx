@@ -12,6 +12,12 @@ import { getPublicExerciseById } from '@/lib/content/queries'
 import { artUrl } from '@/lib/exercises/art'
 import { listPublicLessons } from '@/lib/lessons/queries'
 import { getSettings } from '@/lib/settings/queries'
+import { titleFrom } from '@/i18n/title'
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/lessons/[slug]'>) {
+  const slug = decodeURIComponent((await params).slug)
+  return titleFrom((await listPublicLessons()).find((lesson) => lesson.slug === slug)?.texts)
+}
 
 export default function LessonPage({ params }: PageProps<'/[locale]/lessons/[slug]'>) {
   return (

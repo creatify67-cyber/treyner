@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useFormStatus } from 'react-dom'
 import { Button } from '@/components/ui/button'
 import { signOut } from '@/lib/auth/actions'
+import { openAs } from '@/lib/offline/worker'
 
 function Submit() {
   const t = useTranslations('Account')
@@ -22,7 +23,7 @@ export function SignOutButton() {
     <form
       action={async (form) => {
         // A full reload, so no page from this account stays in the browser's memory.
-        window.location.replace(await signOut(form))
+        await openAs(await signOut(form))
       }}
     >
       <input type="hidden" name="locale" value={locale} />

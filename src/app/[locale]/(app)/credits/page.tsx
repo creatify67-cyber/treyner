@@ -1,5 +1,8 @@
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('Credits.title')
 
 const linkStyle = 'text-primary underline underline-offset-4'
 

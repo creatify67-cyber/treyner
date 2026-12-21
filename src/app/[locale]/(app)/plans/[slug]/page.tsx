@@ -12,6 +12,12 @@ import { GUEST } from '@/lib/logs/types'
 import { listUserPlans } from '@/lib/plans/user-queries'
 import { toPlanWorkout } from '@/lib/plans/workout-info'
 import { getSettings } from '@/lib/settings/queries'
+import { titleFrom } from '@/i18n/title'
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/plans/[slug]'>) {
+  const slug = decodeURIComponent((await params).slug)
+  return titleFrom((await getPublicPlan(slug))?.texts)
+}
 
 export default function PlanPage({ params }: PageProps<'/[locale]/plans/[slug]'>) {
   return (

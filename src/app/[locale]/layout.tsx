@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
+import { Suspense } from 'react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Onest } from 'next/font/google'
 import { InlineScript } from '@/components/inline-script'
 import { themeScript } from '@/components/theme'
+import { KeepOffline } from '@/components/offline/keep-offline'
 import { ThemeSync } from '@/components/theme-sync'
 import { routing } from '@/i18n/routing'
 import '../globals.css'
@@ -18,7 +20,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('App')
-  return { title: t('name'), description: t('description') }
+  return { title: { default: t('name'), template: `%s · ${t('name')}` }, description: t('description') }
 }
 
 export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'>) {
@@ -35,6 +37,9 @@ export default async function LocaleLayout({ children }: LayoutProps<'/[locale]'
         <NextIntlClientProvider>
           <ThemeSync />
           {children}
+          <Suspense>
+            <KeepOffline />
+          </Suspense>
         </NextIntlClientProvider>
       </body>
     </html>
