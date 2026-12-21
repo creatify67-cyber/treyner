@@ -96,7 +96,7 @@ function Changes({ list, was, now }: { list: Change[]; was: string; now: string 
   return (
     <dl className="flex flex-col gap-2 text-sm">
       {list.map(({ field, before, after }) => (
-        <div key={field} data-testid="audit-change" className="grid gap-x-4 sm:grid-cols-[10rem_minmax(0,1fr)]">
+        <div key={field} data-testid="audit-change" className="grid gap-x-4 sm:grid-cols-[13rem_minmax(0,1fr)]">
           <dt className="font-mono break-words text-muted-foreground">{field}</dt>
           <dd className="max-h-40 overflow-y-auto break-words whitespace-pre-wrap">
             {before && (

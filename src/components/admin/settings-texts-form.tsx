@@ -50,6 +50,8 @@ export function SettingsTextsForm({ texts, builtIn, version }: Props) {
                 lang={locale}
                 value={draft[locale]?.[key] ?? ''}
                 placeholder={builtIn[locale][key]}
+                // Longer than the field: written out below it as well.
+                hint={builtIn[locale][key].length > 34 ? builtIn[locale][key] : undefined}
                 maxLength={MAX_TEXT}
                 onChange={(event) => {
                   setDraft({ ...draft, [locale]: { ...draft[locale], [key]: event.target.value } })

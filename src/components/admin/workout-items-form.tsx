@@ -1,13 +1,13 @@
 'use client'
 
 import { ArrowDown, ArrowUp, X } from 'lucide-react'
-import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useState, type ReactNode } from 'react'
-import { TextField } from '@/components/text-field'
+import { useTranslations } from 'next-intl'
+import { useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
-import { findExercises, saveWorkoutItems } from '@/lib/workouts/actions'
+import { saveWorkoutItems } from '@/lib/workouts/actions'
 import { workoutDuration } from '@/lib/workouts/duration'
 import { MAX_ITEMS, type ExerciseChoice, type WorkoutItem } from '@/lib/workouts/types'
+import { ExercisePicker } from './exercise-picker'
 import { SaveMessage } from './save-message'
 import { StatusBadge } from './status-badge'
 import { Thumbnail } from './thumbnail'
@@ -36,25 +36,8 @@ type Props = {
 
 export function WorkoutItemsForm({ workoutId, items, version, defaultRest }: Props) {
   const t = useTranslations('Admin')
-  const locale = useLocale()
   const { save, edited, ...progress } = useSave(null, version)
   const [rows, setRows] = useState<Row[]>(() => items.map(toRow))
-  const [query, setQuery] = useState('')
-  const [found, setFound] = useState<{ query: string; list: ExerciseChoice[] } | null>(null)
-
-  useEffect(() => {
-    if (!query.trim()) return
-    let current = true
-    const timer = setTimeout(async () => {
-      const list = await findExercises(query, locale).catch(() => [])
-      if (current) setFound({ query, list })
-    }, 250)
-    return () => {
-      current = false
-      clearTimeout(timer)
-    }
-  }, [query, locale])
-  const results = query.trim() && found?.query === query ? found.list : null
 
   const change = (next: Row[]) => {
     setRows(next)
@@ -92,40 +75,7 @@ export function WorkoutItemsForm({ workoutId, items, version, defaultRest }: Pro
         save((current) => saveWorkoutItems(workoutId, list, current ?? ''))
       }}
     >
-      <section className="flex flex-col gap-3">
-        <TextField
-          label={t('findExercise')}
-          type="search"
-          value={query}
-          maxLength={100}
-          autoComplete="off"
-          onChange={(event) => setQuery(event.target.value)}
-        />
-        {results &&
-          (results.length === 0 ? (
-            <p className="text-muted-foreground">{t('nothingFound')}</p>
-          ) : (
-            <ul className="flex max-h-80 flex-col overflow-y-auto rounded-lg border">
-              {results.map((choice) => (
-                <li key={choice.id} className="flex items-center gap-3 border-b p-2 last:border-b-0">
-                  <Thumbnail source={choice.art_source} frames={choice.art_frames} />
-                  <span className="flex-1">{choice.name}</span>
-                  {choice.status === 'draft' && <StatusBadge status="draft" testId="choice-status" />}
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="h-11 px-4 text-base"
-                    aria-label={t('add', { name: choice.name })}
-                    disabled={rows.length >= MAX_ITEMS}
-                    onClick={() => add(choice)}
-                  >
-                    {t('addButton')}
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          ))}
-      </section>
+      <ExercisePicker disabled={rows.length >= MAX_ITEMS} onPick={add} />
 
       <section className="flex flex-col gap-2">
         <h2 className="text-xl font-semibold">{t('exercises')}</h2>

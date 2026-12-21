@@ -203,3 +203,49 @@ for (const plan of starterPlans) {
   addedPlans += 1
 }
 console.log(`Starter challenges: ${addedPlans} added, ${presentPlans.size} already there. They are drafts until reviewed.`)
+
+type StarterLesson = {
+  slug: string
+  position: number
+  exercise: string | null
+  mainMuscles: string[]
+  helperMuscles: string[]
+  texts: Record<(typeof languages)[number], { title: string; body: string }>
+}
+const starterLessons: StarterLesson[] = read('starter-lessons')
+const presentLessons = new Set(
+  must(await supabase.from('lessons').select('slug').in('slug', starterLessons.map((lesson) => lesson.slug)), 'Could not read lessons').map(
+    (lesson) => lesson.slug,
+  ),
+)
+
+let addedLessons = 0
+for (const lesson of starterLessons) {
+  if (presentLessons.has(lesson.slug)) continue
+  const exerciseId = lesson.exercise && idOf.get(lesson.exercise)
+  if (lesson.exercise && !exerciseId) throw new Error(`${lesson.slug} needs ${lesson.exercise}, which is not in the database`)
+  const { id } = must(
+    await supabase
+      .from('lessons')
+      .insert({
+        slug: lesson.slug,
+        position: lesson.position,
+        exercise_id: exerciseId,
+        main_muscles: lesson.mainMuscles,
+        helper_muscles: lesson.helperMuscles,
+      })
+      .select('id')
+      .single(),
+    `Could not add ${lesson.slug}`,
+  )
+  const { error } = await supabase
+    .from('lesson_translations')
+    .insert(languages.map((language) => ({ lesson_id: id, language, ...lesson.texts[language] })))
+  if (error) {
+    // Take back the half-made lesson, so the next run can add it whole.
+    await supabase.from('lessons').delete().eq('id', id)
+    throw new Error(`Could not add ${lesson.slug}: ${error.message}`)
+  }
+  addedLessons += 1
+}
+console.log(`Starter lessons: ${addedLessons} added, ${presentLessons.size} already there. They are drafts until reviewed.`)

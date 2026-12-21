@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "how-a-squat-works",
+    "position": 10,
+    "exercise": "bodyweight-squat",
+    "mainMuscles": ["quads", "glutes"],
+    "helperMuscles": ["hamstrings", "adductors", "abs", "lower-back"],
+    "texts": {
+      "uz": {
+        "title": "Oʻtirib-turish qanday ishlaydi",
+        "body": "Oʻtirib-turish — oddiy harakat, faqat ehtiyotkorlik bilan bajariladi. Stulga har oʻtirganingizda uni allaqachon bajarasiz.\n\nUchta boʻgʻim birga bukiladi: chanoq-son, tizza va toʻpiq. Yuk uchalasiga boʻlinsa, hech biri ortiqcha zoʻriqmaydi.\n\n- Orqangizda stul bordek, avval chanoqni orqaga suring.\n- Butun oyoq kafti polda tursin: tovon, bosh barmoq va kichik barmoq.\n- Tizzalar oyoq uchlari bilan bir tomonga qarasin.\n\nSizni sonning old mushaklari va dumba yuqoriga koʻtaradi. Qorin va bel qimirlamaydi, lekin ular ham ishlaydi: gavdani tik ushlab turadi.\n\nBel tekis, tovonlar polda turgan holda qancha tusha olsangiz, shuncha tushing. Chuqurlik mashq bilan keladi. Biror joyingiz ogʻrisa, toʻxtang va kichikroq harakat qilib koʻring."
+      },
+      "ru": {
+        "title": "Как устроено приседание",
+        "body": "Приседание — это сесть и встать, только аккуратно. Вы уже делаете его каждый раз, когда садитесь на стул.\n\nВместе сгибаются три сустава: тазобедренный, коленный и голеностопный. Когда они делят работу, ни одному не достаётся слишком много.\n\n- Начните с таза: отведите его назад, как будто за вами стоит стул.\n- Держите на полу всю стопу: пятку, большой палец и мизинец.\n- Направляйте колени туда же, куда смотрят носки.\n\nВверх вас толкают передняя поверхность бёдер и ягодицы. Живот и поясница не двигаются, но тоже работают: они держат корпус прямо.\n\nОпускайтесь настолько, насколько можете с прямой спиной и пятками на полу. Глубина придёт с практикой. Если что-то болит, остановитесь и попробуйте движение поменьше."
+      },
+      "en": {
+        "title": "How a squat works",
+        "body": "A squat is sitting down and standing up, done with care. You already do it every time you use a chair.\n\nThree joints bend together: the hips, the knees and the ankles. When they share the work, none of them gets too much.\n\n- Start with the hips: send them back, as if a chair stood behind you.\n- Keep the whole foot on the floor: heel, big toe and little toe.\n- Point the knees the same way as the toes.\n\nThe front of the thighs and the glutes push you up. The belly and the lower back do not move, but they work too: they keep the body upright.\n\nGo as low as you can with a straight back and your heels on the floor. Depth comes with practice. If something hurts, stop and try a smaller movement."
+      }
+    }
+  },
+  {
+    "slug": "why-warm-up",
+    "position": 20,
+    "exercise": "jumping-jacks",
+    "mainMuscles": [],
+    "helperMuscles": [],
+    "texts": {
+      "uz": {
+        "title": "Nega badan qizdirish kerak",
+        "body": "Badan qizdirish — asosiy mashqlardan oldingi bir necha yengil daqiqa. U koʻp vaqt olmaydi, lekin mashgʻulot ancha oson oʻtadi.\n\nHarakatlanganingizda yurak mushaklarga koʻproq qon yuboradi. Mushaklar isiydi, isigan mushak esa osonroq choʻziladi va qisqaradi.\n\n- Sekin boshlang: joyida yuring yoki yengil sakrang.\n- Hozir ishlatadigan boʻgʻimlaringizni aylantiring: yelka, chanoq-son, tizza.\n- Birinchi mashqni bir marta sekin bajarib koʻring.\n\nUyda uch-besh daqiqa yetadi. Nafasingiz biroz tezlashsa-yu, bemalol gapira olsangiz, tayyorsiz.\n\nMashgʻulotdan oldin bir joyda uzoq choʻzilib turmang. Bunday choʻzilish oxirida, badan qiziganda yaxshiroq."
+      },
+      "ru": {
+        "title": "Зачем нужна разминка",
+        "body": "Разминка — это несколько лёгких минут перед основной работой. Времени она почти не занимает, а тренировка идёт заметно легче.\n\nКогда вы двигаетесь, сердце отправляет к мышцам больше крови. Мышцы согреваются, а тёплая мышца легче растягивается и сокращается.\n\n- Начните медленно: шагайте на месте или легко прыгайте.\n- Подвигайте суставами, которые сейчас будут работать: плечами, тазом, коленями.\n- Сделайте первое упражнение один раз вполсилы.\n\nДома хватит трёх–пяти минут. Вы готовы, если дышите чуть чаще, но ещё можете спокойно говорить.\n\nНе тянитесь подолгу в одном положении перед тренировкой. Такая растяжка лучше в конце, когда тело тёплое."
+      },
+      "en": {
+        "title": "Why warm up",
+        "body": "A warm-up is a few easy minutes before the harder work. It takes little time, and the workout feels much easier.\n\nWhen you move, the heart sends more blood to the muscles. They get warmer, and a warm muscle stretches and shortens more easily.\n\n- Start slowly: march on the spot or jump lightly.\n- Move the joints you are about to use: shoulders, hips, knees.\n- Do the first exercise once at half effort.\n\nAt home, three to five minutes are enough. You are ready when you breathe a little faster but can still talk with ease.\n\nDo not hold long stretches before the workout. They are better at the end, when the body is warm."
+      }
+    }
+  }
+]

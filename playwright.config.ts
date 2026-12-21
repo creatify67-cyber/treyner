@@ -16,7 +16,7 @@ export default defineConfig({
   projects: [
     { name: 'app', testIgnore: 'shared/**' },
     // These change what every page shows, so they wait for the rest. Alone: --project=shared --no-deps
-    { name: 'shared', testMatch: 'shared/**', dependencies: ['app'] },
+    { name: 'shared', testMatch: 'shared/**', dependencies: ['app'], workers: 1 },
   ],
   webServer: {
     command: `npm run build && npm run start -- -p ${port}`,

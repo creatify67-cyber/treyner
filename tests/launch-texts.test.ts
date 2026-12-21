@@ -3,6 +3,9 @@ import { describe, expect, test } from 'vitest'
 import { planDays } from '@/lib/import/plan-days'
 import { routing, type Locale } from '@/i18n/routing'
 import { planTempo, planTexts, type LaunchText, type TextRow } from '@/lib/import/texts'
+import { lessonBlocks } from '@/lib/lessons/body'
+import { parseLesson } from '@/lib/lessons/parse'
+import { MAX_LESSON } from '@/lib/lessons/types'
 import { bodyAreas, goals, MAX_ITEMS } from '@/lib/workouts/types'
 import { workoutDuration } from '@/lib/workouts/duration'
 
@@ -213,5 +216,40 @@ describe('starter challenges', () => {
   })
   test('one of them is featured', () => {
     expect(plans.filter((plan) => plan.featured)).toHaveLength(1)
+  })
+})
+
+type StarterLesson = {
+  slug: string
+  position: number
+  exercise: string | null
+  mainMuscles: string[]
+  helperMuscles: string[]
+  texts: Record<Locale, { title: string; body: string }>
+}
+
+describe('starter lessons', () => {
+  const lessons: StarterLesson[] = read('starter-lessons')
+  test('are the two the plan names', () => {
+    expect(lessons.map((lesson) => lesson.slug)).toEqual(['how-a-squat-works', 'why-warm-up'])
+  })
+  test.each(lessons.map((lesson) => [lesson.slug, lesson] as const))('%s: complete in three languages', (_slug, lesson) => {
+    if (lesson.exercise) expect(launch).toContain(lesson.exercise)
+    expect(parseLesson({ ...lesson, id: crypto.randomUUID(), exerciseId: null })).toMatchObject({
+      slug: lesson.slug,
+      main_muscles: lesson.mainMuscles,
+      helper_muscles: lesson.helperMuscles,
+    })
+    const shapes = routing.locales.map((language) => {
+      const { title, body } = lesson.texts[language]
+      expect(title.length).toBeLessThanOrEqual(120)
+      expect(body.length).toBeLessThanOrEqual(MAX_LESSON)
+      return lessonBlocks(body).map((block) => (block.kind === 'list' ? block.items.length : 'text'))
+    })
+    // The same paragraphs and lists, so nothing was left out in one language.
+    expect(shapes[1]).toEqual(shapes[0])
+    expect(shapes[2]).toEqual(shapes[0])
+    expect(Object.values(lesson.texts.uz).join(' ')).not.toMatch(/[og]['‘’`]/i)
+    expect(Object.values(lesson.texts.ru).join(' ')).toMatch(/[а-я]/)
   })
 })
