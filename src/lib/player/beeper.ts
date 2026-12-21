@@ -17,7 +17,12 @@ export function createBeeper() {
       void context.resume().catch(() => {})
     },
     play(sound: Sound) {
-      if (!context || context.state !== 'running') return
+      if (!context) return
+      if (context.state !== 'running') {
+        // A phone call stops the sound. This beep is lost; the next ones are not.
+        void context.resume().catch(() => {})
+        return
+      }
       const { hertz, seconds } = tones[sound]
       const at = context.currentTime
       const oscillator = context.createOscillator()

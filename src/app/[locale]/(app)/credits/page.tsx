@@ -4,7 +4,7 @@ import { titled } from '@/i18n/title'
 
 export const generateMetadata = titled('Credits.title')
 
-const linkStyle = 'text-primary underline underline-offset-4'
+const linkStyle = 'inline-flex min-h-11 items-center self-start text-primary underline underline-offset-4'
 
 export default function CreditsPage() {
   const t = useTranslations('Credits')

@@ -57,7 +57,7 @@ export function ProgressView({ owner, logs: account, trained: accountTrained, bo
       {logs.length === 0 && (
         <div className="flex flex-col items-start gap-3">
           <p>{history('empty')}</p>
-          <Link href="/workouts" className="text-primary underline underline-offset-4">
+          <Link href="/workouts" className="inline-flex min-h-11 min-w-11 items-center text-primary underline underline-offset-4">
             {history('findWorkout')}
           </Link>
         </div>

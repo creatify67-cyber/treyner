@@ -128,8 +128,11 @@ export function Player({ workout, exercises, owner, weighIn }: Props) {
     for (const beep of beepsDue(was, current)) beeper.current?.play(beep)
   })
 
-  const act = (type: 'pause' | 'resume' | 'done' | 'skip' | 'back' | 'addRest') =>
+  const act = (type: 'pause' | 'resume' | 'done' | 'skip' | 'back' | 'addRest') => {
+    // Some phones wake the sound after a call only on a tap.
+    beeper.current?.unlock()
     dispatch({ type, now: Date.now(), seen: known.current })
+  }
 
   const minutes = Math.max(
     1,

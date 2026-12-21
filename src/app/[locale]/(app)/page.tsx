@@ -42,7 +42,7 @@ async function SignInLink() {
   if (!supabaseConfig() || (await getCurrentUser())) return null
   const t = await getTranslations('Account')
   return (
-    <Link href="/sign-in" className="flex min-h-11 items-center text-primary underline underline-offset-4">
+    <Link href="/sign-in" className="flex min-h-11 min-w-11 items-center justify-end text-primary underline underline-offset-4">
       {t('signIn')}
     </Link>
   )

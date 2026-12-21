@@ -110,8 +110,8 @@ export function AuthForm({ kind, google = false }: { kind: keyof typeof kinds; g
         </form>
       )}
       {kind === 'sign-in' && (
-        <div className="flex flex-col gap-3 text-sm">
-          <Link href="/forgot-password" className={linkStyle}>
+        <div className="flex flex-col gap-1 text-sm">
+          <Link href="/forgot-password" className={`${linkStyle} flex min-h-11 items-center self-start`}>
             {t('forgot')}
           </Link>
           <p>

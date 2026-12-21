@@ -32,7 +32,7 @@ export default async function SecurityPage({ searchParams }: PageProps<'/[locale
         next={next ? safeNextPath(next) : getPathname({ href: '/security', locale })}
       />
       {user.code === 'ok' && (
-        <Link href="/admin" className="self-start text-primary underline underline-offset-4">
+        <Link href="/admin" className="self-start inline-flex min-h-11 min-w-11 items-center text-primary underline underline-offset-4">
           {t('backToAdmin')}
         </Link>
       )}
