@@ -41,7 +41,8 @@ export function Measurements({ owner, account }: { owner: string; account: BodyE
   const [notice, setNotice] = useState<{ removed: DayValues } | 'failed' | null>(null)
   if (today === null || phone === null) return <ListSkeleton />
 
-  const entries = mergeBody(account, phone)
+  // A guest has no account to send to, so nothing of theirs is waiting.
+  const entries = mergeBody(account, phone).map((entry) => ({ ...entry, waiting: entry.waiting && owner !== GUEST }))
 
   const store = async (values: DayValues): Promise<boolean> => {
     const earlier = [...account, ...phone].filter((entry) => entry.date === values.date)

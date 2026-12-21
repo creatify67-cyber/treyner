@@ -131,6 +131,8 @@ test("a guest's entry moves into the account that signs in, without replacing a 
   await save(page, '81')
   await expect(entries(page)).toHaveCount(2)
   await expect(page.getByText('These entries are only on this phone.')).toBeVisible()
+  // Without an account there is nowhere to send them.
+  await expect(page.getByText('Waiting to sync')).toHaveCount(0)
   // Meanwhile the account got yesterday's weight from another phone.
   const added = await service()
     .from('body_metrics')
