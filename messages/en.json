@@ -197,7 +197,11 @@
     "settings": "Settings",
     "audit": "Audit log",
     "lessons": "Mini-lessons",
-    "announcements": "Announcements"
+    "announcements": "Announcements",
+    "dashboard": "Dashboard",
+    "aiDraft": "AI draft (from {language})",
+    "aiDrafting": "Translating…",
+    "aiFailed": "That did not work. Please try again in a little while."
   },
   "SaveProblem": {
     "conflict": "Someone saved this after you opened it. Copy your text, then reload the page.",
@@ -709,5 +713,31 @@
     "scheduled": "Scheduled",
     "showing": "Showing",
     "over": "Over"
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "period": "Period",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "people": "Accounts",
+    "peopleNote": "+{count} in the last {days} days",
+    "workoutsTotal": "Workouts",
+    "inPeriod": "In the last {days} days",
+    "retention": "{days}-day retention",
+    "retentionNote": "{joined, plural, =0 {No people who joined at least {days} days ago yet.} one {{kept} of # person who joined at least {days} days ago was active {days} or more days later.} other {{kept} of # people who joined at least {days} days ago were active {days} or more days later.}}",
+    "noFigure": "—",
+    "newUsers": "New users",
+    "newUsersNote": "People who made an account that day, Tashkent time.",
+    "active": "Daily active people",
+    "activeNote": "Opened the app while signed in, or finished a workout. People without an account are not counted.",
+    "workouts": "Workouts finished",
+    "workoutsNote": "Workouts saved to accounts.",
+    "chart": "{name} by day. Use the arrow keys to move between days.",
+    "top": "Top workouts",
+    "noWorkouts": "No workouts were finished in this period.",
+    "workout": "Workout",
+    "times": "Times",
+    "byPeople": "People",
+    "showTable": "Show as a table",
+    "day": "Day"
   }
 }

@@ -197,7 +197,11 @@
     "settings": "Sozlamalar",
     "audit": "Oʻzgarishlar jurnali",
     "lessons": "Mini-darslar",
-    "announcements": "Eʼlonlar"
+    "announcements": "Eʼlonlar",
+    "dashboard": "Statistika",
+    "aiDraft": "AI qoralamasi (manba: {language})",
+    "aiDrafting": "Tarjima qilinmoqda…",
+    "aiFailed": "Tarjima chiqmadi. Birozdan keyin qayta urinib koʻring."
   },
   "SaveProblem": {
     "conflict": "Siz ochganingizdan keyin bu yozuvni boshqa kishi saqlagan. Matningizni nusxalab oling va sahifani yangilang.",
@@ -709,5 +713,31 @@
     "scheduled": "Rejalashtirilgan",
     "showing": "Koʻrinmoqda",
     "over": "Tugagan"
+  },
+  "Dashboard": {
+    "title": "Statistika",
+    "period": "Davr",
+    "days": "{count} kun",
+    "people": "Hisoblar",
+    "peopleNote": "Oxirgi {days} kunda +{count}",
+    "workoutsTotal": "Mashgʻulotlar",
+    "inPeriod": "Oxirgi {days} kunda",
+    "retention": "{days} kundan keyin qolganlar",
+    "retentionNote": "{joined, plural, =0 {Kamida {days} kun oldin qoʻshilgan odam hali yoʻq.} other {Kamida {days} kun oldin qoʻshilgan # kishidan {kept} nafari {days} kun yoki undan keyin ham faol boʻlgan.}}",
+    "noFigure": "—",
+    "newUsers": "Yangi foydalanuvchilar",
+    "newUsersNote": "Shu kuni hisob ochganlar, Toshkent vaqti bilan.",
+    "active": "Kunlik faol odamlar",
+    "activeNote": "Hisobi bilan ilovani ochgan yoki mashgʻulot tugatganlar. Hisobsizlar sanalmaydi.",
+    "workouts": "Tugatilgan mashgʻulotlar",
+    "workoutsNote": "Hisoblarga saqlangan mashgʻulotlar.",
+    "chart": "{name}, kunma-kun. Kunlar orasida yurish uchun chap va oʻng tugmalarini bosing.",
+    "top": "Eng koʻp bajarilgan mashgʻulotlar",
+    "noWorkouts": "Bu davrda tugatilgan mashgʻulot yoʻq.",
+    "workout": "Mashgʻulot",
+    "times": "Marta",
+    "byPeople": "Odamlar",
+    "showTable": "Jadval koʻrinishida",
+    "day": "Kun"
   }
 }
