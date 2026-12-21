@@ -143,6 +143,10 @@ test('a workout from a week ago is not in the last 7 days', async ({ page }) => 
 test("a guest's workout counts at once, and once only after signing in", async ({ page }) => {
   await page.goto('/en/progress')
   await expect(page.getByText('Nothing here yet.')).toBeVisible()
+  // The calendar and the body map are there from the first day, only empty.
+  await expect(page.getByRole('group', { name: /Activity by day/ })).toBeVisible()
+  await expect(value(page, 'active-days')).toHaveText('0 active days in the last year')
+  await expect(page.locator('.muscle-heat svg').first()).toBeVisible()
 
   await page.clock.install()
   await page.goto(`/en/workouts/${slug}/play`)

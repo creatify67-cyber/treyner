@@ -24,16 +24,16 @@ export function MuscleHeat({ scores }: { scores: MuscleScore[] }) {
       <h2 id={heading} className="text-xl font-semibold">
         {t('muscles')}
       </h2>
+      <div className="muscle-heat pointer-events-none mx-auto grid w-full max-w-xs grid-cols-2 gap-2">
+        {[ViewSide.FRONT, ViewSide.BACK].map((view) => (
+          <BodyView key={view} view={view} state={blank} levels={levels} />
+        ))}
+      </div>
+      <Legend title={t('exercises')} labels={[format.number(0.5) + '+', '2+', '4+', '7+']} from={1} />
       {scores.length === 0 ? (
         <p>{t('musclesEmpty')}</p>
       ) : (
         <>
-          <div className="muscle-heat pointer-events-none mx-auto grid w-full max-w-xs grid-cols-2 gap-2">
-            {[ViewSide.FRONT, ViewSide.BACK].map((view) => (
-              <BodyView key={view} view={view} state={blank} levels={levels} />
-            ))}
-          </div>
-          <Legend title={t('exercises')} labels={[format.number(0.5) + '+', '2+', '4+', '7+']} from={1} />
           <ul aria-labelledby={heading} className="flex flex-col gap-2">
             {scores.map(({ muscle, score, level }) => (
               <li key={muscle} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)_2rem] items-center gap-3 text-sm">

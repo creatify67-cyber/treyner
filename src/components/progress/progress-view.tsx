@@ -38,21 +38,6 @@ export function ProgressView({ owner, logs: account, trained: accountTrained, bo
     ...unsent.flatMap((log) => (log.muscles ?? []).map((muscles) => ({ logId: log.id, localDate: log.localDate, ...muscles }))),
   ]
 
-  const weight = <WeightCard newest={newestWeight(mergeBody(accountBody, phoneBody))} />
-  if (logs.length === 0) {
-    return (
-      <div className="flex flex-col gap-8">
-        <div className="flex flex-col items-start gap-3">
-          <p>{history('empty')}</p>
-          <Link href="/workouts" className="text-primary underline underline-offset-4">
-            {history('findWorkout')}
-          </Link>
-        </div>
-        {weight}
-      </div>
-    )
-  }
-
   const days = logs.map((log) => log.localDate)
   const { current, longest } = streaks(days, today)
   const sum = totals(logs)
@@ -60,7 +45,15 @@ export function ProgressView({ owner, logs: account, trained: accountTrained, bo
 
   return (
     <div className="flex flex-col gap-8">
-      {owner === GUEST && (
+      {logs.length === 0 && (
+        <div className="flex flex-col items-start gap-3">
+          <p>{history('empty')}</p>
+          <Link href="/workouts" className="text-primary underline underline-offset-4">
+            {history('findWorkout')}
+          </Link>
+        </div>
+      )}
+      {owner === GUEST && logs.length > 0 && (
         <p className="rounded-xl border bg-muted p-3">
           {t('guest')}{' '}
           <Link href="/sign-up?next=/progress" className="text-primary underline underline-offset-4">
@@ -99,7 +92,7 @@ export function ProgressView({ owner, logs: account, trained: accountTrained, bo
 
       <ActivityCalendar logs={logs} today={today} />
       <MuscleHeat scores={muscleScores(trained, today)} />
-      {weight}
+      <WeightCard newest={newestWeight(mergeBody(accountBody, phoneBody))} />
       <Link href="/history" className="flex h-12 items-center justify-center rounded-xl border text-base hover:bg-muted">
         {t('allWorkouts')}
       </Link>
