@@ -20,6 +20,8 @@ export default async function AdminLayout({ children }: LayoutProps<'/[locale]/a
           <AdminLink href="/admin/exercises">{t('exercises')}</AdminLink>
           <AdminLink href="/admin/workouts">{t('workouts')}</AdminLink>
           <AdminLink href="/admin/plans">{t('plans')}</AdminLink>
+          <AdminLink href="/admin/lessons">{t('lessons')}</AdminLink>
+          <AdminLink href="/admin/announcements">{t('announcements')}</AdminLink>
           <AdminLink href="/admin/translations">{t('translations')}</AdminLink>
           {user.role === 'admin' && (
             <>

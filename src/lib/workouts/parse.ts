@@ -63,19 +63,24 @@ export function parseWorkoutItems(value: unknown): WorkoutItemInput[] | null {
   return items.every((item) => item !== null) ? (items as WorkoutItemInput[]) : null
 }
 
-export function parseWorkoutText(value: unknown): WorkoutTextInput | null {
+/** A title and some text in one language, the same for every kind of content. */
+export function parseTitleText(value: unknown, maxText: number): Omit<WorkoutTextInput, 'workoutId'> | null {
   if (!isRecord(value)) return null
-  const { workoutId, language, title, description, reviewed } = value
+  const { language, title, description, reviewed } = value
   if (
-    !isId(workoutId) ||
     !hasLocale(routing.locales, language) ||
     typeof title !== 'string' ||
     !title.trim() ||
     title.trim().length > 120 ||
-    !(description === null || (typeof description === 'string' && description.length <= 1000)) ||
+    !(description === null || (typeof description === 'string' && description.length <= maxText)) ||
     typeof reviewed !== 'boolean'
   ) {
     return null
   }
-  return { workoutId, language, title: title.trim(), description: description?.trim() || null, reviewed }
+  return { language, title: title.trim(), description: description?.trim() || null, reviewed }
+}
+
+export function parseWorkoutText(value: unknown): WorkoutTextInput | null {
+  const text = parseTitleText(value, 1000)
+  return text && isRecord(value) && isId(value.workoutId) ? { workoutId: value.workoutId, ...text } : null
 }

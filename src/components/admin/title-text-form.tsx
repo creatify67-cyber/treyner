@@ -19,10 +19,18 @@ type Props = {
   onSave: (values: Values, version: string | null) => Promise<SaveResult>
   /** Shown while something published has unsaved changes. */
   warning?: string
+  /** Name and longest length of the text under the title. */
+  label?: string
+  /** How to write it. */
+  hint?: string
+  maxText?: number
+  rows?: number
+  /** For content that is nothing without its text. */
+  needsText?: boolean
 }
 
-/** Title and description in one language, for workouts and plans. */
-export function TitleTextForm({ language, text, english, onSave, warning }: Props) {
+/** Title and text in one language, for everything that has them. */
+export function TitleTextForm({ language, text, english, onSave, warning, label, hint: how, maxText = 1000, rows = 4, needsText = false }: Props) {
   const t = useTranslations('Admin')
   const descriptionId = useId()
   const { save, edited, ...progress } = useSave(text?.updated_at ?? null)
@@ -59,20 +67,25 @@ export function TitleTextForm({ language, text, english, onSave, warning }: Prop
       />
       <div className="flex flex-col gap-1">
         <label htmlFor={descriptionId} className="text-sm text-muted-foreground">
-          {t('description')}
+          {label ?? t('description')}
         </label>
         <textarea
           id={descriptionId}
           lang={language}
-          rows={4}
-          maxLength={1000}
+          rows={rows}
+          maxLength={maxText}
           value={draft.description}
-          aria-describedby={english?.description ? `${descriptionId}-hint` : undefined}
+          aria-describedby={[how && `${descriptionId}-how`, english?.description && `${descriptionId}-hint`].filter(Boolean).join(' ') || undefined}
           onChange={(event) => change({ description: event.target.value })}
           className="w-full rounded-lg border border-input bg-card px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         />
+        {how && (
+          <p id={`${descriptionId}-how`} className="text-sm text-muted-foreground">
+            {how}
+          </p>
+        )}
         {english?.description && (
-          <p id={`${descriptionId}-hint`} lang="en" className="text-sm text-muted-foreground">
+          <p id={`${descriptionId}-hint`} lang="en" className="text-sm whitespace-pre-line text-muted-foreground">
             {t('english')}: {english.description}
           </p>
         )}
@@ -82,7 +95,7 @@ export function TitleTextForm({ language, text, english, onSave, warning }: Prop
         <Button
           type="button"
           className="h-11 px-4 text-base"
-          disabled={progress.saving || !draft.title.trim()}
+          disabled={progress.saving || !draft.title.trim() || (needsText && !draft.description.trim())}
           onClick={() => submit(true)}
         >
           {t('saveReviewed')}

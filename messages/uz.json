@@ -195,7 +195,9 @@
     "planUnpublishWarning": "Bu reja nashr qilingan. Qoralama saqlansa, saytdan olinadi. Uni boshlagan odamlar davom ettiraveradi.",
     "users": "Foydalanuvchilar",
     "settings": "Sozlamalar",
-    "audit": "Oʻzgarishlar jurnali"
+    "audit": "Oʻzgarishlar jurnali",
+    "lessons": "Mini-darslar",
+    "announcements": "Eʼlonlar"
   },
   "SaveProblem": {
     "conflict": "Siz ochganingizdan keyin bu yozuvni boshqa kishi saqlagan. Matningizni nusxalab oling va sahifani yangilang.",
@@ -336,7 +338,9 @@
     "progress": "Natijalar",
     "library": "Kutubxona",
     "plans": "Rejalar",
-    "profile": "Profil"
+    "profile": "Profil",
+    "lessons": "Darslar",
+    "readMore": "Batafsil oʻqing"
   },
   "Player": {
     "start": "Boshlash",
@@ -661,5 +665,49 @@
     "Player-finished": "Mashgʻulot tugaganda",
     "History-empty": "Tarix: hali hech narsa yoʻq",
     "Progress-startStreak": "Natijalar: ketma-ketlik yoʻq"
+  },
+  "Lessons": {
+    "title": "Mini-darslar",
+    "none": "Hali nashr qilingan dars yoʻq.",
+    "new": "Yangi dars",
+    "count": "{count, plural, =0 {Hali dars yoʻq} other {# ta dars}}",
+    "off": "Darslar Sozlamalarda oʻchirib qoʻyilgan, shuning uchun ularni hozircha hech kim koʻrmaydi.",
+    "position": "Tartib raqami",
+    "positionHint": "Kichik raqam yuqorida turadi.",
+    "figure": "Harakatlanuvchi rasm",
+    "noFigure": "Rasm tanlanmagan. Quyida mashq toping, uning rasmi darsda koʻrinadi.",
+    "bodyMap": "Tana xaritasi",
+    "bodyMapHint": "Boʻsh qoldirilsa, tanlangan mashqning mushaklari koʻrinadi.",
+    "text": "Matn",
+    "textHint": "Boʻsh qator yangi xatboshini boshlaydi. “- ” bilan boshlangan qatorlar roʻyxat boʻladi.",
+    "publishHelp": "Nashr qilish uchun uch tilda tekshirilgan matn kerak; rasm tanlangan boʻlsa, mashqi nashr qilingan boʻlishi kerak.",
+    "unpublishWarning": "Bu dars nashr qilingan. Qoralama saqlansa, saytdan olinadi."
+  },
+  "Announcements": {
+    "title": "Eʼlonlar",
+    "intro": "Eʼlon bosh sahifaning yuqorisida koʻrinadi, odam uni yopguncha.",
+    "new": "Yangi eʼlon",
+    "count": "{count, plural, =0 {Hali eʼlon yoʻq} other {# ta eʼlon}}",
+    "audience": "Kim koʻradi",
+    "everyone": "Hamma",
+    "members": "Hisobi borlar",
+    "guests": "Hisobi yoʻqlar",
+    "from": "Boshlanishi",
+    "until": "Tugashi",
+    "tashkent": "Toshkent vaqti",
+    "untilHint": "Toshkent vaqti. Boʻsh qoldirilsa, tugamaydi.",
+    "noEnd": "Tugamaydi",
+    "backwards": "Tugash vaqti boshlanishidan keyin boʻlishi kerak.",
+    "text": "Matn",
+    "publishHelp": "Nashr qilish uchun uch tilda tekshirilgan matn kerak.",
+    "unpublishWarning": "Bu eʼlon nashr qilingan. Qoralama saqlansa, saytdan olinadi.",
+    "banner": "Eʼlon",
+    "close": "Yopish: {title}"
+  },
+  "AnnouncementState": {
+    "draft": "Qoralama",
+    "scheduled": "Rejalashtirilgan",
+    "showing": "Koʻrinmoqda",
+    "over": "Tugagan"
   }
 }

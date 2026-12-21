@@ -1,10 +1,12 @@
 import { useTranslations } from 'next-intl'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
+import { AnnouncementBanner } from '@/components/announcement-banner'
 import { HomeView } from '@/components/home/home-view'
 import { ListSkeleton } from '@/components/list-skeleton'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { listCurrentAnnouncements } from '@/lib/announcements/queries'
 import { getCurrentUser } from '@/lib/auth/current-user'
 import { listPublicPlans, listPublicWorkouts } from '@/lib/content/queries'
 import { listDayLogs } from '@/lib/logs/queries'
@@ -25,6 +27,9 @@ export default function HomePage() {
         </Suspense>
       </div>
       <h1 className="text-3xl font-bold">{t('Home.title')}</h1>
+      <Suspense>
+        <Announcements />
+      </Suspense>
       <Suspense fallback={<ListSkeleton />}>
         <Today />
       </Suspense>
@@ -41,6 +46,10 @@ async function SignInLink() {
       {t('signIn')}
     </Link>
   )
+}
+
+async function Announcements() {
+  return <AnnouncementBanner announcements={await listCurrentAnnouncements()} />
 }
 
 async function Today() {

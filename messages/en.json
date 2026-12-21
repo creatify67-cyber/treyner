@@ -195,7 +195,9 @@
     "planUnpublishWarning": "This plan is published. Saving a draft takes it offline. People already in it go on.",
     "users": "Users",
     "settings": "Settings",
-    "audit": "Audit log"
+    "audit": "Audit log",
+    "lessons": "Mini-lessons",
+    "announcements": "Announcements"
   },
   "SaveProblem": {
     "conflict": "Someone saved this after you opened it. Copy your text, then reload the page.",
@@ -336,7 +338,9 @@
     "progress": "Progress",
     "library": "Library",
     "plans": "Plans",
-    "profile": "Profile"
+    "profile": "Profile",
+    "lessons": "Lessons",
+    "readMore": "Read more"
   },
   "Player": {
     "start": "Start",
@@ -661,5 +665,49 @@
     "Player-finished": "When a workout is finished",
     "History-empty": "History: nothing yet",
     "Progress-startStreak": "Progress: no streak yet"
+  },
+  "Lessons": {
+    "title": "Mini-lessons",
+    "none": "No lessons are published yet.",
+    "new": "New lesson",
+    "count": "{count, plural, =0 {No lessons yet} one {# lesson} other {# lessons}}",
+    "off": "Lessons are switched off in Settings, so nobody sees them yet.",
+    "position": "Order",
+    "positionHint": "Smaller numbers come first.",
+    "figure": "Moving figure",
+    "noFigure": "No figure yet. Find an exercise below and its figure appears in the lesson.",
+    "bodyMap": "Body map",
+    "bodyMapHint": "Leave it empty to show the muscles of the chosen exercise.",
+    "text": "Text",
+    "textHint": "An empty line starts a new paragraph. Lines that start with “- ” become a list.",
+    "publishHelp": "Publishing needs reviewed text in all three languages, and a published exercise if there is a figure.",
+    "unpublishWarning": "This lesson is published. Saving a draft takes it offline."
+  },
+  "Announcements": {
+    "title": "Announcements",
+    "intro": "An announcement shows at the top of Home until the person closes it.",
+    "new": "New announcement",
+    "count": "{count, plural, =0 {No announcements yet} one {# announcement} other {# announcements}}",
+    "audience": "Who sees it",
+    "everyone": "Everyone",
+    "members": "People with an account",
+    "guests": "People without an account",
+    "from": "From",
+    "until": "Until",
+    "tashkent": "Tashkent time",
+    "untilHint": "Tashkent time. Leave empty for no end.",
+    "noEnd": "No end",
+    "backwards": "The end has to be after the start.",
+    "text": "Text",
+    "publishHelp": "Publishing needs reviewed text in all three languages.",
+    "unpublishWarning": "This announcement is published. Saving a draft takes it offline.",
+    "banner": "Announcement",
+    "close": "Close: {title}"
+  },
+  "AnnouncementState": {
+    "draft": "Draft",
+    "scheduled": "Scheduled",
+    "showing": "Showing",
+    "over": "Over"
   }
 }
