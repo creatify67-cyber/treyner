@@ -14,6 +14,7 @@
     "repdb:fetch": "node scripts/fetch-repdb.ts",
     "keys": "bash scripts/set-keys.sh",
     "seed": "node --env-file=.env.local scripts/seed-exercises.ts",
+    "texts": "node --env-file=.env.local scripts/import-texts.ts",
     "admin:create": "node --env-file=.env.local scripts/make-first-admin.ts"
   },
   "dependencies": {

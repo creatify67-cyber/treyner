@@ -1,0 +1,179 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, test } from 'vitest'
+import { routing } from '@/i18n/routing'
+import { planTempo, planTexts, type LaunchText, type TextRow } from '@/lib/import/texts'
+import { bodyAreas, goals, MAX_ITEMS } from '@/lib/workouts/types'
+import { workoutDuration } from '@/lib/workouts/duration'
+
+const read = (name: string) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'))
+const launch: string[] = read('launch-exercises')
+const texts = Object.fromEntries(routing.locales.map((locale) => [locale, read(`launch-texts/${locale}`)])) as Record<
+  string,
+  Record<string, LaunchText>
+>
+const tempo = read('launch-tempo') as Record<string, { down: number; hold: number; up: number }>
+type StarterWorkout = {
+  slug: string
+  level: string
+  goal: string
+  bodyArea: string
+  texts: Record<string, { title: string; description: string }>
+  rounds: number
+  items: { exercise: string; reps?: number; seconds?: number; rest: number }[]
+}
+const workouts: StarterWorkout[] = read('starter-workouts')
+const everyString = (text: LaunchText) => [
+  text.name,
+  text.commonMistake,
+  text.breathingCue,
+  ...text.cues,
+  ...text.instructions,
+  ...text.phaseLabels,
+]
+
+describe.each([...routing.locales])('launch texts in %s', (locale) => {
+  test('every launch exercise has complete text, and nothing else does', () => {
+    expect(Object.keys(texts[locale]).sort()).toEqual([...launch].sort())
+    for (const [slug, text] of Object.entries(texts[locale])) {
+      expect(text.cues, slug).toHaveLength(3)
+      expect(text.phaseLabels, slug).toHaveLength(3)
+      expect(text.instructions.length, slug).toBeGreaterThanOrEqual(3)
+      for (const value of everyString(text)) {
+        expect(value.trim(), slug).toBe(value)
+        expect(value, slug).not.toBe('')
+      }
+    }
+  })
+
+  test('cues fit two lines on a phone and captions stay short', () => {
+    for (const [slug, text] of Object.entries(texts[locale])) {
+      for (const cue of text.cues) expect(cue.length, `${slug}: ${cue}`).toBeLessThanOrEqual(80)
+      for (const label of text.phaseLabels) expect(label.length, `${slug}: ${label}`).toBeLessThanOrEqual(24)
+    }
+  })
+
+  test('no two exercises share a name', () => {
+    const names = Object.values(texts[locale]).map((text) => text.name.toLowerCase())
+    expect(names.filter((name, index) => names.indexOf(name) !== index)).toEqual([])
+  })
+})
+
+test('Uzbek uses the right letters: oʻ and gʻ with U+02BB, never a plain apostrophe', () => {
+  const words = [
+    ...Object.values(texts.uz).flatMap(everyString),
+    ...workouts.flatMap((workout) => [workout.texts.uz.title, workout.texts.uz.description]),
+  ].join('\n')
+  expect(words).toMatch(/oʻ/)
+  expect(words.match(/.{0,12}['‘’`].{0,6}/g)).toBeNull()
+  expect(words.match(/[oOgG]ʼ/g)).toBeNull()
+})
+
+describe('starter workouts', () => {
+  const regular = { down: 2, hold: 1, up: 1 }
+
+  test('there are six, each with its own slug and text in every language', () => {
+    expect(new Set(workouts.map((workout) => workout.slug)).size).toBe(6)
+    for (const workout of workouts) {
+      expect(workout.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+      expect(goals).toContain(workout.goal)
+      expect(bodyAreas).toContain(workout.bodyArea)
+      expect(['beginner', 'intermediate', 'advanced']).toContain(workout.level)
+      for (const locale of routing.locales) {
+        expect(workout.texts[locale].title.length).toBeGreaterThan(0)
+        expect(workout.texts[locale].title.length).toBeLessThanOrEqual(120)
+        expect(workout.texts[locale].description.length).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  test.each(workouts.map((workout) => [workout.slug, workout] as const))(
+    '%s uses launch exercises and lasts 8 to 30 minutes',
+    (_slug, workout) => {
+      const items = Array.from({ length: workout.rounds }, () => workout.items).flat()
+      expect(items.length).toBeLessThanOrEqual(MAX_ITEMS)
+      for (const item of items) {
+        expect(launch).toContain(item.exercise)
+        expect([item.reps, item.seconds].filter((value) => value !== undefined)).toHaveLength(1)
+      }
+      const seconds = workoutDuration(
+        items.map(({ exercise, reps, seconds, rest }) => ({
+          reps: reps ?? null,
+          seconds: seconds ?? null,
+          restSeconds: rest,
+          tempo: tempo[exercise] ?? regular,
+        })),
+      )
+      expect(seconds).toBeGreaterThanOrEqual(8 * 60)
+      expect(seconds).toBeLessThanOrEqual(30 * 60)
+    },
+  )
+})
+
+describe('importing the texts', () => {
+  const text: LaunchText = {
+    name: 'Our name',
+    cues: ['a', 'b', 'c'],
+    commonMistake: 'm',
+    breathingCue: 'b',
+    phaseLabels: ['d', 'h', 'u'],
+    instructions: ['1', '2', '3'],
+  }
+  const row = (over: Partial<TextRow> = {}): TextRow => ({
+    exerciseId: 'x',
+    language: 'en',
+    name: 'Source name',
+    instructions: ['source step'],
+    cues: ['source tip'],
+    commonMistake: null,
+    breathingCue: null,
+    phaseLabels: [],
+    reviewStatus: 'draft',
+    reviewedAt: null,
+    updatedAt: 't1',
+    ...over,
+  })
+  const plan = (rows: TextRow[]) =>
+    planTexts({
+      exercises: [{ id: 'x', slug: 'push-up' }],
+      rows,
+      imported: { 'push-up': { name: 'Source name', instructions: ['source step'], cues: ['source tip'] } },
+      texts: { uz: { 'push-up': text }, en: { 'push-up': text } },
+    })
+
+  test('adds missing languages and replaces text that is still exactly as first imported', () => {
+    const { add, replace, kept } = plan([row()])
+    expect(add.map((item) => item.language)).toEqual(['uz'])
+    expect(replace).toEqual([{ exerciseId: 'x', language: 'en', updatedAt: 't1', text }])
+    expect(kept).toBe(0)
+  })
+
+  test.each([
+    ['edited name', { name: 'Better name' }],
+    ['edited cues', { cues: ['source tip', 'mine'] }],
+    ['edited steps', { instructions: [] }],
+    ['added mistake', { commonMistake: 'mine' }],
+    ['added breathing', { breathingCue: 'mine' }],
+    ['added captions', { phaseLabels: ['x', 'y', 'z'] }],
+    ['reviewed', { reviewStatus: 'reviewed' as const, reviewedAt: 't0' }],
+  ])('keeps text a person has touched: %s', (_name, over) => {
+    const { replace, kept } = plan([row(over)])
+    expect(replace).toEqual([])
+    expect(kept).toBe(1)
+  })
+
+  test('a second run changes nothing', () => {
+    const ours = (language: string) => row({ language, ...text, updatedAt: 't2' })
+    expect(plan([ours('uz'), ours('en')])).toEqual({ add: [], replace: [], kept: 2 })
+  })
+
+  test('sets the speed of quick and slow moves only while it is still the default one', () => {
+    const fast = { down: 0.5, hold: 0, up: 0.5 }
+    const exercise = (over: object) => ({ id: 'x', slug: 'jumping-jacks', status: 'draft', updatedAt: 't1', tempo: { down: 2, hold: 1, up: 1 }, ...over })
+    const wanted = { 'jumping-jacks': fast }
+    expect(planTempo([exercise({})], wanted)).toEqual([{ id: 'x', updatedAt: 't1', tempo: fast }])
+    expect(planTempo([exercise({ tempo: { down: 2, hold: 2, up: 1 } })], wanted)).toEqual([])
+    expect(planTempo([exercise({ status: 'published' })], wanted)).toEqual([])
+    expect(planTempo([exercise({ tempo: fast })], wanted)).toEqual([])
+    expect(planTempo([exercise({ slug: 'plank' })], wanted)).toEqual([])
+  })
+})

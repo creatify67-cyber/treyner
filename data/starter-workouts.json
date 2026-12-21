@@ -1,0 +1,355 @@
+[
+  {
+    "slug": "full-body-start",
+    "level": "beginner",
+    "goal": "lose-weight",
+    "bodyArea": "full-body",
+    "rounds": 2,
+    "texts": {
+      "uz": {
+        "title": "Butun tana: birinchi qadam",
+        "description": "Uyda, jihozsiz. Butun tanani qizdiradigan va kuchaytiradigan yengil mashgʻulot. Ikki aylana, tanaffuslar uzun."
+      },
+      "ru": {
+        "title": "Всё тело: первый шаг",
+        "description": "Дома и без оборудования. Лёгкая тренировка, которая разогреет и укрепит всё тело. Два круга с длинным отдыхом."
+      },
+      "en": {
+        "title": "Full body: first step",
+        "description": "At home, no equipment. An easy workout that warms up and strengthens your whole body. Two rounds with plenty of rest."
+      }
+    },
+    "items": [
+      {
+        "exercise": "jumping-jacks",
+        "seconds": 40,
+        "rest": 20
+      },
+      {
+        "exercise": "bodyweight-squat",
+        "reps": 12,
+        "rest": 30
+      },
+      {
+        "exercise": "knee-push-ups",
+        "reps": 10,
+        "rest": 30
+      },
+      {
+        "exercise": "glute-bridge",
+        "reps": 15,
+        "rest": 30
+      },
+      {
+        "exercise": "mountain-climbers",
+        "seconds": 30,
+        "rest": 30
+      },
+      {
+        "exercise": "bird-dog",
+        "reps": 12,
+        "rest": 30
+      },
+      {
+        "exercise": "plank",
+        "seconds": 30,
+        "rest": 45
+      }
+    ]
+  },
+  {
+    "slug": "upper-body-strength",
+    "level": "intermediate",
+    "goal": "build-muscle",
+    "bodyArea": "upper",
+    "rounds": 3,
+    "texts": {
+      "uz": {
+        "title": "Yuqori tana kuchi",
+        "description": "Koʻkrak, yelka, tritseps va orqa uchun. Jihoz kerak emas. Uch aylana: ogʻir boʻlsa, tizzada otjimaniya qiling."
+      },
+      "ru": {
+        "title": "Сила верха тела",
+        "description": "Грудь, плечи, трицепс и спина. Оборудование не нужно. Три круга: если тяжело, отжимайтесь с колен."
+      },
+      "en": {
+        "title": "Upper body strength",
+        "description": "Chest, shoulders, triceps and back. No equipment needed. Three rounds: if it gets too hard, do the push-ups from your knees."
+      }
+    },
+    "items": [
+      {
+        "exercise": "push-up",
+        "reps": 12,
+        "rest": 45
+      },
+      {
+        "exercise": "pike-push-ups",
+        "reps": 8,
+        "rest": 45
+      },
+      {
+        "exercise": "superman",
+        "reps": 12,
+        "rest": 30
+      },
+      {
+        "exercise": "close-grip-push-ups",
+        "reps": 10,
+        "rest": 45
+      },
+      {
+        "exercise": "crab-dips",
+        "reps": 12,
+        "rest": 45
+      },
+      {
+        "exercise": "high-plank",
+        "seconds": 40,
+        "rest": 60
+      }
+    ]
+  },
+  {
+    "slug": "lower-body-strength",
+    "level": "beginner",
+    "goal": "build-muscle",
+    "bodyArea": "lower",
+    "rounds": 2,
+    "texts": {
+      "uz": {
+        "title": "Oyoq va dumba",
+        "description": "Son, dumba va boldirni kuchaytiradi. Jihoz kerak emas. Harakatlarni sekin va toʻliq bajaring."
+      },
+      "ru": {
+        "title": "Ноги и ягодицы",
+        "description": "Укрепляет бёдра, ягодицы и икры. Оборудование не нужно. Делайте движения медленно и до конца."
+      },
+      "en": {
+        "title": "Legs and glutes",
+        "description": "Strengthens your thighs, glutes and calves. No equipment needed. Move slowly and go through the full range."
+      }
+    },
+    "items": [
+      {
+        "exercise": "bodyweight-squat",
+        "reps": 15,
+        "rest": 30
+      },
+      {
+        "exercise": "bodyweight-reverse-lunge",
+        "reps": 16,
+        "rest": 45
+      },
+      {
+        "exercise": "glute-bridge",
+        "reps": 15,
+        "rest": 30
+      },
+      {
+        "exercise": "side-lunge",
+        "reps": 12,
+        "rest": 45
+      },
+      {
+        "exercise": "bodyweight-calf-raise",
+        "reps": 20,
+        "rest": 30
+      },
+      {
+        "exercise": "wall-sit",
+        "seconds": 30,
+        "rest": 60
+      }
+    ]
+  },
+  {
+    "slug": "core-basics",
+    "level": "beginner",
+    "goal": "stay-fit",
+    "bodyArea": "core",
+    "rounds": 2,
+    "texts": {
+      "uz": {
+        "title": "Qorin va bel asoslari",
+        "description": "Qorin pressi va belni mustahkamlaydi. Yon plankada vaqtning yarmida tomonni almashtiring."
+      },
+      "ru": {
+        "title": "Основы: пресс и поясница",
+        "description": "Укрепляет пресс и поясницу. В боковой планке смените сторону на половине времени."
+      },
+      "en": {
+        "title": "Core basics",
+        "description": "Builds a strong belly and lower back. In the side plank, switch sides halfway through the time."
+      }
+    },
+    "items": [
+      {
+        "exercise": "dead-bug",
+        "reps": 12,
+        "rest": 20
+      },
+      {
+        "exercise": "crunches",
+        "reps": 15,
+        "rest": 20
+      },
+      {
+        "exercise": "side-plank",
+        "seconds": 40,
+        "rest": 20
+      },
+      {
+        "exercise": "reverse-crunches",
+        "reps": 12,
+        "rest": 20
+      },
+      {
+        "exercise": "russian-twist",
+        "reps": 20,
+        "rest": 20
+      },
+      {
+        "exercise": "plank",
+        "seconds": 30,
+        "rest": 45
+      }
+    ]
+  },
+  {
+    "slug": "morning-mobility",
+    "level": "beginner",
+    "goal": "mobility",
+    "bodyArea": "full-body",
+    "rounds": 1,
+    "texts": {
+      "uz": {
+        "title": "Ertalabki choʻzilish",
+        "description": "Tanani uygʻotadigan sokin choʻzilish. Ogʻriq boʻlmasin: yengil tortilish yetarli. Vaqtning yarmida tomonni almashtiring."
+      },
+      "ru": {
+        "title": "Утренняя растяжка",
+        "description": "Спокойная растяжка, чтобы проснуться. Боли быть не должно: достаточно лёгкого натяжения. На половине времени меняйте сторону."
+      },
+      "en": {
+        "title": "Morning stretch",
+        "description": "A calm stretch to wake up your body. It should never hurt: a light pull is enough. Switch sides halfway through each stretch."
+      }
+    },
+    "items": [
+      {
+        "exercise": "neck-side-stretch",
+        "seconds": 40,
+        "rest": 10
+      },
+      {
+        "exercise": "cross-body-shoulder-stretch",
+        "seconds": 40,
+        "rest": 10
+      },
+      {
+        "exercise": "overhead-triceps-stretch",
+        "seconds": 40,
+        "rest": 10
+      },
+      {
+        "exercise": "standing-quad-stretch",
+        "seconds": 40,
+        "rest": 10
+      },
+      {
+        "exercise": "standing-calf-stretch",
+        "seconds": 40,
+        "rest": 10
+      },
+      {
+        "exercise": "worlds-greatest-stretch",
+        "seconds": 60,
+        "rest": 10
+      },
+      {
+        "exercise": "kneeling-hip-flexor-stretch",
+        "seconds": 60,
+        "rest": 10
+      },
+      {
+        "exercise": "downward-dog",
+        "seconds": 30,
+        "rest": 10
+      },
+      {
+        "exercise": "cobra-stretch",
+        "seconds": 30,
+        "rest": 10
+      },
+      {
+        "exercise": "seated-forward-fold",
+        "seconds": 40,
+        "rest": 10
+      },
+      {
+        "exercise": "supine-spinal-twist",
+        "seconds": 60,
+        "rest": 10
+      },
+      {
+        "exercise": "childs-pose",
+        "seconds": 40,
+        "rest": 0
+      }
+    ]
+  },
+  {
+    "slug": "dumbbell-full-body",
+    "level": "intermediate",
+    "goal": "build-muscle",
+    "bodyArea": "full-body",
+    "rounds": 3,
+    "texts": {
+      "uz": {
+        "title": "Gantel bilan butun tana",
+        "description": "Ikkita gantel bilan butun tana uchun. Oxirgi ikki takror qiyin, lekin toza chiqadigan ogʻirlik tanlang. Uch aylana."
+      },
+      "ru": {
+        "title": "Всё тело с гантелями",
+        "description": "Две гантели на всё тело. Возьмите вес, с которым последние два повтора даются тяжело, но чисто. Три круга."
+      },
+      "en": {
+        "title": "Dumbbell full body",
+        "description": "Two dumbbells for your whole body. Pick a weight that makes the last two reps hard but still clean. Three rounds."
+      }
+    },
+    "items": [
+      {
+        "exercise": "db-goblet-squat",
+        "reps": 12,
+        "rest": 45
+      },
+      {
+        "exercise": "dumbbell-floor-press",
+        "reps": 12,
+        "rest": 45
+      },
+      {
+        "exercise": "bent-over-db-row",
+        "reps": 12,
+        "rest": 45
+      },
+      {
+        "exercise": "dumbbell-romanian-deadlift",
+        "reps": 12,
+        "rest": 45
+      },
+      {
+        "exercise": "dumbbell-shoulder-press",
+        "reps": 10,
+        "rest": 45
+      },
+      {
+        "exercise": "bicep-curl",
+        "reps": 12,
+        "rest": 60
+      }
+    ]
+  }
+]
