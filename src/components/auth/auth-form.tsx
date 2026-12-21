@@ -27,6 +27,7 @@ const idle: AuthState = { status: 'idle' }
 const linkProblems = new Map([
   ['expired', 'linkExpired'],
   ['other-browser', 'linkOtherBrowser'],
+  ['disabled', 'linkDisabled'],
 ] as const)
 
 export function AuthForm({ kind, google = false }: { kind: keyof typeof kinds; google?: boolean }) {

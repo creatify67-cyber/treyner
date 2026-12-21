@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { hasSupabase, makeUser, removeUser, signIn, type TestUser } from './supabase'
+import { hasSupabase, makeUser, removeUser, service, signIn, type TestUser } from './supabase'
 
 const adminMenu = (page: Page) => page.getByTestId('admin-menu')
 
@@ -102,5 +102,23 @@ test.describe('with accounts', () => {
     await expect(page.getByRole('link', { name: 'Sign in' }).filter({ visible: true })).toBeVisible()
     await page.goto('/en/admin')
     await expect(page).toHaveURL(/sign-in/)
+  })
+
+  test('a disabled person is out at once, and is told why when signing in', async ({ page }) => {
+    const person = await makeUser('editor')
+    try {
+      await signIn(page, person)
+      await expect(adminMenu(page)).toBeVisible()
+      const { error } = await service().from('account_flags').update({ disabled: true }).eq('user_id', person.id)
+      expect(error).toBeNull()
+      await page.goto('/en/profile')
+      await expect(page.getByRole('link', { name: 'Sign in' }).filter({ visible: true })).toBeVisible()
+      await signIn(page, person)
+      await expect(page.getByTestId('form-message')).toHaveText('This account has been switched off.')
+      await page.goto('/en/admin')
+      await expect(page).toHaveURL(/sign-in/)
+    } finally {
+      await removeUser(person)
+    }
   })
 })

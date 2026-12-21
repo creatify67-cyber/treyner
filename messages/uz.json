@@ -68,7 +68,8 @@
     "sentSignUp": "{email} manziliga havola yubordik. Hisobni tasdiqlash uchun uni oching.",
     "sentReset": "{email} uchun hisob mavjud boʻlsa, unga parolni tiklash havolasini yubordik.",
     "linkExpired": "Havola eskirgan yoki avval ishlatilgan. Qaytadan urinib koʻring.",
-    "linkOtherBrowser": "Bu brauzerda yakunlab boʻlmadi. Hisobni tasdiqlayotgan boʻlsangiz, u tasdiqlandi: endi kiring. Parolni tiklash uchun esa havolani uni soʻragan brauzeringizda oching."
+    "linkOtherBrowser": "Bu brauzerda yakunlab boʻlmadi. Hisobni tasdiqlayotgan boʻlsangiz, u tasdiqlandi: endi kiring. Parolni tiklash uchun esa havolani uni soʻragan brauzeringizda oching.",
+    "linkDisabled": "Bu hisob oʻchirib qoʻyilgan."
   },
   "AuthProblem": {
     "wrongCredentials": "Elektron pochta yoki parol notoʻgʻri.",
@@ -77,7 +78,9 @@
     "samePassword": "Yangi parol eskisidan farq qilishi kerak.",
     "tooMany": "Urinishlar koʻp boʻldi. Birozdan keyin qayta urinib koʻring.",
     "badEmail": "Bu elektron pochta manzili notoʻgʻri.",
-    "unknown": "Amal bajarilmadi. Qaytadan urinib koʻring."
+    "unknown": "Amal bajarilmadi. Qaytadan urinib koʻring.",
+    "wrongCode": "Bu kod toʻgʻri emas. Eng yangisini kiriting.",
+    "disabled": "Bu hisob oʻchirib qoʻyilgan."
   },
   "Admin": {
     "menu": "Boshqaruv menyusi",
@@ -522,5 +525,28 @@
     "account": "Hisob",
     "goal": "Maqsad",
     "level": "Daraja"
+  },
+  "Security": {
+    "title": "Kirish kodlari",
+    "intro": "Telefondagi autentifikator ilovasi har 30 soniyada yangi kod beradi. U qoʻshilgach, boshqaruv sahifalari paroldan keyin shu kodni soʻraydi.",
+    "mustAdd": "Endi xodimlarga kirish kodi kerak. Davom etish uchun autentifikator qoʻshing.",
+    "none": "Hali autentifikator yoʻq.",
+    "addedOn": "Autentifikator qoʻshilgan sana: {day}",
+    "add": "Autentifikator qoʻshish",
+    "backup": "Boshqa qurilmada ikkinchisini ham qoʻshing: shunda telefon yoʻqolsa ham kira olasiz.",
+    "scan": "1. Bu rasmni autentifikator ilovasi bilan skanerlang, masalan Google Authenticator.",
+    "qr": "QR kod",
+    "orType": "Yoki ilovaga bu kalitni yozing:",
+    "enter": "2. Ilova koʻrsatgan 6 xonali kodni kiriting.",
+    "code": "Kod",
+    "confirm": "Tasdiqlash",
+    "remove": "Olib tashlash",
+    "removeSure": "Ha, olib tashlash",
+    "keep": "Qoldirish",
+    "codeTitle": "Kodni kiriting",
+    "codeText": "Autentifikator ilovasini oching va TREYNER uchun 6 xonali kodni kiriting.",
+    "continue": "Davom etish",
+    "lost": "Autentifikator yoʻqoldimi? Uni sayt egasi olib tashlay oladi.",
+    "backToAdmin": "Boshqaruvga qaytish"
   }
 }

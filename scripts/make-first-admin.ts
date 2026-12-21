@@ -1,5 +1,6 @@
 // Gives the admin role to FIRST_ADMIN_EMAIL. Sign up in the app with that address first.
 import { createClient } from '@supabase/supabase-js'
+import { findAccount } from './find-account.ts'
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
 const key = process.env.SUPABASE_SECRET_KEY
@@ -9,16 +10,7 @@ if (!url || !key || !email) {
 }
 const supabase = createClient(url, key, { auth: { persistSession: false } })
 
-async function findUser() {
-  for (let page = 1; ; page += 1) {
-    const { data, error } = await supabase.auth.admin.listUsers({ page, perPage: 1000 })
-    if (error) throw new Error(`Could not list accounts: ${error.message}`)
-    const found = data.users.find((user) => user.email?.toLowerCase() === email)
-    if (found || data.users.length < 1000) return found
-  }
-}
-
-const user = await findUser()
+const user = await findAccount(supabase, email)
 if (!user) throw new Error('No account uses FIRST_ADMIN_EMAIL yet. Sign up in the app first, then run this again.')
 if (!user.email_confirmed_at) throw new Error('That account is not confirmed yet. Open the link in the email first.')
 

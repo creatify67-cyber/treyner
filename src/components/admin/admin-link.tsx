@@ -3,8 +3,11 @@
 import type { ReactNode } from 'react'
 import { Link, usePathname } from '@/i18n/navigation'
 
-export function AdminLink({ href, children }: { href: string; children: ReactNode }) {
-  const current = usePathname().startsWith(href)
+type Props = { href: string; children: ReactNode; /** For a page whose address begins the others'. */ exact?: boolean }
+
+export function AdminLink({ href, children, exact = false }: Props) {
+  const pathname = usePathname()
+  const current = exact ? pathname === href : pathname.startsWith(href)
   return (
     <Link
       href={href}

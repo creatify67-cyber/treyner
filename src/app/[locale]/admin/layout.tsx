@@ -10,7 +10,7 @@ export const instant = false
 
 export default async function AdminLayout({ children }: LayoutProps<'/[locale]/admin'>) {
   const user = await requireRole(['editor', 'admin'])
-  const t = await getTranslations('Admin')
+  const [t, security] = await Promise.all([getTranslations('Admin'), getTranslations('Security')])
 
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">
@@ -25,6 +25,9 @@ export default async function AdminLayout({ children }: LayoutProps<'/[locale]/a
         <div className="flex flex-col gap-4 md:mt-auto">
           <LanguageSwitcher />
           <p className="truncate text-sm text-muted-foreground">{user.email}</p>
+          <Link href="/security" className="text-sm text-primary underline underline-offset-4">
+            {security('title')}
+          </Link>
           <Link href="/" className="text-sm text-primary underline underline-offset-4">
             {t('backToApp')}
           </Link>

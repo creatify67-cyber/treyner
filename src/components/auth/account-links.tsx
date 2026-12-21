@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { getCurrentUser } from '@/lib/auth/current-user'
+import { getCurrentUser, isStaffAccount } from '@/lib/auth/current-user'
 import { supabaseConfig } from '@/lib/supabase/config'
 import { SignOutButton } from './sign-out-button'
 
@@ -26,7 +26,7 @@ export async function AccountLinks() {
   return (
     <div className="flex min-h-11 flex-wrap items-center gap-x-6 gap-y-3">
       <span className="min-w-0 truncate text-muted-foreground">{user.email}</span>
-      {user.role !== 'user' && (
+      {isStaffAccount(user) && (
         <Link href="/admin" className={linkStyle}>
           {t('admin')}
         </Link>
