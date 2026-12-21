@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "30-day-full-body",
+    "kind": "challenge",
+    "level": "beginner",
+    "featured": true,
+    "week": ["full-body-start", "core-basics", null, "lower-body-strength", "morning-mobility", "full-body-start", null],
+    "end": ["core-basics", "full-body-start"],
+    "texts": {
+      "uz": {
+        "title": "30 kun: butun tana",
+        "description": "Bir oy davomida uyda, jihozsiz mashq qiling. Har haftada butun tana, oyoq, qorin va choʻzilish mashgʻulotlari hamda ikki kun dam olish bor."
+      },
+      "ru": {
+        "title": "30 дней: всё тело",
+        "description": "Месяц тренировок дома и без оборудования. Каждую неделю: всё тело, ноги, пресс, растяжка и два дня отдыха."
+      },
+      "en": {
+        "title": "30 days: full body",
+        "description": "A month of training at home without equipment. Every week has full-body, leg, core and stretching days, and two days of rest."
+      }
+    }
+  },
+  {
+    "slug": "30-day-core",
+    "kind": "challenge",
+    "level": "beginner",
+    "featured": false,
+    "week": ["core-basics", null, "core-basics", "morning-mobility", null, "core-basics", "morning-mobility"],
+    "end": [null, "core-basics"],
+    "texts": {
+      "uz": {
+        "title": "30 kun: qorin va bel",
+        "description": "Haftasiga uch marta qorin va bel mashgʻuloti, ikki marta choʻzilish. Qolgan kunlar dam olish uchun. Jihoz kerak emas."
+      },
+      "ru": {
+        "title": "30 дней: пресс и поясница",
+        "description": "Три раза в неделю пресс и поясница, два раза растяжка, остальные дни для отдыха. Оборудование не нужно."
+      },
+      "en": {
+        "title": "30 days: core",
+        "description": "Core three times a week, stretching twice, and rest on the other days. No equipment needed."
+      }
+    }
+  }
+]

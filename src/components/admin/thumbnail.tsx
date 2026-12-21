@@ -8,7 +8,7 @@ type Props = { source: ExerciseSource | null; frames: string[] }
 export function Thumbnail({ source, frames }: Props) {
   const frame = frames.at(-1)
   return (
-    <span className="relative block size-14 overflow-hidden rounded-lg bg-muted">
+    <span className="relative block size-14 shrink-0 overflow-hidden rounded-lg bg-muted">
       {source && frame && (
         <Image
           src={artUrl(process.env.NEXT_PUBLIC_SUPABASE_URL ?? '', source, frame)}

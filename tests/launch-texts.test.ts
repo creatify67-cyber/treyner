@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
-import { routing } from '@/i18n/routing'
+import { planDays } from '@/lib/import/plan-days'
+import { routing, type Locale } from '@/i18n/routing'
 import { planTempo, planTexts, type LaunchText, type TextRow } from '@/lib/import/texts'
 import { bodyAreas, goals, MAX_ITEMS } from '@/lib/workouts/types'
 import { workoutDuration } from '@/lib/workouts/duration'
@@ -175,5 +176,42 @@ describe('importing the texts', () => {
     expect(planTempo([exercise({ status: 'published' })], wanted)).toEqual([])
     expect(planTempo([exercise({ tempo: fast })], wanted)).toEqual([])
     expect(planTempo([exercise({ slug: 'plank' })], wanted)).toEqual([])
+  })
+})
+
+type StarterPlan = {
+  slug: string
+  kind: string
+  level: string
+  featured: boolean
+  week: (string | null)[]
+  end: (string | null)[]
+  texts: Record<Locale, { title: string; description: string }>
+}
+
+describe('starter challenges', () => {
+  const plans: StarterPlan[] = read('starter-plans')
+  test.each(plans.map((plan) => [plan.slug, plan] as const))('%s: 30 days a beginner can do without equipment', (_slug, plan) => {
+    const days = planDays(plan)
+    expect(days).toHaveLength(30)
+    expect([days[0], days[29]]).not.toContain(null)
+    const easy = workouts.filter((workout) => workout.level === 'beginner').map((workout) => workout.slug)
+    for (const day of days) if (day !== null) expect(easy).toContain(day)
+    // At least one rest day in every seven.
+    for (let start = 0; start + 7 <= 30; start += 1) expect(days.slice(start, start + 7)).toContain(null)
+  })
+  test('complete text in three languages, with Uzbek letters', () => {
+    for (const plan of plans) {
+      expect(Object.keys(plan.texts).sort()).toEqual([...routing.locales].sort())
+      for (const { title, description } of Object.values(plan.texts)) {
+        expect(title.trim()).not.toBe('')
+        expect(title.length).toBeLessThanOrEqual(120)
+        expect(description.length).toBeGreaterThan(20)
+      }
+      expect(JSON.stringify(plan.texts.uz)).not.toMatch(/[og]['‘’`]/i)
+    }
+  })
+  test('one of them is featured', () => {
+    expect(plans.filter((plan) => plan.featured)).toHaveLength(1)
   })
 })
