@@ -310,6 +310,23 @@ test('while a new version cannot reach the network, the old pages keep working',
   expect(saved('treyner-files')).toEqual(['/_next/static/chunks/new.js'])
 })
 
+test('cleaning up after a release leaves the files of a page that is just being kept', async () => {
+  let arrive = () => {}
+  page('/plans', { body: html('x', 'new.js', '<script src="/_next/static/chunks/slow.js"></script>') })
+  network.set(`${site}/_next/static/chunks/slow.js`, { body: 'slow', type: 'text/javascript', wait: new Promise<void>((resolve) => (arrive = resolve)) })
+  const worker = start('two')
+  const { answer, done } = await worker.get('/plans')
+  await answer
+  // new.js is stored by now, slow.js is still on its way.
+  await new Promise((resolve) => setTimeout(resolve, 5))
+  expect(saved('treyner-files')).toEqual(['/_next/static/chunks/new.js'])
+  await worker.tell({ type: 'visited', path: '/' })
+  arrive()
+  await done()
+  expect(saved()).toEqual(['/plans'])
+  expect(saved('treyner-files')).toEqual(['/_next/static/chunks/new.js', '/_next/static/chunks/slow.js'])
+})
+
 test('installing fails without an offline page, so the browser tries again', async () => {
   online = false
   await expect(start().install()).rejects.toThrow()

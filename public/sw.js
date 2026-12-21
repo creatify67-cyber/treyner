@@ -103,15 +103,18 @@ const toKept = (html) =>
 async function keep(path, response, asked) {
   const account = response.headers.get('x-treyner-account')
   const { state, html } = isKept(path) ? await read(response) : { state: 'bad' }
-  if (state === 'good') {
+  const keepScripts = async () => {
     const files = await caches.open(FILES)
     await Promise.all(staticFiles(html).map((address) => keepFile(files, address)))
   }
+  if (state === 'good') await keepScripts()
   await inTurn(async () => {
     if (!(await belongs(account, asked)) || state === 'bad') return
     const pages = await caches.open(PAGES)
     if (state === 'gone') await pages.delete(path)
     else {
+      // Once more, now that nobody cleans up: a release may have thrown some away meanwhile.
+      await keepScripts()
       await pages.put(path, toKept(html))
       await dropOldest(pages)
     }
@@ -181,7 +184,12 @@ async function renewAll() {
   }
   while (old.length > 0) await Promise.all(old.splice(0, 2).map(take))
 
-  // Checked again, not assumed: a page that could not be taken keeps its old files.
+  await inTurn(() => cleanUp(pages))
+  await meta.put('/build', new Response(BUILD))
+}
+
+/** Deletes files no page names. Read from the pages themselves: one that could not be taken again keeps its old files. */
+async function cleanUp(pages) {
   const needed = new Set()
   for (const cache of [pages, await caches.open(SHELL)]) {
     for (const key of await cache.keys()) {
@@ -191,7 +199,6 @@ async function renewAll() {
   }
   const files = await caches.open(FILES)
   for (const key of await files.keys()) if (!needed.has(key.url)) await files.delete(key)
-  await meta.put('/build', new Response(BUILD))
 }
 
 // ---- Answering ----
