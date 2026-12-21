@@ -87,7 +87,7 @@ export function Finish(props: Props) {
   const trained = done.map((exercise) => exercises[exercise.position])
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-xl flex-col gap-6 px-4 py-6">
+    <main className="mx-auto flex min-h-dvh max-w-xl flex-col gap-6 px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <h1 className="text-3xl font-bold">{t('finished')}</h1>
       <dl className="grid grid-cols-3 gap-3 text-center">
         <Stat label={t('time')} testId="total-time" value={formatClock(result.durationSeconds)} />

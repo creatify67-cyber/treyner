@@ -8,7 +8,7 @@ export const generateMetadata = titled('Offline.title')
 export default function OfflinePage() {
   const t = useTranslations('Offline')
   return (
-    <main className="mx-auto flex max-w-xl flex-col gap-6 px-4 py-6">
+    <main className="mx-auto flex max-w-xl flex-col gap-6 px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <p className="font-bold text-primary">TREYNER</p>
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-bold">{t('title')}</h1>

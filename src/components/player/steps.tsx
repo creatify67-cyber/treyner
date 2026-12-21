@@ -96,7 +96,7 @@ export function WaitStep({ view, next, locale, onAct }: WaitProps) {
           </div>
         </div>
       )}
-      <div className="mt-auto flex flex-col gap-3 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <div className="mt-auto flex flex-col gap-3">
         {resting && (
           <Button type="button" variant="outline" className="h-12 text-base" onClick={() => onAct('addRest')}>
             {t('addRest')}

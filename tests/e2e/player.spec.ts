@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { hasSupabase, makePublishedExercise, makeWorkout, removeExercise, removeWorkout, type TestExercise } from './supabase'
+import { expectClearOfHomeBar, withHomeBar } from './home-bar'
 
 test.skip(!hasSupabase, 'needs the development project keys')
 
@@ -170,6 +171,25 @@ test('the player fits a 360 px screen and every button is at least 44 px', async
   await check('exercise')
   await page.clock.runFor(10_000)
   await check('rest')
+})
+
+test("the player's buttons stay clear of an iPhone's home bar", async ({ page }) => {
+  // Low enough for the last button of an exercise to reach the end of the screen.
+  await page.setViewportSize({ width: 360, height: 640 })
+  await withHomeBar(page)
+  await page.goto(`/en/workouts/${slug}/play`)
+  await expectClearOfHomeBar(page, button(page, 'Start'))
+  await button(page, 'Start').click()
+  await expectClearOfHomeBar(page, button(page, 'Start now'))
+  await button(page, 'Start now').click()
+  await expectClearOfHomeBar(page, button(page, 'Got it'))
+  await button(page, 'Got it').click()
+  await expectClearOfHomeBar(page, button(page, 'Done'))
+  await button(page, 'Done').click()
+  await button(page, 'Skip rest').click()
+  await button(page, 'Got it').click()
+  await button(page, 'Done').click()
+  await expectClearOfHomeBar(page, page.getByRole('link', { name: 'Back to workouts' }))
 })
 
 test('a workout starts fresh again after finishing it and after leaving it', async ({ page }) => {

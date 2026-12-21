@@ -270,7 +270,7 @@ function Questions({ owner, last, plans, body, workouts, today }: QuestionsProps
           </>
         ))}
 
-      <div className="sticky bottom-0 mt-auto flex flex-col gap-2 bg-background py-3">
+      <div className="sticky bottom-0 mt-auto flex flex-col gap-2 bg-background pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
         {problem === 'failed' && (
           <p role="alert" className="text-destructive">
             {bodyText('failed')}

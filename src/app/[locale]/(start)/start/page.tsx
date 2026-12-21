@@ -16,7 +16,7 @@ export const generateMetadata = titled('Home.makePlan')
 // Its own route group: no navigation bar while answering.
 export default function StartPage() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-xl flex-col px-4 py-4">
+    <main className="mx-auto flex min-h-dvh max-w-xl flex-col px-4 pt-4">
       <Suspense fallback={<ListSkeleton />}>
         <Start />
       </Suspense>

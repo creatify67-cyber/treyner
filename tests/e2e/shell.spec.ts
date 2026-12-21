@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { expectClearOfHomeBar, withHomeBar } from './home-bar'
 
 const html = (page: Page) => page.locator('html')
 
@@ -92,6 +93,12 @@ test('the date of a weigh-in gives up the native shape, which on an iPhone is wi
   const date = page.getByLabel('Date')
   await expect(date).toHaveCSS('appearance', 'none')
   await expect(date).toHaveCSS('min-width', '0px')
+})
+
+test("the questions keep their button clear of an iPhone's home bar", async ({ page }) => {
+  await withHomeBar(page)
+  await page.goto('/en/start')
+  await expectClearOfHomeBar(page, page.getByRole('button', { name: 'Next', exact: true }))
 })
 
 for (const path of ['/', '/ru', '/en', '/start', '/ru/profile', '/plans']) {
