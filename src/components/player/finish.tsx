@@ -29,7 +29,7 @@ const messages = {
 } as const
 
 /** Saves the workout on the phone first, then sends it to the account when there is one. */
-function useSaved({ workout, player, logId, owner }: Omit<Props, 'exercises'>): Saved {
+function useSaved({ workout, exercises, player, logId, owner }: Props): Saved {
   const [saved, setSaved] = useState<Saved>('saving')
   const log = useMemo(() => buildLog({ workout, player, logId }), [workout, player, logId])
 
@@ -44,7 +44,10 @@ function useSaved({ workout, player, logId, owner }: Omit<Props, 'exercises'>): 
     }
     void (async () => {
       try {
-        await saveLocal({ ...log, owner, synced: false })
+        const muscles = log.exercises
+          .filter((item) => !item.skipped)
+          .map(({ position }) => ({ main: exercises[position].primary_muscles, helpers: exercises[position].secondary_muscles }))
+        await saveLocal({ ...log, owner, synced: false, muscles })
       } catch {
         // No storage on this phone: send it straight to the account, if there is one.
         const sent = owner === GUEST ? null : await uploadLogs([log], owner).catch(() => null)
@@ -67,7 +70,7 @@ function useSaved({ workout, player, logId, owner }: Omit<Props, 'exercises'>): 
       window.removeEventListener(SYNCED_EVENT, check)
       window.removeEventListener('online', online)
     }
-  }, [log, owner])
+  }, [log, owner, exercises])
 
   return saved
 }

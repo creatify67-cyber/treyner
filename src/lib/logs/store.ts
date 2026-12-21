@@ -1,22 +1,5 @@
-import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
+import { phoneDb as db } from '@/lib/phone-db'
 import type { LocalLog } from './types'
-
-// Everything a workout leaves behind is written here first, so nothing is lost without a connection.
-
-interface Schema extends DBSchema {
-  logs: { key: string; value: LocalLog; indexes: { owner: string } }
-  /** Exercises whose learn card was shown on this phone. */
-  seen: { key: string; value: { exerciseId: string; at: string } }
-}
-
-let opening: Promise<IDBPDatabase<Schema>> | null = null
-const db = () =>
-  (opening ??= openDB<Schema>('treyner', 1, {
-    upgrade(database) {
-      database.createObjectStore('logs', { keyPath: 'id' }).createIndex('owner', 'owner')
-      database.createObjectStore('seen', { keyPath: 'exerciseId' })
-    },
-  }))
 
 export async function saveLocal(log: LocalLog) {
   await (await db()).put('logs', log)
