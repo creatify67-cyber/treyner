@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { estimateKcal } from '@/lib/player/kcal'
 import { localDate } from '@/lib/player/local-date'
 import { beepsDue, buildSteps, reduce, start, summary, view, type PlayerItem } from '@/lib/player/machine'
+import { empty, update } from '@/lib/player/model'
 
 const tempo = { down: 1, hold: 1, up: 1 }
 const timed = (seconds: number, restSeconds = 10, met: number | null = 8): PlayerItem => ({
@@ -165,8 +166,7 @@ test('clock text: minutes and seconds, hours when needed', async () => {
   expect([formatClock(0), formatClock(9.4), formatClock(75), formatClock(3725)]).toEqual(['0:00', '0:09', '1:15', '1:02:05'])
 })
 
-test('a first meeting pauses at the exercise and opens its learn card; a known exercise does not', async () => {
-  const { empty, update } = await import('@/lib/player/model')
+test('a first meeting pauses at the exercise and opens its learn card; a known exercise does not', () => {
   const items = [timed(10, 5), counted(5)]
   const none = new Set<string>()
   let model = update(empty, { type: 'start', now: 0, items, seen: none, logId: 'log' })
@@ -182,4 +182,20 @@ test('a first meeting pauses at the exercise and opens its learn card; a known e
   model = update(model, { type: 'tick', now: s(80), seen: known })
   expect(view(model.player!, s(80)).step).toMatchObject({ kind: 'exercise', item: 1 })
   expect(model.learning).toBeNull()
+})
+
+test('leaving the page pauses an unfinished workout and forgets one that is over', () => {
+  const plank = { exerciseId: 'plank', reps: null, seconds: 30, restSeconds: 0, met: 4, tempo: { down: 1, hold: 1, up: 1 } }
+  const seen = new Set(['plank'])
+  const begun = update(empty, { type: 'start', now: 0, items: [plank], seen, logId: 'log' })
+
+  const away = update(begun, { type: 'away', now: 15_000, left: false })
+  expect(view(away.player!, 600_000)).toMatchObject({ paused: true, remaining: 20 })
+  expect(away.logId).toBe('log')
+
+  expect(update(begun, { type: 'away', now: 15_000, left: true })).toEqual(empty)
+  const finished = update(begun, { type: 'tick', now: 60_000, seen })
+  expect(finished.player!.finishedAt).toBe(35_000)
+  expect(update(finished, { type: 'away', now: 61_000, left: false })).toEqual(empty)
+  expect(update(empty, { type: 'away', now: 1, left: false })).toEqual(empty)
 })

@@ -7,6 +7,8 @@ export type Action =
   | { type: 'start'; now: number; items: PlayerItem[]; seen: ReadonlySet<string>; logId: string }
   | (PlayerEvent & { seen: ReadonlySet<string> })
   | { type: 'learned'; now: number }
+  /** The page is no longer on screen. `left` when the person chose to end the workout. */
+  | { type: 'away'; now: number; left: boolean }
 
 export const empty: Model = { player: null, now: 0, learning: null, logId: null }
 
@@ -25,6 +27,11 @@ export function update(model: Model, action: Action): Model {
     return openLearnCard(fresh, action.seen, action.now)
   }
   if (!model.player) return model
+  if (action.type === 'away') {
+    // Next.js keeps a page it leaves and may show it again: over means a fresh start, otherwise pause.
+    if (action.left || model.player.finishedAt !== null) return empty
+    return { ...model, player: reduce(model.player, { type: 'pause', now: action.now }), now: action.now }
+  }
   if (action.type === 'learned') {
     return { ...model, player: reduce(model.player, { type: 'resume', now: action.now }), now: action.now, learning: null }
   }

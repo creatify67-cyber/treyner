@@ -171,3 +171,46 @@ test('the player fits a 360 px screen and every button is at least 44 px', async
   await page.clock.runFor(10_000)
   await check('rest')
 })
+
+test('a workout starts fresh again after finishing it and after leaving it', async ({ page }) => {
+  const again = async () => {
+    await page.getByRole('link', { name: 'Start', exact: true }).click()
+    await expect(button(page, 'Start')).toBeEnabled()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+  }
+  await page.goto(`/en/workouts/${slug}`)
+  await again()
+
+  await button(page, 'Start').click()
+  await button(page, 'Start now').click()
+  await button(page, 'Got it').click()
+  await button(page, 'Done').click()
+  await button(page, 'Skip rest').click()
+  await button(page, 'Got it').click()
+  await button(page, 'Done').click()
+  await expect(page.getByRole('heading', { name: 'Well done! Workout finished' })).toBeVisible()
+  await page.goBack()
+  await again()
+
+  await button(page, 'Start').click()
+  await button(page, 'Leave').click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Leave' }).click()
+  await expect(page).toHaveURL(new RegExp(`/workouts/${slug}$`))
+  await again()
+})
+
+test("the phone's back button pauses the workout, and coming back continues it", async ({ page }) => {
+  await page.clock.install()
+  await page.goto(`/en/workouts/${slug}`)
+  await page.getByRole('link', { name: 'Start', exact: true }).click()
+  await expect(button(page, 'Start')).toBeEnabled()
+  await button(page, 'Start').click()
+  await button(page, 'Start now').click()
+  await button(page, 'Got it').click()
+  await page.goBack()
+  await expect(page.getByRole('link', { name: 'Start', exact: true })).toBeVisible()
+  await page.clock.runFor(120_000)
+  await page.getByRole('link', { name: 'Start', exact: true }).click()
+  await expect(button(page, 'Resume')).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(plank.name)
+})

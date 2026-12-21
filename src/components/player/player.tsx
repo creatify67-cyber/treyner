@@ -37,6 +37,7 @@ export function Player({ workout, exercises, owner }: Props) {
   const [leaving, setLeaving] = useState<{ resume: boolean } | null>(null)
   const beeper = useRef<ReturnType<typeof createBeeper> | null>(null)
   const known = useRef<ReadonlySet<string>>(new Set())
+  const left = useRef(false)
 
   const items = useMemo<PlayerItem[]>(
     () =>
@@ -86,6 +87,15 @@ export function Player({ workout, exercises, owner }: Props) {
       document.removeEventListener('visibilitychange', tick)
     }
   }, [playing])
+
+  useEffect(
+    () => () => {
+      dispatch({ type: 'away', now: Date.now(), left: left.current })
+      setLeaving(null)
+      left.current = false
+    },
+    [],
+  )
 
   useEffect(() => (playing ? keepScreenOn() : undefined), [playing])
 
@@ -237,7 +247,10 @@ export function Player({ workout, exercises, owner }: Props) {
                 type="button"
                 variant="outline"
                 className="h-14 flex-1 text-base"
-                onClick={() => router.push(`/workouts/${workout.slug}`)}
+                onClick={() => {
+                  left.current = true
+                  router.push(`/workouts/${workout.slug}`)
+                }}
               >
                 {t('leave')}
               </Button>

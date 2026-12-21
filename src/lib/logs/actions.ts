@@ -6,13 +6,15 @@ import { MAX_LOGS, parseWorkoutLogs } from './parse'
 
 /**
  * Saves finished workouts for the signed-in person. Returns the ids now in the account, including
- * ones that were there already, or null when nobody is signed in.
+ * ones that were there already, or null when `owner` is not the one signed in: a page can stay open
+ * while another tab signs out or changes accounts.
  */
-export async function uploadLogs(input: unknown): Promise<{ stored: string[] } | null> {
+export async function uploadLogs(input: unknown, owner: unknown): Promise<{ stored: string[] } | null> {
   if (!Array.isArray(input) || input.length > MAX_LOGS) return { stored: [] }
   // One odd log must not hold back the others.
   const logs = input.flatMap((item) => parseWorkoutLogs([item]) ?? [])
-  if (!(await getCurrentUser())) return null
+  const user = await getCurrentUser()
+  if (!user || user.id !== owner) return null
   if (logs.length === 0) return { stored: [] }
 
   const supabase = await createServerSupabase()

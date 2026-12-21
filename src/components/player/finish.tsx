@@ -47,7 +47,7 @@ function useSaved({ workout, player, logId, owner }: Omit<Props, 'exercises'>): 
         await saveLocal({ ...log, owner, synced: false })
       } catch {
         // No storage on this phone: send it straight to the account, if there is one.
-        const sent = owner === GUEST ? null : await uploadLogs([log]).catch(() => null)
+        const sent = owner === GUEST ? null : await uploadLogs([log], owner).catch(() => null)
         report(sent?.stored.includes(log.id) ? 'synced' : 'failed')
         return
       }

@@ -23,12 +23,16 @@ async function upload(userId: string): Promise<number> {
   if (waiting.length === 0) return 0
   // Guest logs become this account's before anything is sent, so they can never end up in another one.
   const guests = waiting.filter((log) => log.owner === GUEST).map((log) => log.id)
-  if (guests.length > 0) await changeOwner(guests, userId)
+  // The empty upload asks whether this account is still the one signed in.
+  if (guests.length > 0) {
+    if (!(await uploadLogs([], userId))) return 0
+    await changeOwner(guests, userId)
+  }
 
   let sent = 0
   try {
     for (let start = 0; start < waiting.length; start += BATCH) {
-      const result = await uploadLogs(waiting.slice(start, start + BATCH).map(toWorkoutLog))
+      const result = await uploadLogs(waiting.slice(start, start + BATCH).map(toWorkoutLog), userId)
       if (!result) break
       await Promise.all(result.stored.map(markSynced))
       sent += result.stored.length

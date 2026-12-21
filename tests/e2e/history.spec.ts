@@ -107,3 +107,22 @@ test("a guest's workout moves into the account that signs in, once, and never in
   await expect(entry(page)).toHaveCount(1)
   expect(await saved(second)).toBe(1)
 })
+
+test("a page left open by one account never saves into the account signed in from another tab", async ({ page, context }) => {
+  await page.clock.install()
+  await signIn(page, first, `/en/workouts/${slug}/play`)
+  const [mine, theirs] = [await saved(first), await saved(second)]
+  await finish(page, async () => {
+    await context.clearCookies()
+    const other = await context.newPage()
+    await signIn(other, second, '/en/history')
+    await expect(other.getByRole('heading', { name: 'History' })).toBeVisible()
+    await other.close()
+  })
+  await expect(status(page)).toContainText('Saved on this phone.')
+
+  await context.clearCookies()
+  await signIn(page, first, '/en/history')
+  await expect.poll(() => saved(first)).toBe((mine ?? 0) + 1)
+  expect(await saved(second)).toBe(theirs)
+})
