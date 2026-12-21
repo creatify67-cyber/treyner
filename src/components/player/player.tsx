@@ -8,6 +8,9 @@ import { LearnCard } from '@/components/learn-card'
 import { Button } from '@/components/ui/button'
 import { Link, useRouter } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { mergeBody, newestWeight } from '@/lib/body/rules'
+import { bodyOf } from '@/lib/body/store'
+import type { BodyEntry } from '@/lib/body/types'
 import { pickText } from '@/lib/content/filters'
 import type { PublicExercise, PublicWorkoutItem } from '@/lib/content/types'
 import { artUrl } from '@/lib/exercises/art'
@@ -23,17 +26,24 @@ import { Sheet } from './sheet'
 import { ExerciseStep, WaitStep } from './steps'
 
 export type PlayerWorkout = { id: string; slug: string; title: string; items: PublicWorkoutItem[] }
-type Props = { workout: PlayerWorkout; exercises: PublicExercise[]; owner: string }
+type Props = {
+  workout: PlayerWorkout
+  exercises: PublicExercise[]
+  owner: string
+  /** The account's newest weight; this phone may have a newer one. */
+  weighIn: BodyEntry | null
+}
 
 const TICK_MS = 250
 
-export function Player({ workout, exercises, owner }: Props) {
+export function Player({ workout, exercises, owner, weighIn }: Props) {
   const t = useTranslations('Player')
   const locale = useLocale() as Locale
   const router = useRouter()
   const [sound, setSound] = useSound()
   const [model, dispatch] = useReducer(update, empty)
   const [seen, setSeen] = useState<Set<string> | null>(null)
+  const [weightKg, setWeightKg] = useState<number | null>(null)
   const [leaving, setLeaving] = useState<{ resume: boolean } | null>(null)
   const beeper = useRef<ReturnType<typeof createBeeper> | null>(null)
   const known = useRef<ReadonlySet<string>>(new Set())
@@ -54,13 +64,16 @@ export function Player({ workout, exercises, owner }: Props) {
 
   useEffect(() => {
     let live = true
-    void seenExercises().then((found) => {
-      if (live) setSeen(found)
+    // Both are read before the start button works, so the finish screen never waits for them.
+    void Promise.all([seenExercises(), bodyOf(owner).catch(() => [])]).then(([found, phone]) => {
+      if (!live) return
+      setWeightKg(newestWeight(mergeBody(weighIn ? [weighIn] : [], phone))?.weightKg ?? null)
+      setSeen(found)
     })
     return () => {
       live = false
     }
-  }, [])
+  }, [owner, weighIn])
   useEffect(() => {
     known.current = seen ?? new Set()
   })
@@ -164,7 +177,7 @@ export function Player({ workout, exercises, owner }: Props) {
   }
 
   if (current.finished) {
-    return <Finish workout={workout} exercises={exercises} player={player} logId={model.logId} owner={owner} />
+    return <Finish workout={workout} exercises={exercises} player={player} logId={model.logId} owner={owner} weightKg={weightKg} />
   }
 
   const learning = model.learning === null ? null : exercises[model.learning]

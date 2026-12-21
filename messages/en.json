@@ -322,7 +322,7 @@
     "exercisesDone": "Exercises done",
     "doneOf": "{done} / {total}",
     "trained": "Muscles you worked today",
-    "weightNote": "Calories are estimated for a 70 kg body.",
+    "weightNote": "Calories are estimated for a body of {weight} kg.",
     "backToWorkouts": "Back to workouts",
     "about": "{count} exercises · about {minutes} min",
     "loading": "Loading…",
@@ -332,7 +332,8 @@
     "savedGuest": "Saved on this phone. Create an account and your results move into it.",
     "saveFailed": "This workout could not be saved. Browser storage may be turned off.",
     "seeHistory": "See your history",
-    "signUp": "Create an account"
+    "signUp": "Create an account",
+    "addWeight": "Enter your weight"
   },
   "History": {
     "title": "History",

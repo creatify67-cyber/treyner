@@ -12,11 +12,12 @@ import { buildLog } from '@/lib/logs/build'
 import { logsOf, saveLocal } from '@/lib/logs/store'
 import { SYNCED_EVENT, syncNow } from '@/lib/logs/sync'
 import { GUEST } from '@/lib/logs/types'
+import { DEFAULT_WEIGHT_KG } from '@/lib/player/kcal'
 import { summary, type PlayerState } from '@/lib/player/machine'
 import { formatClock } from './format'
 import type { PlayerWorkout } from './player'
 
-type Props = { workout: PlayerWorkout; exercises: PublicExercise[]; player: PlayerState; logId: string; owner: string }
+type Props = { workout: PlayerWorkout; exercises: PublicExercise[]; player: PlayerState; logId: string; owner: string; weightKg: number | null }
 
 const union = (lists: Muscle[][]) => [...new Set(lists.flat())]
 
@@ -30,9 +31,9 @@ const messages = {
 } as const
 
 /** Saves the workout on the phone first, then sends it to the account when there is one. */
-function useSaved({ workout, exercises, player, logId, owner }: Props): Saved {
+function useSaved({ workout, exercises, player, logId, owner, weightKg }: Props): Saved {
   const [saved, setSaved] = useState<Saved>('saving')
-  const log = useMemo(() => buildLog({ workout, player, logId }), [workout, player, logId])
+  const log = useMemo(() => buildLog({ workout, player, logId, weightKg: weightKg ?? undefined }), [workout, player, logId, weightKg])
 
   useEffect(() => {
     let live = true
@@ -77,11 +78,11 @@ function useSaved({ workout, exercises, player, logId, owner }: Props): Saved {
 }
 
 export function Finish(props: Props) {
-  const { exercises, player } = props
+  const { exercises, player, weightKg } = props
   const saved = useSaved(props)
   const t = useTranslations('Player')
   const format = useFormat()
-  const result = summary(player)
+  const result = summary(player, weightKg ?? undefined)
   const done = result.exercises.filter((exercise) => !exercise.skipped)
   const trained = done.map((exercise) => exercises[exercise.position])
 
@@ -97,7 +98,14 @@ export function Finish(props: Props) {
         />
         <Stat label={t('exercisesDone')} testId="exercises-done" value={t('doneOf', { done: done.length, total: exercises.length })} />
       </dl>
-      <p className="text-sm text-muted-foreground">{t('weightNote')}</p>
+      <p className="text-sm text-muted-foreground">
+        {t('weightNote', { weight: format.number(weightKg ?? DEFAULT_WEIGHT_KG) })}{' '}
+        {weightKg === null && (
+          <Link href="/progress/body" className="text-primary underline underline-offset-4">
+            {t('addWeight')}
+          </Link>
+        )}
+      </p>
       <section className="flex flex-col gap-2">
         <h2 className="text-xl font-semibold">{t('trained')}</h2>
         <MuscleMap

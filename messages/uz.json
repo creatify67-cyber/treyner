@@ -322,7 +322,7 @@
     "exercisesDone": "Bajarilgan mashqlar",
     "doneOf": "{done} / {total}",
     "trained": "Bugun ishlagan mushaklar",
-    "weightNote": "Kaloriya 70 kg vazn uchun hisoblangan.",
+    "weightNote": "Kaloriya {weight} kg vazn uchun hisoblangan.",
     "backToWorkouts": "Mashgʻulotlarga qaytish",
     "about": "{count} ta mashq · taxminan {minutes} daqiqa",
     "loading": "Yuklanmoqda…",
@@ -332,7 +332,8 @@
     "savedGuest": "Telefonda saqlandi. Hisob ochsangiz, natijalaringiz unga koʻchadi.",
     "saveFailed": "Bu mashgʻulotni saqlab boʻlmadi. Brauzer xotirasi yopiq boʻlishi mumkin.",
     "seeHistory": "Tarixni koʻrish",
-    "signUp": "Hisob ochish"
+    "signUp": "Hisob ochish",
+    "addWeight": "Vazningizni kiriting"
   },
   "History": {
     "title": "Tarix",
@@ -401,7 +402,7 @@
     "year": "1 yil",
     "all": "Hammasi",
     "chart": "{name} oʻzgarishi. Yozuvlar orasida strelka tugmalari bilan yuring.",
-    "change": "{day} kunidan beri {change}",
+    "change": "{day} sanasidan beri {change}",
     "guest": "Bu yozuvlar faqat shu telefonda. Hisob ochsangiz, ular unga koʻchadi.",
     "intro": "Vazningizni vaqti-vaqti bilan yozib boring va oʻzgarishini koʻring.",
     "showAll": "Hammasini koʻrsatish ({count})",
