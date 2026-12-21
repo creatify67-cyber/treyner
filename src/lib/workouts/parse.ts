@@ -17,11 +17,11 @@ import {
 // Server Actions can be called by anyone with any data, so nothing is taken on trust.
 
 type Fields = Record<string, unknown>
-const isRecord = (value: unknown): value is Fields =>
+export const isRecord = (value: unknown): value is Fields =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 const isWhole = (value: unknown, min: number, max: number): value is number =>
   typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max
-const isLevel = (value: unknown): value is Level =>
+export const isLevel = (value: unknown): value is Level =>
   value === 'beginner' || value === 'intermediate' || value === 'advanced'
 const isGoal = (value: unknown): value is Goal => goals.includes(value as Goal)
 const isBodyArea = (value: unknown): value is BodyArea => bodyAreas.includes(value as BodyArea)

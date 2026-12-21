@@ -198,3 +198,8 @@ export async function addLogs(user: TestUser, logs: Log[], exercises: { logId: s
   )
   if (done.error) throw done.error
 }
+
+/** Removes only the plan this run made. Run it before removing the plan's workouts. */
+export async function removePlan(slug?: string) {
+  if (slug) await service().from('plans').delete().eq('slug', slug)
+}

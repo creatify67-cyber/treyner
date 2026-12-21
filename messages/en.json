@@ -153,14 +153,29 @@
     "workoutDetails": "Details",
     "countByShort": "Count by",
     "howManyShort": "How many",
-    "restShort": "Rest (s)"
+    "restShort": "Rest (s)",
+    "plans": "Plans and challenges",
+    "newPlan": "New plan or challenge",
+    "planCount": "{count, plural, =0 {No plans yet} one {# plan} other {# plans}}",
+    "kind": "Kind",
+    "days": "Days",
+    "length": "Number of days",
+    "dayNumber": "Day {n}",
+    "restDay": "Rest",
+    "copyWeek": "Copy days 1–7 to the rest",
+    "daySummary": "{workouts, plural, one {# workout} other {# workouts}}, {rest, plural, one {# rest day} other {# rest days}}",
+    "draftWorkout": "{title} (Draft)",
+    "featured": "Featured",
+    "featuredHint": "Shown on Home to people without a challenge.",
+    "planPublishHelp": "Publishing needs at least one workout, every workout published, and reviewed text in all three languages.",
+    "planUnpublishWarning": "This plan is published. Saving a draft takes it offline. People already in it go on."
   },
   "SaveProblem": {
     "conflict": "Someone saved this after you opened it. Copy your text, then reload the page.",
     "incomplete": "Something is still missing for publishing or review.",
     "forbidden": "You are not allowed to do this. Try signing in again.",
     "invalid": "Not saved. Check the fields and try again.",
-    "taken": "Another workout already uses this address."
+    "taken": "This address is already in use."
   },
   "Muscle": {
     "neck": "Neck",
@@ -407,5 +422,9 @@
     "intro": "Record your weight now and then to see how it changes.",
     "showAll": "Show all ({count})",
     "emptyPeriod": "No entries in this period."
+  },
+  "PlanKind": {
+    "plan": "Plan",
+    "challenge": "Challenge"
   }
 }

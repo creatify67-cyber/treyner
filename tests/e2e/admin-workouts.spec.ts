@@ -114,5 +114,5 @@ test('two workouts cannot share an address', async ({ page }) => {
   await page.getByLabel('Goal').selectOption('stay-fit')
   await page.getByLabel('Body area').selectOption('core')
   await page.getByRole('button', { name: 'Create' }).click()
-  await expect(page.getByRole('main').getByRole('alert')).toHaveText('Another workout already uses this address.')
+  await expect(page.getByRole('main').getByRole('alert')).toHaveText('This address is already in use.')
 })

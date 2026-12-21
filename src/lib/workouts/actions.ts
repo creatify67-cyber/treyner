@@ -1,35 +1,16 @@
 'use server'
 
-import { refresh } from 'next/cache'
 import { hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
-import { getCurrentUser } from '@/lib/auth/current-user'
 import { isId } from '@/lib/exercises/parse'
 import { saveProblem } from '@/lib/exercises/save-problem'
 import { searchKey } from '@/lib/exercises/search'
+import { finish, isStaff, no } from '@/lib/exercises/staff-save'
 import type { SaveProblem, SaveResult } from '@/lib/exercises/types'
 import { createServerSupabase } from '@/lib/supabase/server'
 import { parseNewWorkout, parseWorkout, parseWorkoutItems, parseWorkoutText } from './parse'
 import { exerciseColumns, toChoice } from './queries'
 import type { ExerciseChoice } from './types'
-
-const no = (reason: SaveProblem): { ok: false; reason: SaveProblem } => ({ ok: false, reason })
-
-async function isStaff() {
-  const user = await getCurrentUser()
-  return user?.role === 'editor' || user?.role === 'admin'
-}
-
-function finish(
-  data: { updated_at: string } | null,
-  error: { code?: string; message: string } | null,
-): SaveResult {
-  if (error) return no(saveProblem(error))
-  // No row matched: someone saved a newer version first.
-  if (!data) return no('conflict')
-  refresh()
-  return { ok: true, updatedAt: data.updated_at }
-}
 
 export async function createWorkout(input: unknown): Promise<{ ok: true; id: string } | { ok: false; reason: SaveProblem }> {
   const workout = parseNewWorkout(input)
