@@ -26,9 +26,15 @@ const toRow = (item: WorkoutItem): Row => ({
 })
 const numberOr = (value: string, fallback: number) => (value.trim() === '' ? fallback : Number(value))
 
-type Props = { workoutId: string; items: WorkoutItem[]; version: SharedVersion }
+type Props = {
+  workoutId: string
+  items: WorkoutItem[]
+  version: SharedVersion
+  /** Seconds of rest a new row starts with. */
+  defaultRest: number
+}
 
-export function WorkoutItemsForm({ workoutId, items, version }: Props) {
+export function WorkoutItemsForm({ workoutId, items, version, defaultRest }: Props) {
   const t = useTranslations('Admin')
   const locale = useLocale()
   const { save, edited, ...progress } = useSave(null, version)
@@ -61,7 +67,7 @@ export function WorkoutItemsForm({ workoutId, items, version }: Props) {
     change(next)
   }
   const add = (exercise: ExerciseChoice) =>
-    change([...rows, { key: crypto.randomUUID(), exercise, countBy: 'seconds', amount: '30', rest: '30' }])
+    change([...rows, { key: crypto.randomUUID(), exercise, countBy: 'seconds', amount: '30', rest: String(defaultRest) }])
 
   const seconds = workoutDuration(
     rows.map((row) => ({

@@ -13,6 +13,11 @@ export default defineConfig({
     actionTimeout: 5_000,
     trace: 'retain-on-failure',
   },
+  projects: [
+    { name: 'app', testIgnore: 'shared/**' },
+    // These change what every page shows, so they wait for the rest. Alone: --project=shared --no-deps
+    { name: 'shared', testMatch: 'shared/**', dependencies: ['app'] },
+  ],
   webServer: {
     command: `npm run build && npm run start -- -p ${port}`,
     port,

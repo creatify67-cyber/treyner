@@ -11,6 +11,7 @@ import { getPublicPlan, listPublicWorkouts } from '@/lib/content/queries'
 import { GUEST } from '@/lib/logs/types'
 import { listUserPlans } from '@/lib/plans/user-queries'
 import { toPlanWorkout } from '@/lib/plans/workout-info'
+import { getSettings } from '@/lib/settings/queries'
 
 export default function PlanPage({ params }: PageProps<'/[locale]/plans/[slug]'>) {
   return (
@@ -29,8 +30,14 @@ async function Plan({ params }: Pick<PageProps<'/[locale]/plans/[slug]'>, 'param
     getTranslations('Plans'),
     getTranslations('Level'),
   ])
-  const [plan, workouts, user] = await Promise.all([getPublicPlan(decodeURIComponent(slug)), listPublicWorkouts(), getCurrentUser()])
-  if (!plan) notFound()
+  const [plan, workouts, user, { flags }] = await Promise.all([
+    getPublicPlan(decodeURIComponent(slug)),
+    listPublicWorkouts(),
+    getCurrentUser(),
+    getSettings(),
+  ])
+  // People already in a challenge go on with it under My plan.
+  if (!plan || (plan.kind === 'challenge' && !flags.challenges)) notFound()
   const text = pickText(plan.texts, locale)
   const owner = user?.id ?? GUEST
   const used = new Set(plan.days)

@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { pickText } from '@/lib/content/filters'
 import { listPublicPlans } from '@/lib/content/queries'
+import { getSettings } from '@/lib/settings/queries'
 
 export default function PlansPage() {
   const t = useTranslations('Plans')
@@ -22,12 +23,14 @@ export default function PlansPage() {
 }
 
 async function Plans() {
-  const [plans, locale, t, levels] = await Promise.all([
+  const [published, { flags }, locale, t, levels] = await Promise.all([
     listPublicPlans(),
+    getSettings(),
     getLocale() as Promise<Locale>,
     getTranslations('Plans'),
     getTranslations('Level'),
   ])
+  const plans = flags.challenges ? published : published.filter((plan) => plan.kind !== 'challenge')
   if (plans.length === 0) return <p>{t('none')}</p>
   return (['challenge', 'plan'] as const).map((kind) => {
     const list = plans.filter((plan) => plan.kind === kind)

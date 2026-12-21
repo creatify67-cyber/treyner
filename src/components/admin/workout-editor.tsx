@@ -14,9 +14,9 @@ import { TitleTextForm } from './title-text-form'
 import { WorkoutDetailsForm } from './workout-details-form'
 import { WorkoutItemsForm } from './workout-items-form'
 
-type Props = { workout: Workout; title: string }
+type Props = { workout: Workout; title: string; defaultRest: number }
 
-export function WorkoutEditor({ workout, title }: Props) {
+export function WorkoutEditor({ workout, title, defaultRest }: Props) {
   const t = useTranslations('Admin')
   const languages = useTranslations('LanguageName')
   // Details and exercises both save the workout row, so they share its version.
@@ -54,7 +54,7 @@ export function WorkoutEditor({ workout, title }: Props) {
           {
             id: 'exercises',
             label: t('exercises'),
-            panel: <WorkoutItemsForm workoutId={workout.id} items={workout.items} version={version} />,
+            panel: <WorkoutItemsForm workoutId={workout.id} items={workout.items} version={version} defaultRest={defaultRest} />,
           },
           ...routing.locales.map((language) => ({
             id: language,

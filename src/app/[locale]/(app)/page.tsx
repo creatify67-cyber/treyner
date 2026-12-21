@@ -11,6 +11,7 @@ import { listDayLogs } from '@/lib/logs/queries'
 import { GUEST } from '@/lib/logs/types'
 import { listUserPlans } from '@/lib/plans/user-queries'
 import { toPlanWorkout } from '@/lib/plans/workout-info'
+import { getSettings } from '@/lib/settings/queries'
 import { supabaseConfig } from '@/lib/supabase/config'
 
 export default function HomePage() {
@@ -44,13 +45,14 @@ async function SignInLink() {
 
 async function Today() {
   const [locale, user] = await Promise.all([getLocale() as Promise<Locale>, supabaseConfig() ? getCurrentUser() : null])
-  const [workouts, publicPlans, logs, plans] = await Promise.all([
+  const [workouts, publicPlans, { flags }, logs, plans] = await Promise.all([
     listPublicWorkouts(),
     listPublicPlans(),
+    getSettings(),
     user ? listDayLogs() : [],
     user ? listUserPlans() : [],
   ])
-  const featured = publicPlans.find((plan) => plan.kind === 'challenge' && plan.featured)
+  const featured = flags.challenges ? publicPlans.find((plan) => plan.kind === 'challenge' && plan.featured) : undefined
   return (
     <HomeView
       key={user?.id ?? GUEST}
