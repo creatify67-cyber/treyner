@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 import { routing } from '@/i18n/routing'
+import { fetchSettings } from '@/lib/settings/fetch'
 import { parseGeneral, parseTexts, readSettings } from '@/lib/settings/parse'
 import { appTexts, withTexts } from '@/lib/settings/texts'
 import { defaultSettings } from '@/lib/settings/types'
@@ -60,5 +61,35 @@ describe('what admins send', () => {
     expect(parseTexts({ de: { 'Home.promo': 'x' } })).toBeNull()
     expect(parseTexts({ en: { 'Home.dayOf': 'x' } })).toBeNull()
     expect(parseTexts(null)).toBeNull()
+  })
+})
+
+describe('fetchSettings', () => {
+  const config = { url: 'https://db.test', key: 'k' }
+  const row = { default_rest_seconds: 45, flags: {}, texts: {} }
+  const ok = () => new Response(JSON.stringify([row]), { status: 200, headers: { 'content-type': 'application/json' } })
+
+  test('reads the row', async () => {
+    expect((await fetchSettings(config, async () => ok())).defaultRestSeconds).toBe(45)
+  })
+  test('tries again after a dropped connection', async () => {
+    let calls = 0
+    const flaky = async () => {
+      calls += 1
+      if (calls === 1) throw new TypeError('fetch failed')
+      return ok()
+    }
+    expect((await fetchSettings(config, flaky)).defaultRestSeconds).toBe(45)
+  })
+  test('a database that never answers cannot hold a page up: the built-in settings come instead', async () => {
+    const silent: typeof fetch = (_, init) =>
+      new Promise((_resolve, reject) => init?.signal?.addEventListener('abort', () => reject(init.signal!.reason)))
+    const started = Date.now()
+    expect(await fetchSettings(config, silent, 30)).toEqual(defaultSettings)
+    expect(Date.now() - started).toBeLessThan(1000)
+  }, 2000)
+  test('errors give the built-in settings', async () => {
+    expect(await fetchSettings(config, async () => new Response('{}', { status: 503 }))).toEqual(defaultSettings)
+    expect(await fetchSettings(null)).toEqual(defaultSettings)
   })
 })

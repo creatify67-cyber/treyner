@@ -50,17 +50,18 @@ export async function removeUser(user?: TestUser) {
 
 export async function signIn(page: Page, user: TestUser, next = '/admin') {
   await page.goto(`/en/sign-in?next=${encodeURIComponent(next)}`)
-  const answer = page.getByTestId('form-message')
+  const button = page.getByRole('button', { name: 'Sign in' })
   await page.getByLabel('Email').fill(user.email)
   for (let attempt = 1; attempt <= 10; attempt += 1) {
     await page.getByLabel('Password').fill(user.password)
-    await page.getByRole('button', { name: 'Sign in' }).click()
-    await Promise.race([
-      page.waitForURL((url) => !url.pathname.endsWith('/sign-in'), { timeout: 15_000 }),
-      answer.waitFor({ timeout: 15_000 }),
-    ]).catch(() => {})
-    if (!(await answer.filter({ hasText: 'Too many attempts' }).isVisible())) return
-    await myTurn(page.waitForTimeout.bind(page))
+    // The answer to this click, not a message left from the one before.
+    const answer = page.waitForResponse((response) => response.request().method() === 'POST' && response.url().includes('/sign-in'))
+    await button.click()
+    await answer
+    // The form goes away, or can be used again.
+    await Promise.race([page.waitForURL((url) => !url.pathname.endsWith('/sign-in')), button.waitFor()])
+    if (!(await page.getByTestId('form-message').filter({ hasText: 'Too many attempts' }).isVisible())) return
+    await myTurn((ms) => page.waitForTimeout(ms))
   }
 }
 
