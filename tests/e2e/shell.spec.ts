@@ -29,6 +29,20 @@ test('dark mode survives reload', async ({ page }) => {
   await expect(page.getByTestId('theme-toggle')).toHaveValue('dark')
 })
 
+test('a new language loads the page afresh, so an iPhone installs the app in that language', async ({ page }) => {
+  // Safari keeps the manifest a page came with, whatever the page names later.
+  await page.goto('/ru/profile')
+  await page.evaluate(() => Object.assign(window, { before: true }))
+  await page.getByTestId('language-switcher').selectOption('uz')
+  await expect(page).toHaveURL(/:\d+\/profile$/)
+  await expect(html(page)).toHaveAttribute('lang', 'uz')
+  expect(await page.evaluate(() => 'before' in window)).toBe(false)
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/uz/manifest.webmanifest')
+  // The choice stays for the next visit too.
+  await page.goto('/')
+  await expect(html(page)).toHaveAttribute('lang', 'uz')
+})
+
 test("the phone's own controls follow a theme chosen here", async ({ page }) => {
   // Otherwise the arrows of a choice are black on dark blue.
   const controls = () => html(page).evaluate((root) => getComputedStyle(root).colorScheme)
