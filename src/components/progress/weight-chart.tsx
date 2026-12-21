@@ -75,8 +75,11 @@ function Plot({ name, points, today, chosen, onChoose, unit }: PlotProps) {
   const format = useFormat()
   const first = points[0]
   const index = points.findIndex((point) => point.day === chosen)
-  const shown = points[index] ?? points[points.length - 1]
-  const scale = chartScale(points, first.day, today)
+  const last = points[points.length - 1]
+  const shown = points[index] ?? last
+  // After a flight west the newest entry can be dated tomorrow.
+  const end = last.day > today ? last.day : today
+  const scale = chartScale(points, first.day, end)
   // The browser's data for our languages differs on the minus sign, so it is ours.
   const change = Math.round((shown.value - first.value) * 100) / 100
   const signed = `${change > 0 ? '+' : change < 0 ? '−' : ''}${unit(Math.abs(change))}`
@@ -151,7 +154,7 @@ function Plot({ name, points, today, chosen, onChoose, unit }: PlotProps) {
         </div>
         <p aria-hidden className="flex justify-between pt-3 text-xs text-muted-foreground">
           <span>{format.day(first.day, 'long')}</span>
-          {first.day !== today && <span>{format.day(today, 'long')}</span>}
+          {first.day !== end && <span>{format.day(end, 'long')}</span>}
         </p>
       </div>
     </div>

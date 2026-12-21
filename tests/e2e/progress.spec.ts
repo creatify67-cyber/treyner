@@ -187,3 +187,20 @@ test('fits a 360 px phone, and the navigation leads here and on to history', asy
   await expect(page.getByRole('heading', { name: 'History' })).toBeVisible()
   await expect(nav.getByRole('link', { name: 'Progress' })).toHaveAttribute('aria-current', 'page')
 })
+
+test('every workout counts, also past the thousand rows the database gives at a time', async ({ page }) => {
+  const veteran = await makeUser('user')
+  try {
+    await addLogs(
+      veteran,
+      Array.from({ length: 1050 }, (_, index) => ({ id: crypto.randomUUID(), localDate: addDays(today, -index), durationSeconds: 60, kcal: 1 })),
+    )
+    // Without paging the database really does stop at a thousand.
+    expect((await service().from('workout_logs').select('id').eq('user_id', veteran.id)).data).toHaveLength(1000)
+    await signIn(page, veteran, '/en/progress')
+    await expect(value(page, 'workouts')).toHaveText('1,050')
+    await expect(value(page, 'longest-streak')).toHaveText('Longest: 1,050 days')
+  } finally {
+    await removeUser(veteran)
+  }
+})

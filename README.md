@@ -54,6 +54,8 @@ The admin pages are at `/admin`. Editors and admins can open them; everyone else
 | `/workouts`, `/workouts/<name>` | The workout library with search and filters, and one workout |
 | `/workouts/<name>/play` | The player: countdown, movement, captions, rest, beeps, finish screen |
 | `/exercises`, `/exercises/<name>` | The exercise library, the muscle map, and how to do one exercise |
+| `/progress` | Streak, totals, a year of activity, the muscles trained in the last 7 days, and the newest weight |
+| `/progress/body` | Weight and measurements: chart, form and list |
 | `/history` | Finished workouts |
 | `/admin/workouts` | The workout builder |
 
@@ -72,6 +74,16 @@ Changing a reviewed text makes it a draft again. An exercise that goes back to d
 ## Finished workouts
 
 The phone saves a finished workout first, in the browser's own storage (IndexedDB, database `treyner`), and then sends it to the account. Without a connection it waits and is sent when the phone is online again. Guests' workouts stay on the phone and move into the first account that signs in there. Other accounts on the same phone never see them.
+
+## Progress
+
+- A streak is consecutive days with a workout. A day that is not over does not break it.
+- Days are the phone's own days, so a workout at 23:50 counts for that day wherever the server is.
+- Weight and measurements are saved like workouts: on the phone first, then in the account. There is one entry a day, and the newest edit wins. Only the person can read them; editors and admins cannot.
+- Calories use the newest weight, or 70 kg until there is one.
+- `tests/progress-dataset.ts` holds 14 workouts with answers worked out by hand. The unit tests and the browser tests both check against it.
+
+Show dates, numbers and lists with `useFormat` from `src/i18n/format.ts`, not with `Intl`: Chrome has no Uzbek data.
 
 ## Checks
 

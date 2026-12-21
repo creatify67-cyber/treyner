@@ -180,3 +180,15 @@ test('Progress shows the newest weight; the page fits a 360 px phone with button
   await page.getByLabel('Period').selectOption('months3')
   await expect(page.getByTestId('chart-change')).toContainText('−0.7 kg')
 })
+
+test('an entry dated tomorrow, after flying west, stays inside the chart', async ({ page }) => {
+  const user = await newUser()
+  const added = await service().from('body_metrics').insert(
+    [-2, 0].map((offset) => ({ user_id: user.id, date: addDays(today, offset), weight_kg: 70, edited_at: new Date().toISOString() })),
+  )
+  if (added.error) throw added.error
+  await page.clock.setFixedTime(new Date(`${addDays(today, -1)}T10:00:00`))
+  await signIn(page, user, '/en/progress/body')
+  await expect(page.getByTestId('chart-value')).toHaveText('70 kg')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+})
