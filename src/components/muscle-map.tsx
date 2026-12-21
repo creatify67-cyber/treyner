@@ -1,8 +1,9 @@
 'use client'
 
 import { BodyChart, filterMuscles, ViewSide, type BodyState } from 'body-muscles'
-import { useFormatter, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef } from 'react'
+import { useFormat } from '@/i18n/format'
 import type { Muscle } from '@/lib/import/types'
 import { bodyState, MAIN, muscleForRegion } from '@/lib/muscle-map'
 import { cn } from '@/lib/utils'
@@ -25,7 +26,7 @@ type Props = {
 export function MuscleMap({ main, helpers = [], pulse = false, chosen = null, onSelect, caption = 'visible', className }: Props) {
   const t = useTranslations('MuscleMap')
   const names = useTranslations('Muscle')
-  const format = useFormatter()
+  const format = useFormat()
   const helpersOnly = helpers.filter((muscle) => !main.includes(muscle))
   const state = useMemo(() => bodyState(main, helpers, chosen), [main, helpers, chosen])
 

@@ -1,8 +1,9 @@
 'use client'
 
-import { useFormatter, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { MuscleMap } from '@/components/muscle-map'
+import { useFormat } from '@/i18n/format'
 import { Link } from '@/i18n/navigation'
 import type { PublicExercise } from '@/lib/content/types'
 import type { Muscle } from '@/lib/import/types'
@@ -79,7 +80,7 @@ export function Finish(props: Props) {
   const { exercises, player } = props
   const saved = useSaved(props)
   const t = useTranslations('Player')
-  const format = useFormatter()
+  const format = useFormat()
   const result = summary(player)
   const done = result.exercises.filter((exercise) => !exercise.skipped)
   const trained = done.map((exercise) => exercises[exercise.position])
