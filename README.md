@@ -84,6 +84,7 @@ If a phone is lost:
 | `/progress` | Streak, totals, a year of activity, the muscles trained in the last 7 days, and the newest weight |
 | `/progress/body` | Weight and measurements: chart, form and list |
 | `/history` | Finished workouts |
+| `/offline` | Shown in place of a page that cannot load: the workouts kept on this phone |
 | `/security`, `/sign-in/code` | Authenticators of staff, and the page that asks for a code |
 | `/admin` | Dashboard: accounts, daily active people, workouts, retention, top workouts |
 | `/admin/exercises`, `/admin/translations` | Exercises, and what is not translated yet |
@@ -113,6 +114,24 @@ Changing a reviewed text makes it a draft again. An exercise that goes back to d
 ## Finished workouts
 
 The phone saves a finished workout first, in the browser's own storage (IndexedDB, database `treyner`), and then sends it to the account. Without a connection it waits and is sent when the phone is online again. Guests' workouts stay on the phone and move into the first account that signs in there. Other accounts on the same phone never see them.
+
+## Without a connection
+
+`public/sw.js` is a small service worker, written by hand. It runs in production builds only, not with `npm run dev`.
+
+- Workouts, plans, exercises, mini-lessons and the player open again once they were opened with a connection. Opening a workout also keeps its player and pictures. Every other page shows `/offline`.
+- The network comes first. A kept page shows only when the network fails, answers with a server error, or is silent for 5 seconds.
+- Admin pages, sign-in and pages about a person (Home, Progress, History, My plan, Profile) are never kept.
+- Kept pages belong to one account. `src/proxy.ts` names the account in the `x-treyner-account` header; a page of another account, signing in and signing out all empty the list first.
+- Each build registers `/sw.js?v=<build>`, so a release replaces the old worker, takes the kept pages again and deletes files they no longer use.
+- To switch it off for everybody, publish a `public/sw.js` that calls `self.registration.unregister()` and deletes the caches whose names start with `treyner-`.
+
+## On the home screen
+
+- The manifest is `src/app/[locale]/manifest.webmanifest/route.ts`, one for each language with the same `id`.
+- Home offers to install the app only after a first finished workout, and never again once somebody closes the card. Profile always has the button or the steps, also for iPhone.
+- `node scripts/make-icons.ts` draws the icons again after a change to the drawing in that file.
+- On an iPhone the installed app has its own storage, apart from Safari: people sign in once more, and workouts done without an account stay in Safari.
 
 ## Plans
 
@@ -161,7 +180,7 @@ Show dates, numbers and lists with `useFormat` from `src/i18n/format.ts`, not wi
 | `npm run lint` | Code style |
 | `npm run typecheck` | Types (after a build or `npx next typegen`) |
 | `npm test` | Unit tests |
-| `npm run test:e2e` | Builds the app and tests it in a browser; run `npx playwright install chromium --only-shell` once first. Tests that need accounts are skipped without the Supabase keys. With them, they add their own test accounts and exercises to that project and remove them again. Tests in `tests/e2e/shared` change settings the whole app uses, so they run last; alone: `npx playwright test --project=shared --no-deps` |
+| `npm run test:e2e` | Builds the app and tests it in a browser; run `npx playwright install chromium --only-shell` once first. Tests that need accounts are skipped without the Supabase keys. With them, they add their own test accounts and exercises to that project and remove them again. Tests in `tests/e2e/shared` change settings the whole app uses, so they run last; alone: `npx playwright test --project=shared --no-deps`. The service worker is off in all tests except `offline.spec.ts` and `install.spec.ts`. `accessibility.spec.ts` checks every page with axe, in both themes |
 
 ## Languages
 

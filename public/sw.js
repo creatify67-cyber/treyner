@@ -219,9 +219,10 @@ async function answerPage(event, url) {
   const path = url.pathname
   const network = Promise.resolve(event.preloadResponse).then((early) => early ?? fetch(event.request))
   const stored = network.then(async (response) => {
-    // Searches are not kept, but they too say whose app this is now.
-    await keep(url.search ? '' : path, response.clone(), asked)
-    if (!url.search) await bringPlayer(path)
+    // Other pages, and searches, pass straight through. They too say whose app this is now.
+    const keeps = !url.search && isKept(path)
+    await keep(keeps ? path : '', keeps ? response.clone() : response, asked)
+    if (keeps) await bringPlayer(path)
   })
   event.waitUntil(stored.catch(() => {}))
 

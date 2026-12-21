@@ -21,7 +21,8 @@ function subscribe(changed: () => void) {
 
 const wayNow = (): InstallWay =>
   installWay({
-    standalone: installedNow || window.matchMedia('(display-mode: standalone)').matches || 'standalone' in navigator && navigator.standalone === true,
+    // iPhones say it in a property of their own.
+    standalone: installedNow || window.matchMedia('(display-mode: standalone)').matches || ('standalone' in navigator && navigator.standalone === true),
     canAsk: window.treynerInstall !== undefined,
     userAgent: navigator.userAgent,
     touchPoints: navigator.maxTouchPoints,
