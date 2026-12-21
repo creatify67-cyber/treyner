@@ -11,6 +11,7 @@ import {
   signIn,
   type TestExercise,
   type TestUser,
+  withoutBrowserCache,
 } from './supabase'
 
 test.skip(!hasSupabase, 'needs the development project keys')
@@ -84,6 +85,7 @@ test('a workout finished offline waits on the phone, then reaches the account wh
 })
 
 test("a guest's workout moves into the account that signs in, once, and never into another one", async ({ page, context }) => {
+  await withoutBrowserCache(page)
   await page.clock.install()
   await page.goto(`/en/workouts/${slug}/play`)
   await finish(page)

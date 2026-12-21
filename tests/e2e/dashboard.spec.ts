@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import {
   hasSupabase, makePublishedExercise, makeUser, makeWorkout, removeExercise, removeUser, removeWorkout, service, signIn,
   type TestExercise, type TestUser,
+  withoutBrowserCache,
 } from './supabase'
 
 test.skip(!hasSupabase, 'needs the development project keys')
@@ -71,6 +72,7 @@ test('seven, thirty or ninety days', async ({ page }) => {
 })
 
 test('opening the app counts the person once for that day', async ({ page }) => {
+  await withoutBrowserCache(page)
   const visits = async () => (await service().from('active_days').select('day').eq('user_id', member.id)).data
   await signIn(page, member, '/en')
   await expect.poll(visits).toEqual([{ day: day(0) }])

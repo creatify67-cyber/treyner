@@ -57,7 +57,8 @@ Badges, web push, reminders, custom workout builder, share card and food log (al
 - Role checks use `private.has_role(...)` in the database. The UI guard is a convenience, not the protection.
 - Editors manage content. Only admins manage users, roles, settings and the audit log.
 - Audit triggers exist from Phase 1, so history has no gap. Phase 5 adds the page that shows it.
-- Phase 5 adds multi-factor sign-in, checked inside the database role function. Until then the site is for testing only.
+- Phase 5 adds multi-factor sign-in, checked inside the database role function. Someone with an authenticator must give its code before the database treats them as staff. An admin can ask it of all staff; only one who has just given a code can switch that on, so they cannot lock themselves out.
+- Staff never see weight, measurements or calories, because calories are worked out from weight. Everything admins learn about people comes from database functions that leave these out.
 
 ## Changes to the data model
 
@@ -70,7 +71,9 @@ Badges, web push, reminders, custom workout builder, share card and food log (al
 | `plans` | Public plans and challenges only |
 | `user_plans` | Keeps the days as they were at the start, also for a generated starter plan, so later edits never change them; current day is calculated, not stored |
 | `workout_logs` | Id made on the phone; add `local_date` so streaks follow the user's own day |
-| `app_settings`, `lessons`, `lesson_translations` | New |
+| `app_settings` | New; one typed row: default rest, feature flags, app texts, whether all staff need a sign-in code |
+| `lessons`, `lesson_translations`, `announcements`, `announcement_translations` | New; same review and publishing rules as workouts |
+| `active_days` | New; who opened the app on which day, for the dashboard's counts. Readable by its owner only |
 
 Each phase creates only the tables it uses.
 

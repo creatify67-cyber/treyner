@@ -1,8 +1,7 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { createClient } from '@supabase/supabase-js'
 import { expect, test, type Page } from '@playwright/test'
-import { hasSupabase, makeUser, removeUser, service, signIn, type TestUser } from './supabase'
+import { apiAs, hasSupabase, makeUser, removeUser, service, signIn, type TestUser } from './supabase'
 import { totp } from './totp'
 
 test.skip(!hasSupabase, 'needs the development project keys')
@@ -17,13 +16,6 @@ test.afterAll(() => Promise.all([removeUser(editor), removeUser(admin), removeUs
 const adminMenu = (page: Page) => page.getByTestId('admin-menu')
 const problem = (page: Page) => page.getByTestId('form-message')
 const authenticators = async (who: TestUser) => (await service().auth.admin.mfa.listFactors({ userId: who.id })).data!.factors
-/** Signed in with a password only, straight to the database's API. */
-async function byPassword(who: TestUser) {
-  const client = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false } })
-  const { error } = await client.auth.signInWithPassword({ email: who.email, password: who.password })
-  if (error) throw error
-  return client
-}
 
 test('with an authenticator, admin pages ask for its code; without one they open as before', async ({ page }) => {
   await signIn(page, editor, '/en/admin')
@@ -50,8 +42,20 @@ test('with an authenticator, admin pages ask for its code; without one they open
   await signIn(page, editor, '/en/admin/workouts?from=mail')
   await expect(page).toHaveURL(/\/en\/sign-in\/code\?next=%2Fen%2Fadmin%2Fworkouts%3Ffrom%3Dmail$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Enter your code')
-  const { data: drafts } = await (await byPassword(editor)).from('exercises').select('id').eq('status', 'draft').limit(1)
+  const thief = await apiAs(editor)
+  const { data: drafts } = await thief.from('exercises').select('id').eq('status', 'draft').limit(1)
   expect(drafts).toEqual([])
+  // Nor can the password alone add another authenticator, or take this one away.
+  const [mine] = await authenticators(editor)
+  expect((await thief.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'mine now' })).error?.code).toBe('insufficient_aal')
+  expect((await thief.auth.mfa.unenroll({ factorId: mine.id })).error).not.toBeNull()
+  expect((await authenticators(editor)).map((factor) => factor.id)).toEqual([mine.id])
+
+  // A new password needs the code first, and comes back to where it was asked.
+  await page.goto('/en/new-password')
+  await page.getByLabel('New password').fill(crypto.randomUUID())
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page).toHaveURL(/\/en\/sign-in\/code\?next=%2Fen%2Fnew-password$/)
 
   // The app itself does not wait for the code.
   await page.goto('/en/profile')
@@ -77,7 +81,7 @@ test('with an authenticator, admin pages ask for its code; without one they open
 })
 
 test('when the phone is lost, the script removes the authenticator', async ({ page }) => {
-  const client = await byPassword(admin)
+  const client = await apiAs(admin)
   const added = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'lost phone' })
   if (added.error) throw added.error
   const confirmed = await client.auth.mfa.challengeAndVerify({ factorId: added.data.id, code: totp(added.data.totp.secret) })

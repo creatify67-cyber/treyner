@@ -1,7 +1,6 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { expect, test } from '@playwright/test'
 import {
-  hasSupabase, makeExercise, makePlan, makePublishedExercise, makeUser, makeWorkout, removeExercise, removePlan, removeUser, removeWorkout,
+  apiAs, hasSupabase, makeExercise, makePlan, makePublishedExercise, makeUser, makeWorkout, removeExercise, removePlan, removeUser, removeWorkout,
   signIn, type TestExercise, type TestUser,
 } from './supabase'
 
@@ -11,14 +10,12 @@ test.use({ viewport: { width: 1280, height: 800 } })
 const run = crypto.randomUUID().slice(0, 8)
 const slug = `e2e-audit-${run}`
 let admin: TestUser, editor: TestUser, draft: TestExercise, exercise: TestExercise
-let asEditor: SupabaseClient
 
 test.beforeAll(async () => {
   ;[admin, editor, draft, exercise] = await Promise.all([makeUser('admin'), makeUser('editor'), makeExercise(), makePublishedExercise()])
   const workout = await makeWorkout({ slug, titles: { uz: run, ru: run, en: run }, items: [{ exercise, seconds: 5 }] })
   const plan = await makePlan({ slug, title: run, days: [workout] })
-  asEditor = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false } })
-  await asEditor.auth.signInWithPassword({ email: editor.email, password: editor.password })
+  const asEditor = await apiAs(editor)
   // Sixty days in one save: more than a page of entries.
   const { data: version } = await asEditor.from('plans').select('updated_at').eq('id', plan).single()
   const days = await asEditor.rpc('replace_plan_days', { plan, expected: version!.updated_at, days: Array.from({ length: 60 }, (_, index) => (index % 2 ? null : workout)) })

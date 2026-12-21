@@ -50,10 +50,42 @@ export async function removeUser(user?: TestUser) {
 
 export async function signIn(page: Page, user: TestUser, next = '/admin') {
   await page.goto(`/en/sign-in?next=${encodeURIComponent(next)}`)
+  const answer = page.getByTestId('form-message')
   await page.getByLabel('Email').fill(user.email)
-  await page.getByLabel('Password').fill(user.password)
-  await page.getByRole('button', { name: 'Sign in' }).click()
+  for (let attempt = 1; attempt <= 10; attempt += 1) {
+    await page.getByLabel('Password').fill(user.password)
+    await page.getByRole('button', { name: 'Sign in' }).click()
+    await Promise.race([
+      page.waitForURL((url) => !url.pathname.endsWith('/sign-in'), { timeout: 15_000 }),
+      answer.waitFor({ timeout: 15_000 }),
+    ]).catch(() => {})
+    if (!(await answer.filter({ hasText: 'Too many attempts' }).isVisible())) return
+    await myTurn(page.waitForTimeout.bind(page))
+  }
 }
+
+/** After a burst, Supabase lets one computer sign in only about every two seconds. */
+const myTurn = (wait: (ms: number) => Promise<void>) => wait(2_000 + Math.random() * 2_000)
+
+/** Signed in with a password only, straight to the database's API, like somebody who skips our pages. */
+export async function apiAs(user: TestUser): Promise<SupabaseClient> {
+  const client = createClient(url!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
+    auth: { persistSession: false },
+    global: { fetch: patientFetch },
+  })
+  for (let attempt = 1; ; attempt += 1) {
+    const { error } = await client.auth.signInWithPassword({ email: user.email, password: user.password })
+    if (!error) return client
+    if (error.code !== 'over_request_rate_limit' || attempt === 10) throw error
+    await myTurn((ms) => new Promise((resolve) => setTimeout(resolve, ms)))
+  }
+}
+
+/**
+ * Lets `networkidle` be waited for. `next start` allows Chrome to answer prefetches from its own cache,
+ * and Playwright never sees those end; any route, even one nobody asks for, turns that cache off.
+ */
+export const withoutBrowserCache = (page: Page) => page.route('**/nobody-asks-for-this', (route) => route.abort())
 
 export type TestExercise = { id: string; name: string }
 

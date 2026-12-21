@@ -107,10 +107,13 @@ test.describe('with accounts', () => {
   test('a disabled person is out at once, and is told why when signing in', async ({ page }) => {
     const person = await makeUser('editor')
     try {
-      await signIn(page, person)
-      await expect(adminMenu(page)).toBeVisible()
+      await signIn(page, person, '/en/admin/lessons/new')
+      await page.getByLabel('Address').fill(`e2e-${crypto.randomUUID()}`)
       const { error } = await service().from('account_flags').update({ disabled: true }).eq('user_id', person.id)
       expect(error).toBeNull()
+      // The page they had open can save nothing any more.
+      await page.getByRole('button', { name: 'Create' }).click()
+      await expect(page.getByText('You are not allowed to do this. Try signing in again.')).toBeVisible()
       await page.goto('/en/profile')
       await expect(page.getByRole('link', { name: 'Sign in' }).filter({ visible: true })).toBeVisible()
       await signIn(page, person)

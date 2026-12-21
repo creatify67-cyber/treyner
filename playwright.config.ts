@@ -6,6 +6,8 @@ const port = Number(process.env.E2E_PORT ?? 3100)
 export default defineConfig({
   testDir: 'tests/e2e',
   forbidOnly: !!process.env.CI,
+  // Signing in sometimes has to wait its turn.
+  timeout: 60_000,
   use: {
     baseURL: `http://localhost:${port}`,
     locale: 'uz-UZ',
