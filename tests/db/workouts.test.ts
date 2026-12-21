@@ -140,13 +140,14 @@ test('editing a workout lands in the audit log', async () => {
   expect(rows.map((row) => row.table_name).sort()).toEqual(['workout_translations', 'workouts'])
 })
 
-test('visitors can run no internal function except the search helper', async () => {
+test('visitors can run no internal function except the ones their pages need', async () => {
   const { rows } = await t.admin.query<{ name: string }>(
     `select p.proname as name from pg_proc p join pg_namespace n on n.oid = p.pronamespace
      where n.nspname = 'private' and p.prorettype <> 'trigger'::regtype
        and has_function_privilege('anon', p.oid, 'execute')`,
   )
-  expect(rows.map((row) => row.name)).toEqual(['search_key'])
+  // Search in the library, and whether an announcement is meant for them now.
+  expect(rows.map((row) => row.name).sort()).toEqual(['is_current', 'search_key'])
 })
 
 test('items are replaced in one save, and a save from an old version changes nothing', async () => {
