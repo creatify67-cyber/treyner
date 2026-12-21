@@ -51,8 +51,7 @@ export function PlanEditor({ plan, workouts, title }: { plan: AdminPlan; workout
             panel: (
               <TitleTextForm
                 language={language}
-                text={plan.translations[language]}
-                english={language === 'en' ? undefined : plan.translations.en}
+                texts={plan.translations}
                 onSave={(values, current) => savePlanText({ planId: plan.id, ...values }, current)}
                 warning={published ? t('planUnpublishWarning') : undefined}
               />

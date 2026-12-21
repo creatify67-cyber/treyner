@@ -81,6 +81,8 @@ test('an editor builds a 30-day challenge from its first week and publishes it',
     await open(page, tab)
     await panel(page).getByLabel('Title').fill(title)
     await save(page, 'Save as reviewed')
+    // The tests have no key for the AI, so nothing offers a draft from it.
+    await expect(panel(page).getByRole('button', { name: /AI/ })).toHaveCount(0)
   }
   await open(page, 'Details')
   await panel(page).getByLabel('Featured').check()

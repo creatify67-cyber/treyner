@@ -38,8 +38,7 @@ export function AnnouncementEditor({ announcement, title }: { announcement: Admi
             panel: (
               <TitleTextForm
                 language={language}
-                text={announcement.translations[language]}
-                english={language === 'en' ? undefined : announcement.translations.en}
+                texts={announcement.translations}
                 onSave={(values, version) => saveAnnouncementText(announcement.id, values, version)}
                 warning={published ? t('unpublishWarning') : undefined}
                 label={t('text')}

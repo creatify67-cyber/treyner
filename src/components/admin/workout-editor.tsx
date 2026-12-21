@@ -62,8 +62,7 @@ export function WorkoutEditor({ workout, title, defaultRest }: Props) {
             panel: (
               <TitleTextForm
                 language={language}
-                text={workout.translations[language]}
-                english={language === 'en' ? undefined : workout.translations.en}
+                texts={workout.translations}
                 onSave={(values, current) => saveWorkoutText({ workoutId: workout.id, ...values }, current)}
                 warning={published ? t('workoutUnpublishWarning') : undefined}
               />

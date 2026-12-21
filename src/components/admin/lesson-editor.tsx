@@ -40,8 +40,7 @@ export function LessonEditor({ lesson, title }: { lesson: AdminLesson; title: st
             panel: (
               <TitleTextForm
                 language={language}
-                text={lesson.translations[language]}
-                english={language === 'en' ? undefined : lesson.translations.en}
+                texts={lesson.translations}
                 onSave={(values, version) => saveLessonText(lesson.id, values, version)}
                 warning={published ? t('unpublishWarning') : undefined}
                 label={t('text')}
