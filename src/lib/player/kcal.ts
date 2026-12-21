@@ -1,4 +1,4 @@
-/** Used until the person tells us their weight (Phase 4). */
+/** Used until the person records their weight. */
 export const DEFAULT_WEIGHT_KG = 70
 /** Moderate effort, for exercises whose MET value is unknown. */
 export const DEFAULT_MET = 4

@@ -1,12 +1,12 @@
 'use client'
 
-import { useFormatter, useLocale, useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { formatClock } from '@/components/player/format'
-import { Link, useRouter } from '@/i18n/navigation'
+import { useFormat } from '@/i18n/format'
+import { Link } from '@/i18n/navigation'
 import { logsOf } from '@/lib/logs/store'
-import { SYNCED_EVENT, syncNow } from '@/lib/logs/sync'
-import { GUEST, type HistoryRow, type LocalLog } from '@/lib/logs/types'
+import { GUEST, type HistoryRow } from '@/lib/logs/types'
+import { usePhone } from '@/lib/logs/use-phone'
 
 type Props = { owner: string; rows: HistoryRow[] }
 
@@ -14,46 +14,14 @@ type Props = { owner: string; rows: HistoryRow[] }
 export function HistoryList({ owner, rows }: Props) {
   const t = useTranslations('History')
   const player = useTranslations('Player')
-  const locale = useLocale()
-  const format = useFormatter()
-  const router = useRouter()
-  const [local, setLocal] = useState<LocalLog[]>([])
-
-  useEffect(() => {
-    let live = true
-    const read = () => {
-      logsOf(owner).then(
-        (logs) => {
-          if (live) setLocal(logs)
-        },
-        // Storage can be off, as in some private windows: then only the account's workouts show.
-        () => {},
-      )
-    }
-    const changed = () => {
-      read()
-      router.refresh()
-    }
-    read()
-    if (owner !== GUEST) void syncNow(owner)
-    window.addEventListener(SYNCED_EVENT, changed)
-    return () => {
-      live = false
-      window.removeEventListener(SYNCED_EVENT, changed)
-    }
-  }, [owner, router])
+  const format = useFormat()
+  const { items: local } = usePhone(owner, logsOf)
 
   const known = new Set(rows.map((row) => row.id))
   const items = [
     ...rows.map((row) => ({ ...row, waiting: false })),
-    ...local.filter((log) => !known.has(log.id)).map((log) => ({ ...log, waiting: owner !== GUEST && !log.synced })),
+    ...(local ?? []).filter((log) => !known.has(log.id)).map((log) => ({ ...log, waiting: owner !== GUEST && !log.synced })),
   ].sort((a, b) => b.startedAt.localeCompare(a.startedAt))
-
-  // The phone's own day, whatever time zone the server is in.
-  const day = (localDate: string) =>
-    new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(
-      new Date(`${localDate}T12:00:00`),
-    )
 
   return (
     <div className="flex flex-col gap-4">
@@ -79,7 +47,7 @@ export function HistoryList({ owner, rows }: Props) {
               <div className="min-w-0">
                 <p className="font-semibold">{item.title}</p>
                 <p className="text-sm text-muted-foreground">
-                  {day(item.localDate)} · {formatClock(item.durationSeconds)} ·{' '}
+                  {format.day(item.localDate, 'full')} · {formatClock(item.durationSeconds)} ·{' '}
                   {player('kcal', { kcal: format.number(item.kcal, { maximumFractionDigits: 1 }) })}
                 </p>
               </div>

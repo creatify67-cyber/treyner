@@ -84,7 +84,7 @@ export async function removeExercise(exercise?: TestExercise) {
 
 /** A published exercise with reviewed text in all three languages. Its name is the same in each. */
 export async function makePublishedExercise(
-  over: { tempo?: object; primary_muscles?: string[]; equipment?: string[]; met?: number } = {},
+  over: { tempo?: object; primary_muscles?: string[]; secondary_muscles?: string[]; equipment?: string[]; met?: number } = {},
 ): Promise<TestExercise & { slug: string }> {
   const exercise = await makeExercise()
   const db = service()
@@ -168,4 +168,33 @@ export async function makeWorkout(options: {
     if (published.error) throw published.error
   }
   return data.id as string
+}
+
+type Log = { id: string; localDate: string; durationSeconds: number; kcal: number }
+
+/** Finished workouts put straight into an account, with the exercises done in each. */
+export async function addLogs(user: TestUser, logs: Log[], exercises: { logId: string; exercise: TestExercise; skipped?: boolean }[] = []) {
+  const db = service()
+  const added = await db.from('workout_logs').insert(
+    logs.map((log) => ({
+      id: log.id,
+      user_id: user.id,
+      title: 'Dataset',
+      started_at: `${log.localDate}T07:00:00Z`,
+      local_date: log.localDate,
+      duration_seconds: log.durationSeconds,
+      kcal: log.kcal,
+    })),
+  )
+  if (added.error) throw added.error
+  const done = await db.from('exercise_logs').insert(
+    exercises.map(({ logId, exercise, skipped = false }, position) => ({
+      workout_log_id: logId,
+      position,
+      exercise_id: exercise.id,
+      seconds_done: 30,
+      skipped,
+    })),
+  )
+  if (done.error) throw done.error
 }

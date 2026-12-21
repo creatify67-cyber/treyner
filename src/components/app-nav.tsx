@@ -1,4 +1,4 @@
-import { BookOpen, Dumbbell, History, House } from 'lucide-react'
+import { BookOpen, ChartColumn, Dumbbell, House } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 
@@ -6,11 +6,12 @@ const items = [
   { href: '/', key: 'home', Icon: House },
   { href: '/workouts', key: 'workouts', Icon: Dumbbell },
   { href: '/exercises', key: 'exercises', Icon: BookOpen },
-  { href: '/history', key: 'history', Icon: History },
+  { href: '/progress', key: 'progress', Icon: ChartColumn },
 ] as const
 
 const isCurrent = (href: string, pathname: string | null) =>
-  pathname !== null && (href === '/' ? pathname === '/' : pathname.startsWith(href))
+  pathname !== null &&
+  (href === '/' ? pathname === '/' : pathname.startsWith(href) || (href === '/progress' && pathname.startsWith('/history')))
 
 /** Thumb-reach navigation along the bottom of the screen. `pathname` marks the current page once it is known. */
 export function AppNav({ pathname }: { pathname: string | null }) {

@@ -4,6 +4,7 @@ import { Suspense } from 'react'
 import { Player } from '@/components/player/player'
 import type { Locale } from '@/i18n/routing'
 import { getCurrentUser } from '@/lib/auth/current-user'
+import { newestWeighIn } from '@/lib/body/queries'
 import { pickText } from '@/lib/content/filters'
 import { getPublicWorkout } from '@/lib/content/queries'
 import { GUEST } from '@/lib/logs/types'
@@ -35,6 +36,8 @@ async function Play({ params }: Pick<PageProps<'/[locale]/workouts/[slug]/play'>
   ])
   if (!found) notFound()
   const { workout, exercises } = found
+  // The workout matters more than the exact calories: without this it still plays.
+  const weighIn = user ? await newestWeighIn().catch(() => null) : null
 
   return (
     <Player
@@ -48,6 +51,7 @@ async function Play({ params }: Pick<PageProps<'/[locale]/workouts/[slug]/play'>
       }}
       exercises={exercises}
       owner={user?.id ?? GUEST}
+      weighIn={weighIn}
     />
   )
 }
