@@ -1,6 +1,7 @@
 import type { Locale } from '@/i18n/routing'
 import type { ExerciseSource, Tempo } from '@/lib/exercises/types'
 import type { Level, Muscle } from '@/lib/import/types'
+import type { PlanKind } from '@/lib/plans/types'
 import type { BodyArea, Goal } from '@/lib/workouts/types'
 
 export type ExerciseTexts = {
@@ -27,6 +28,17 @@ export type PublicExercise = {
   texts: Partial<Record<Locale, ExerciseTexts>>
   /** Names in every language and the address, made comparable with searchKey. */
   search: string
+}
+
+/** A published plan or challenge: a workout id for each day, null for rest. */
+export type PublicPlan = {
+  id: string
+  slug: string
+  kind: PlanKind
+  level: Level
+  featured: boolean
+  texts: Partial<Record<Locale, WorkoutTexts>>
+  days: (string | null)[]
 }
 
 export type WorkoutTexts = { title: string; description: string | null }

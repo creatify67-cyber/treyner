@@ -4,7 +4,28 @@
     "description": "Uyda mashq qilish uchun qoʻllanma"
   },
   "Home": {
-    "title": "Bosh sahifa"
+    "title": "Bugun",
+    "week": "Shu hafta",
+    "weekDay": "{day}: {state}",
+    "noPlanTitle": "Oʻzingizga mos reja oling",
+    "noPlanText": "Bir nechta savolga javob bering va toʻrt haftalik mashgʻulotlar rejasini oling.",
+    "makePlan": "Reja tuzish",
+    "yourPlan": "Rejangiz",
+    "yourChallenge": "Chellenjingiz",
+    "dayOf": "{length} kundan {day}-kun",
+    "restTitle": "Dam olish kuni",
+    "next": "Keyingisi: {title}, {day}",
+    "doneToday": "Bugungisi bajarildi. Barakalla!",
+    "start": "Boshlash",
+    "again": "Yana bajarish",
+    "unavailable": "Bugungi mashgʻulot hozir mavjud emas.",
+    "chooseAnother": "Boshqa mashgʻulot tanlash",
+    "over": "Tugadi! {total} ta mashgʻulotdan {done} tasini bajardingiz.",
+    "newPlan": "Yangi reja tuzish",
+    "newChallenge": "Yangi chellenj tanlash",
+    "whole": "Butun reja",
+    "promo": "Chellenjni sinab koʻring",
+    "all": "Barcha reja va chellenjlar"
   },
   "Language": {
     "label": "Til"
@@ -306,7 +327,10 @@
     "steps": "Qanday bajariladi",
     "withThisExercise": "Shu mashq bor mashgʻulotlar",
     "loading": "Yuklanmoqda…",
-    "progress": "Natijalar"
+    "progress": "Natijalar",
+    "library": "Kutubxona",
+    "plans": "Rejalar",
+    "profile": "Profil"
   },
   "Player": {
     "start": "Boshlash",
@@ -426,5 +450,76 @@
   "PlanKind": {
     "plan": "Reja",
     "challenge": "Chellenj"
+  },
+  "DayState": {
+    "done": "bajarildi",
+    "planned": "mashgʻulot bor",
+    "missed": "oʻtkazib yuborilgan",
+    "rest": "dam olish kuni",
+    "none": "reja yoʻq"
+  },
+  "Plans": {
+    "title": "Rejalar va chellenjlar",
+    "challenges": "Chellenjlar",
+    "plans": "Rejalar",
+    "about": "{days} kun, {workouts} ta mashgʻulot",
+    "none": "Hali nashr qilingan reja yoʻq.",
+    "calendar": "Kunma-kun",
+    "day": "{n}-kun",
+    "dayLabel": "{n}-kun, {date}: {what}, {state}",
+    "plainDay": "{n}-kun: {what}",
+    "rest": "Dam olish",
+    "notAvailable": "Hozir mavjud emas",
+    "startToday": "Bugun boshlash",
+    "replacesPlan": "Bu hozirgi rejangiz oʻrnini egallaydi.",
+    "replacesChallenge": "Hozirgi chellenjingiz tugatiladi.",
+    "following": "Siz qatnashyapsiz: {length} kundan {day}-kun.",
+    "mine": "Mening rejam",
+    "stop": "Toʻxtatish",
+    "stopped": "Toʻxtatildi.",
+    "nothing": "Sizda hozir reja yoʻq.",
+    "done": "bajarildi",
+    "missed": "oʻtkazib yuborilgan",
+    "today": "bugun",
+    "upcoming": "hali oldinda",
+    "progress": "{total} ta mashgʻulotdan {done} tasi bajarildi",
+    "see": "Mashgʻulotni koʻrish"
+  },
+  "Onboarding": {
+    "goal": "Maqsadingiz nima?",
+    "level": "Hozirgi tayyorgarligingiz qanday?",
+    "beginner": "Endi boshlayapman yoki uzoq tanaffusdan keyin qaytdim.",
+    "intermediate": "Vaqti-vaqti bilan mashq qilaman.",
+    "advanced": "Haftasiga bir necha marta mashq qilaman.",
+    "days": "Haftasiga necha kun mashq qilasiz?",
+    "daysHint": "Uch kun yaxshi boshlanish.",
+    "focus": "Koʻproq qaysi joyni mashq qildirmoqchisiz?",
+    "focusHint": "Butun tana uchun hech narsa tanlamang.",
+    "equipment": "Qanday jihozlaringiz bor?",
+    "equipmentHint": "Jihoz boʻlmasa, hech narsa tanlamang.",
+    "weight": "Vazningiz qancha?",
+    "weightHint": "Kaloriya hisobi aniqroq boʻladi. Oʻtkazib yuborsangiz ham boʻladi.",
+    "result": "Birinchi haftangiz",
+    "resultText": "Toʻrt hafta, {count} ta mashgʻulot. Bugundan boshlanadi.",
+    "startPlan": "Rejani boshlash",
+    "next": "Keyingi",
+    "back": "Orqaga",
+    "close": "Yopish",
+    "step": "{total} tadan {n}-savol",
+    "nothingFits": "Bu javoblarga mos mashgʻulot hali yoʻq. Orqaga qaytib, boshqa jihoz yoki darajani tanlab koʻring."
+  },
+  "Profile": {
+    "title": "Profil",
+    "answers": "Javoblaringiz",
+    "change": "Javoblar va rejani oʻzgartirish",
+    "daysAWeek": "Haftasiga kunlar",
+    "focus": "Asosiy eʼtibor",
+    "wholeBody": "Butun tana",
+    "equipment": "Jihozlar",
+    "none": "Yoʻq",
+    "settings": "Sozlamalar",
+    "account": "Hisob",
+    "goal": "Maqsad",
+    "level": "Daraja"
   }
 }

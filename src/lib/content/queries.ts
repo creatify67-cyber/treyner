@@ -7,7 +7,7 @@ import type { Level, Muscle } from '@/lib/import/types'
 import { workoutDuration } from '@/lib/workouts/duration'
 import type { BodyArea, Goal } from '@/lib/workouts/types'
 import { visitorSupabase } from './client'
-import type { ExerciseTexts, PublicExercise, PublicWorkout, WorkoutTexts } from './types'
+import type { ExerciseTexts, PublicExercise, PublicPlan, PublicWorkout, WorkoutTexts } from './types'
 
 // Not cached across requests yet: scripts and the SQL editor change content without telling the app.
 
@@ -137,3 +137,33 @@ export const getPublicWorkout = cache(
     return exercises.length === workout.items.length ? { workout, exercises } : null
   },
 )
+
+type StoredPlan = Omit<PublicPlan, 'texts' | 'days'> & {
+  plan_translations: (WorkoutTexts & { language: Locale })[]
+  plan_days: { workout_id: string | null }[]
+}
+
+const plans = async (slug?: string): Promise<PublicPlan[]> => {
+  const db = await visitorSupabase()
+  if (!db) return []
+  let query = db
+    .from('plans')
+    .select('id, slug, kind, level, featured, plan_translations (language, title, description), plan_days (day, workout_id)')
+    .eq('status', 'published')
+    .is('deleted_at', null)
+  if (slug) query = query.eq('slug', slug)
+  const { data, error } = await query
+    .order('slug')
+    .order('day', { referencedTable: 'plan_days' })
+    .limit(1000)
+    .overrideTypes<StoredPlan[], { merge: false }>()
+  if (error) throw new Error(`Could not load plans: ${error.message}`)
+  return data.map(({ plan_translations, plan_days, ...row }) => ({
+    ...row,
+    texts: Object.fromEntries(plan_translations.map(({ language, ...text }) => [language, text])),
+    days: plan_days.map((day) => day.workout_id),
+  }))
+}
+
+export const listPublicPlans = cache(() => plans())
+export const getPublicPlan = cache(async (slug: string) => (slug.length > 200 ? null : ((await plans(slug))[0] ?? null)))

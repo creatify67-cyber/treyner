@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
 import { commonEquipment, equipmentName } from '@/components/admin/equipment'
 import { FilterSelect } from '@/components/admin/filter-select'
+import { LibraryTabs } from '@/components/library-tabs'
 import { ListSkeleton } from '@/components/list-skeleton'
 import { Button } from '@/components/ui/button'
 import { WorkoutCard } from '@/components/workout-card'
@@ -17,6 +18,7 @@ export default function WorkoutsPage({ searchParams }: PageProps<'/[locale]/work
   const t = useTranslations('Library')
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-6 px-4 py-6">
+      <LibraryTabs current="workouts" />
       <h1 className="text-3xl font-bold">{t('workouts')}</h1>
       <Suspense fallback={<ListSkeleton />}>
         <Library searchParams={searchParams} />

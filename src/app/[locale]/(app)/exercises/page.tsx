@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
 import { ExerciseLink } from '@/components/exercise-link'
+import { LibraryTabs } from '@/components/library-tabs'
 import { ListSkeleton } from '@/components/list-skeleton'
 import { MuscleExplorer } from '@/components/muscle-explorer'
 import { Button } from '@/components/ui/button'
@@ -17,6 +18,7 @@ export default function ExercisesPage({ searchParams }: PageProps<'/[locale]/exe
   const t = useTranslations('Library')
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-6 px-4 py-6">
+      <LibraryTabs current="exercises" />
       <h1 className="text-3xl font-bold">{t('exercises')}</h1>
       <Suspense fallback={<ListSkeleton />}>
         <Explorer searchParams={searchParams} />
