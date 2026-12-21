@@ -52,3 +52,17 @@ test('there is always exactly one row', async () => {
   await expect(t.as(admin, (db) => db.query("insert into app_settings (id) values ('app')"))).rejects.toThrow(/permission denied/)
   await expect(t.admin.query("insert into app_settings (id) values ('other')")).rejects.toMatchObject({ code: '23514' })
 })
+
+test('no function changes or removes rows without saying which', async () => {
+  // Supabase refuses that through its API (pg-safeupdate), which this test database does not have.
+  const { rows } = await t.admin.query<{ name: string; source: string }>(
+    "select proname as name, prosrc as source from pg_proc where pronamespace in ('public'::regnamespace, 'private'::regnamespace)",
+  )
+  const careless = rows.filter(({ source }) =>
+    source
+      .replace(/--.*$/gm, '')
+      .split(';')
+      .some((statement) => /^\s*(begin\s+)?(update|delete\s+from)\s+public\./i.test(statement) && !/\bwhere\b/i.test(statement)),
+  )
+  expect(careless.map((row) => row.name)).toEqual([])
+})

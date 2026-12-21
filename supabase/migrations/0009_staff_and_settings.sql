@@ -98,7 +98,8 @@ begin
   if required and (select auth.jwt()) ->> 'aal' is distinct from 'aal2' then
     raise exception 'code_first' using errcode = 'check_violation';
   end if;
-  update public.app_settings set staff_code_required = required returning updated_at into version;
+  -- Supabase refuses updates without a condition when they come through its API.
+  update public.app_settings set staff_code_required = required where id = 'app' returning updated_at into version;
   return version;
 end
 $$;
