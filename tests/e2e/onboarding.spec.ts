@@ -128,7 +128,7 @@ test('doing it again starts from the last answers, skips the weight that is know
   await expect(page.getByRole('region', { name: 'Your plan' })).toContainText('Day 1 of 28')
 })
 
-test('a question needs an answer, a slip is explained, Back keeps answers, and nothing that fits is said plainly', async ({ page }) => {
+test('a question needs an answer, a slip is explained, and Back keeps answers', async ({ page }) => {
   await page.goto('/en/start')
   await heading(page, 'What is your goal?')
   await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled()

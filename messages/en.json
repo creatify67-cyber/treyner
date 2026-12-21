@@ -483,7 +483,8 @@
     "today": "today",
     "upcoming": "still to come",
     "progress": "{done} of {total} workouts done",
-    "see": "See the workout"
+    "see": "See the workout",
+    "restLabel": "Day {n}, {date}: {what}"
   },
   "Onboarding": {
     "goal": "What is your goal?",

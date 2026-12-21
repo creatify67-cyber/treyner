@@ -39,10 +39,10 @@ export function PlanCalendar({ days, workouts, followed }: Props) {
   const label = (index: number) => {
     const n = index + 1
     if (!followed) return t('plainDay', { n, what: what(index) })
+    const day = { n, date: format.day(addDays(followed.startDate, index), 'long'), what: what(index) }
     const state = followed.states[index]
-    // A rest day is said once.
-    const words = state === 'rest' ? (n === followed.day ? t('today') : t('rest')) : t(state)
-    return t('dayLabel', { n, date: format.day(addDays(followed.startDate, index), 'long'), what: what(index), state: words })
+    if (state !== 'rest') return t('dayLabel', { ...day, state: t(state) })
+    return n === followed.day ? t('dayLabel', { ...day, state: t('today') }) : t('restLabel', day)
   }
   const shownId = days[shown]
   const workout = shownId ? workouts.get(shownId) : undefined

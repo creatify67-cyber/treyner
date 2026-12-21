@@ -100,7 +100,7 @@ test('join a 30-day challenge, do its first day, and Home shows both', async ({ 
   await expect(page.getByText('You are in it: day 1 of 30.')).toBeVisible()
   await page.goto('/en/my-plan')
   await expect(page.getByRole('button', { name: /^Day 1, .*done/ })).toBeVisible()
-  await expect(page.getByRole('button', { name: /^Day 2, .*Rest/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Day 2, [^:]+: Rest$/ })).toBeVisible()
 })
 
 test('a rest day says what comes next and keeps the streak', async ({ page }) => {

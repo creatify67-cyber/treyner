@@ -483,7 +483,8 @@
     "today": "bugun",
     "upcoming": "hali oldinda",
     "progress": "{total} ta mashgʻulotdan {done} tasi bajarildi",
-    "see": "Mashgʻulotni koʻrish"
+    "see": "Mashgʻulotni koʻrish",
+    "restLabel": "{n}-kun, {date}: {what}"
   },
   "Onboarding": {
     "goal": "Maqsadingiz nima?",
