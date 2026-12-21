@@ -747,5 +747,18 @@
     "none": "Mashgʻulotni internet borida bir marta oching. Keyin u internetsiz ham ochiladi.",
     "library": "Barcha mashgʻulotlar",
     "retry": "Qayta urinish"
+  },
+  "Install": {
+    "title": "Ilova telefoningizda",
+    "cardTitle": "TREYNER telefoningizda tursin",
+    "why": "Bosh ekrandan bir bosishda ochiladi. Ochgan mashgʻulotlaringiz internetsiz ham ishlaydi.",
+    "install": "Oʻrnatish",
+    "close": "Yopish",
+    "menu": "Brauzer menyusini oching va «Ilovani oʻrnatish» yoki «Bosh ekranga qoʻshish» ni tanlang.",
+    "inApp": "Bu sahifani avval Safari yoki Chrome brauzerida oching, keyin bosh ekranga qoʻshing.",
+    "iphoneShare": "Safarida «Поделиться» (Share) tugmasini bosing. Yangi iPhone’larda u ••• ichida.",
+    "iphoneAdd": "«На экран «Домой»» (Add to Home Screen) ni tanlang.",
+    "iphoneConfirm": "«Добавить» (Add) ni bosing.",
+    "iphoneSignIn": "Ilovada hisobingizga yana bir marta kirasiz."
   }
 }

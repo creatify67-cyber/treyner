@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { Suspense } from 'react'
 import { AccountLinks } from '@/components/auth/account-links'
+import { InstallHelp } from '@/components/install'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { ProfileAnswers } from '@/components/profile-answers'
 import { ThemeToggle } from '@/components/theme-toggle'
@@ -35,6 +36,7 @@ export default function ProfilePage() {
           <ThemeToggle />
         </div>
       </section>
+      <InstallHelp />
       <Link href="/credits" className="flex min-h-11 items-center self-start text-sm text-muted-foreground underline underline-offset-4">
         {credits('title')}
       </Link>

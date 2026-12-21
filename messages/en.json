@@ -747,5 +747,18 @@
     "none": "Open a workout once while you are online. After that it opens without a connection too.",
     "library": "All workouts",
     "retry": "Try again"
+  },
+  "Install": {
+    "title": "App on your phone",
+    "cardTitle": "Keep TREYNER on your phone",
+    "why": "It opens from your home screen with one tap. Workouts you have opened also work without a connection.",
+    "install": "Install",
+    "close": "Close",
+    "menu": "Open your browser's menu and choose “Install app” or “Add to Home screen”.",
+    "inApp": "First open this page in Safari or Chrome, then add it to your home screen.",
+    "iphoneShare": "In Safari, tap Share. On newer iPhones it is under •••.",
+    "iphoneAdd": "Choose “Add to Home Screen”.",
+    "iphoneConfirm": "Tap “Add”.",
+    "iphoneSignIn": "You will sign in once more in the app."
   }
 }

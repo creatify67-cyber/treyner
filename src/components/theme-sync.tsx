@@ -2,7 +2,7 @@
 
 import { useLocale } from 'next-intl'
 import { useLayoutEffect, useSyncExternalStore } from 'react'
-import { THEME_KEY, themes, type Theme } from './theme'
+import { THEME_COLORS, THEME_KEY, themes, type Theme } from './theme'
 
 const DARK_QUERY = '(prefers-color-scheme: dark)'
 export const CHANGED = 'treyner:theme'
@@ -44,6 +44,8 @@ export function ThemeSync() {
     if (deviceIsDark === null) return
     const dark = theme === 'dark' || (theme === 'system' && deviceIsDark)
     document.documentElement.classList.toggle('dark', dark)
+    // The phone's own bars follow a theme chosen here too.
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = dark ? THEME_COLORS.dark : THEME_COLORS.light
     // A new language draws the page's root again, without the class.
   }, [theme, deviceIsDark, locale])
   return null
