@@ -14,9 +14,19 @@ const supabaseStandIn = `
   alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
   create schema auth;
   grant usage on schema auth to anon, authenticated, service_role;
-  create table auth.users (id uuid primary key default gen_random_uuid(), email text);
+  create table auth.users (
+    id uuid primary key default gen_random_uuid(), email text,
+    created_at timestamptz default now(), last_sign_in_at timestamptz
+  );
+  create type auth.factor_status as enum ('unverified', 'verified');
+  create table auth.mfa_factors (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references auth.users (id) on delete cascade, status auth.factor_status not null
+  );
   create function auth.uid() returns uuid language sql stable as
     $$ select (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')::uuid $$;
+  create function auth.jwt() returns jsonb language sql stable as
+    $$ select nullif(current_setting('request.jwt.claims', true), '')::jsonb $$;
   create schema storage;
   grant usage on schema storage to anon, authenticated, service_role;
   create table storage.buckets (
@@ -40,9 +50,9 @@ export async function createTestDb() {
     await db.exec(readFileSync(`${migrations}/${file}`, 'utf8'))
   }
 
-  const inRole = <T>(role: string, userId: string | null, fn: (db: Db) => Promise<T>) =>
+  const inRole = <T>(role: string, userId: string | null, fn: (db: Db) => Promise<T>, aal = 'aal1') =>
     db.transaction(async (tx) => {
-      const claims = JSON.stringify(userId ? { sub: userId, role } : { role })
+      const claims = JSON.stringify(userId ? { sub: userId, role, aal } : { role })
       await tx.query("select set_config('request.jwt.claims', $1, true)", [claims])
       await tx.exec(`set local role ${role}`)
       return fn(tx)
@@ -54,6 +64,8 @@ export async function createTestDb() {
     /** Runs as a signed-in user, or a signed-out visitor when the id is null. */
     as: <T>(userId: string | null, fn: (db: Db) => Promise<T>) =>
       inRole(userId ? 'authenticated' : 'anon', userId, fn),
+    /** The same, after the person also gave a sign-in code. */
+    asWithCode: <T>(userId: string, fn: (db: Db) => Promise<T>) => inRole('authenticated', userId, fn, 'aal2'),
     /** Runs like our own scripts, which hold the secret key. */
     asService: <T>(fn: (db: Db) => Promise<T>) => inRole('service_role', null, fn),
     async makeUser(role: Role) {
