@@ -1,8 +1,13 @@
+import { mergeByEdit } from '@/lib/merge'
 import { addDays, daysBetween, weekdayOf } from '@/lib/progress/days'
-import type { PlanKind, UserPlan } from './types'
+import type { LocalPlan, PlanKind, UserPlan } from './types'
 
 /** What plans need to know of a finished workout. */
 export type PlanLog = { localDate: string; workoutId?: string | null }
+
+/** The account's plans plus this phone's; the newer edit of each wins. */
+export const mergePlans = (account: readonly UserPlan[], phone: readonly LocalPlan[]): UserPlan[] =>
+  mergeByEdit(account, phone, (plan) => plan.id)
 
 const lastDay = (plan: UserPlan) => addDays(plan.startDate, plan.days.length - 1)
 /** How long a finished plan stays on Home, to say so. */

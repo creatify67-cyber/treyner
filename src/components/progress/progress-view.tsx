@@ -7,31 +7,40 @@ import { useFormat } from '@/i18n/format'
 import { Link } from '@/i18n/navigation'
 import { newestWeight, mergeBody } from '@/lib/body/rules'
 import { bodyOf } from '@/lib/body/store'
-import type { BodyEntry } from '@/lib/body/types'
+import type { BodyEntry, LocalBody } from '@/lib/body/types'
 import { logsOf } from '@/lib/logs/store'
-import { GUEST } from '@/lib/logs/types'
+import { GUEST, type LocalLog } from '@/lib/logs/types'
 import { usePhone } from '@/lib/logs/use-phone'
+import { mergePlans, restDays } from '@/lib/plans/schedule'
+import { plansOf } from '@/lib/plans/store'
+import type { LocalPlan, UserPlan } from '@/lib/plans/types'
 import { muscleScores, type Trained } from '@/lib/progress/muscles'
 import { streaks, totals, type DayLog } from '@/lib/progress/stats'
 import { useToday } from '@/lib/progress/use-today'
 import { ActivityCalendar } from './activity-calendar'
 import { MuscleHeat } from './muscle-heat'
 
-type Props = { owner: string; logs: DayLog[]; trained: Trained[]; body: BodyEntry[] }
+type Props = { owner: string; logs: DayLog[]; trained: Trained[]; body: BodyEntry[]; plans: UserPlan[] }
+
+const nothing: Phone = { logs: [], body: [], plans: [] }
+type Phone = { logs: LocalLog[]; body: LocalBody[]; plans: LocalPlan[] }
+const readPhone = async (owner: string): Promise<Phone> => {
+  const [logs, body, plans] = await Promise.all([logsOf(owner), bodyOf(owner), plansOf(owner)])
+  return { logs, body, plans }
+}
 
 /** The account's results together with workouts still only on this phone, counted with the phone's own day. */
-export function ProgressView({ owner, logs: account, trained: accountTrained, body: accountBody }: Props) {
+export function ProgressView({ owner, logs: account, trained: accountTrained, body: accountBody, plans: accountPlans }: Props) {
   const t = useTranslations('Progress')
   const history = useTranslations('History')
   const player = useTranslations('Player')
   const format = useFormat()
   const today = useToday()
-  const { items: phone } = usePhone(owner, logsOf)
-  const { items: phoneBody } = usePhone(owner, bodyOf)
-  if (today === null || phone === null || phoneBody === null) return <ListSkeleton />
+  const { items: phone } = usePhone(owner, readPhone, nothing)
+  if (today === null || phone === null) return <ListSkeleton />
 
   const known = new Set(account.map((log) => log.id))
-  const unsent = phone.filter((log) => !known.has(log.id))
+  const unsent = phone.logs.filter((log) => !known.has(log.id))
   const logs: DayLog[] = [...account, ...unsent]
   const trained: Trained[] = [
     ...accountTrained,
@@ -39,7 +48,7 @@ export function ProgressView({ owner, logs: account, trained: accountTrained, bo
   ]
 
   const days = logs.map((log) => log.localDate)
-  const { current, longest } = streaks(days, today)
+  const { current, longest } = streaks(days, today, restDays(mergePlans(accountPlans, phone.plans)))
   const sum = totals(logs)
   const minutes = Math.round(sum.seconds / 60)
 
@@ -92,7 +101,7 @@ export function ProgressView({ owner, logs: account, trained: accountTrained, bo
 
       <ActivityCalendar logs={logs} today={today} />
       <MuscleHeat scores={muscleScores(trained, today)} />
-      <WeightCard newest={newestWeight(mergeBody(accountBody, phoneBody))} />
+      <WeightCard newest={newestWeight(mergeBody(accountBody, phone.body))} />
       <Link href="/history" className="flex h-12 items-center justify-center rounded-xl border text-base hover:bg-muted">
         {t('allWorkouts')}
       </Link>

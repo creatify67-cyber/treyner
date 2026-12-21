@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest'
+import { parseAnswers, parseUserPlans } from '@/lib/plans/parse'
 import { currentPlan, planStatus, restDays, week } from '@/lib/plans/schedule'
 import { starterPlan, trainingDays, type StarterWorkout } from '@/lib/plans/starter'
 import type { Answers, UserPlan } from '@/lib/plans/types'
@@ -197,4 +198,33 @@ test('the week on Home, Monday to Sunday', () => {
   expect(week([], [], thursday).every((day) => day.state === 'none')).toBe(true)
   expect(week([], [], '2026-12-27')[6].date).toBe('2026-12-27')
   expect(addDays(week([], [], thursday)[0].date, 6)).toBe('2026-12-27')
+})
+
+describe('what the server takes', () => {
+  const id = '6f1c2b7e-8a3d-4c55-9f10-2b7e8a3d4c55'
+  const good = plan({ id, planId: id, titles: { uz: 'Reja' }, days: [id, null] })
+  test('complete plans, without anything extra', () => {
+    expect(parseUserPlans([{ ...good, owner: 'user-a', synced: false }])).toEqual([good])
+    expect(parseUserPlans([{ ...good, planId: null, endedOn: TODAY }])).toEqual([{ ...good, planId: null, endedOn: TODAY }])
+  })
+  test('odd ones are left out, so one cannot hold back the others', () => {
+    for (const over of [
+      { id: 'x' }, { kind: 'diet' }, { planId: 'x' }, { titles: [] }, { titles: { uz: 5 } }, { titles: { de: 'x' } }, { titles: { uz: 'x'.repeat(200) } },
+      { startDate: 'today' }, { days: [] }, { days: ['x'] }, { days: Array(91).fill(null) }, { endedOn: '2026-02-30' }, { editedAt: 'now' },
+    ]) {
+      expect(parseUserPlans([{ ...good, ...over }, good]), JSON.stringify(over)).toEqual([good])
+    }
+    expect(parseUserPlans('x')).toBeNull()
+    expect(parseUserPlans(Array(51).fill(good))).toBeNull()
+  })
+  const saved = { ...answers({ focusAreas: ['core'], equipment: ['dumbbell'] }), language: 'uz', editedAt: '2026-12-21T06:00:00.000Z' }
+  test('answers, checked the same way', () => {
+    expect(parseAnswers({ ...saved, owner: 'x' })).toEqual(saved)
+    for (const over of [
+      { goal: 'fly' }, { level: 'god' }, { daysPerWeek: 0 }, { daysPerWeek: 2.5 }, { focusAreas: ['ears'] }, { focusAreas: 'core' },
+      { equipment: ['DROP TABLE'] }, { equipment: Array(30).fill('dumbbell') }, { language: 'de' }, { editedAt: null },
+    ]) {
+      expect(parseAnswers({ ...saved, ...over }), JSON.stringify(over)).toBeNull()
+    }
+  })
 })

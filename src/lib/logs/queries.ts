@@ -26,7 +26,7 @@ export async function listWorkoutLogs(limit = 200): Promise<HistoryRow[]> {
   }))
 }
 
-type DayRow = { id: string; local_date: string; duration_seconds: number; kcal: number }
+type DayRow = { id: string; workout_id: string | null; local_date: string; duration_seconds: number; kcal: number }
 const PAGE = 1000
 
 /** Every finished workout of the signed-in person, with only what the sums on the Progress page need. */
@@ -37,7 +37,7 @@ export async function listDayLogs(): Promise<DayLog[]> {
   for (;;) {
     const { data, error, count } = await supabase
       .from('workout_logs')
-      .select('id, local_date, duration_seconds, kcal', { count: 'exact' })
+      .select('id, workout_id, local_date, duration_seconds, kcal', { count: 'exact' })
       .order('id')
       .range(rows.length, rows.length + PAGE - 1)
       .overrideTypes<DayRow[], { merge: false }>()
@@ -50,5 +50,6 @@ export async function listDayLogs(): Promise<DayLog[]> {
     localDate: row.local_date,
     durationSeconds: row.duration_seconds,
     kcal: Number(row.kcal),
+    workoutId: row.workout_id,
   }))
 }

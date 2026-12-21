@@ -6,12 +6,13 @@ import { ListSkeleton } from '@/components/list-skeleton'
 import { Button } from '@/components/ui/button'
 import { Link, useRouter } from '@/i18n/navigation'
 import { uploadBody } from '@/lib/body/actions'
-import { editTime, mergeBody } from '@/lib/body/rules'
+import { mergeBody } from '@/lib/body/rules'
 import { bodyOf, saveBody } from '@/lib/body/store'
-import type { BodyEntry } from '@/lib/body/types'
+import type { BodyEntry, LocalBody } from '@/lib/body/types'
 import { syncNow } from '@/lib/logs/sync'
 import { GUEST } from '@/lib/logs/types'
 import { usePhone } from '@/lib/logs/use-phone'
+import { editTime } from '@/lib/merge'
 import { useToday } from '@/lib/progress/use-today'
 import { BodyForm } from './body-form'
 import { BodyList } from './body-list'
@@ -19,6 +20,7 @@ import { WeightChart } from './weight-chart'
 
 export type DayValues = Omit<BodyEntry, 'editedAt'>
 
+const none: LocalBody[] = []
 const cleared = (date: string): DayValues => ({
   date,
   weightKg: null,
@@ -35,7 +37,7 @@ export function Measurements({ owner, account }: { owner: string; account: BodyE
   const history = useTranslations('History')
   const router = useRouter()
   const today = useToday()
-  const { items: phone, reload } = usePhone(owner, bodyOf)
+  const { items: phone, reload } = usePhone(owner, bodyOf, none)
   // A new number starts the form afresh on that day.
   const [form, setForm] = useState<{ number: number; date: string | null }>({ number: 0, date: null })
   const [notice, setNotice] = useState<{ removed: DayValues } | 'failed' | null>(null)
