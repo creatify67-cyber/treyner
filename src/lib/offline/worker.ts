@@ -14,7 +14,7 @@ export async function registerWorker() {
 export async function keepThisPage() {
   if (!supported()) return
   const { active } = await navigator.serviceWorker.ready
-  active?.postMessage({ type: 'visited', path: window.location.pathname })
+  active?.postMessage({ type: 'visited', path: window.location.pathname, language: document.documentElement.lang })
 }
 
 /** Opens `next` afresh after signing in or out, with nothing kept from the account before. */

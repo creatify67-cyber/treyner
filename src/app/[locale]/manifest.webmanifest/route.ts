@@ -1,8 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { hasLocale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
-import { getPathname } from '@/i18n/navigation'
-import { routing } from '@/i18n/routing'
+import { routing, START_LANGUAGE } from '@/i18n/routing'
 import { THEME_COLORS } from '@/components/theme'
 
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }))
@@ -19,7 +18,8 @@ export async function GET(_: Request, { params }: RouteContext<'/[locale]/manife
     short_name: t('name'),
     description: t('description'),
     lang: locale,
-    start_url: getPathname({ href: '/', locale }),
+    // On an iPhone the app has cookies of its own, so the address has to say the language, Uzbek too.
+    start_url: `/?${START_LANGUAGE}=${locale}`,
     scope: '/',
     display: 'standalone',
     background_color: THEME_COLORS.light,

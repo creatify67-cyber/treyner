@@ -15,13 +15,33 @@ test('each language has its own manifest for the same app, with icons that load'
   const ru = await manifestOf(page, '/ru')
   const en = await manifestOf(page, '/en')
   expect([uz, ru, en].map(({ id, lang, start_url, display }) => [id, lang, start_url, display])).toEqual([
-    ['/', 'uz', '/', 'standalone'],
-    ['/', 'ru', '/ru', 'standalone'],
-    ['/', 'en', '/en', 'standalone'],
+    ['/', 'uz', '/?app=uz', 'standalone'],
+    ['/', 'ru', '/?app=ru', 'standalone'],
+    ['/', 'en', '/?app=en', 'standalone'],
   ])
   expect(new Set([uz, ru, en].map(({ description }) => description)).size).toBe(3)
   for (const { src } of en.icons) expect((await page.request.get(src)).headers()['content-type']).toBe('image/png')
   expect(en.icons.some(({ purpose }: { purpose: string }) => purpose === 'maskable')).toBe(true)
+})
+
+test.describe('on a phone in English', () => {
+  test.use({ locale: 'en-US' })
+  test('the app starts in the language it was installed in, and later in the one chosen inside it', async ({ page, context }) => {
+    const lang = (value: string) => expect(page.locator('html')).toHaveAttribute('lang', value)
+    // On an iPhone the app has cookies of its own, so at first nothing is known but this address.
+    await page.goto('/?app=uz')
+    await lang('uz')
+    await page.goto('/profile')
+    await lang('uz')
+    await page.getByTestId('language-switcher').selectOption('ru')
+    await lang('ru')
+    await page.goto('/?app=uz')
+    await lang('ru')
+    // Closing the app does not forget it.
+    expect((await context.cookies()).find(({ name }) => name === 'NEXT_LOCALE')?.expires).toBeGreaterThan(Date.now() / 1000 + 300 * 24 * 60 * 60)
+    await page.goto('/?app=nonsense')
+    await lang('ru')
+  })
 })
 
 test('Chrome finds nothing that stops installing', async ({ page, context }) => {

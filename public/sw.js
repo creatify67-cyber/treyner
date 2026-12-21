@@ -203,9 +203,17 @@ async function cleanUp(pages) {
 
 // ---- Answering ----
 
-async function offlinePage(path) {
+/** The app on the home screen starts at `/?app=<language>`, which counts until a page has been open in another. */
+async function languageToShow(url) {
+  const installed = url.searchParams.get('app')
+  if (url.pathname !== '/' || !installed) return languageOf(url.pathname)
+  const last = await (await caches.open(META)).match('/language')
+  return (await last?.text()) ?? installed
+}
+
+async function offlinePage(url) {
   const shell = await caches.open(SHELL)
-  for (const address of [OFFLINE[languageOf(path)], ...Object.values(OFFLINE)]) {
+  for (const address of [OFFLINE[await languageToShow(url)] ?? OFFLINE.uz, ...Object.values(OFFLINE)]) {
     const found = await shell.match(address)
     if (found) return found
   }
@@ -243,7 +251,7 @@ async function answerPage(event, url) {
     const response = await Promise.race([network, silence])
     return response === null || (kept && response.status >= 500) ? show() : response
   } catch {
-    return kept ? show() : offlinePage(path)
+    return kept ? show() : offlinePage(url)
   } finally {
     clearTimeout(timer)
   }
@@ -299,11 +307,19 @@ self.addEventListener('activate', (event) => {
 })
 
 self.addEventListener('message', (event) => {
-  const { type, path } = event.data ?? {}
+  const { type, path, language } = event.data ?? {}
   if (type === 'forget') {
     // Counted at once, so an answer on its way is already too late.
     accountSince = ++clock
     event.waitUntil(inTurn(empty).catch(() => {}))
+  }
+  if (type === 'visited' && language in OFFLINE) {
+    event.waitUntil(
+      caches
+        .open(META)
+        .then((meta) => meta.put('/language', new Response(language)))
+        .catch(() => {}),
+    )
   }
   if (type === 'visited' && typeof path === 'string') {
     event.waitUntil(

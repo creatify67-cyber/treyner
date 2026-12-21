@@ -129,6 +129,8 @@ The phone saves a finished workout first, in the browser's own storage (IndexedD
 ## On the home screen
 
 - The manifest is `src/app/[locale]/manifest.webmanifest/route.ts`, one for each language with the same `id`.
+- The app starts at `/?app=<language>`. `src/proxy.ts` opens the language chosen last, which a cookie remembers for a year, or else the one the app was installed in.
+- Changing the language loads the page afresh, because Safari installs the app with the manifest a page came with.
 - Home offers to install the app only after a first finished workout, and never again once somebody closes the card. Profile always has the button or the steps, also for iPhone.
 - `node scripts/make-icons.ts` draws the icons again after a change to the drawing in that file.
 - On an iPhone the installed app has its own storage, apart from Safari: people sign in once more, and workouts done without an account stay in Safari.

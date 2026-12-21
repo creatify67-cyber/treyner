@@ -371,3 +371,16 @@ test('only the sixty newest pages are kept', async () => {
   expect(saved()).toContain('/exercises/61')
   expect(saved()).not.toContain('/exercises/0')
 })
+
+test('without a connection the app starts in the language used last, or the one it was installed in', async () => {
+  const worker = start()
+  await worker.install()
+  online = false
+  expect(await (await worker.open('/?app=en'))?.text()).toContain('en off')
+  await worker.tell({ type: 'visited', path: '/profile', language: 'uz' })
+  expect(await (await worker.open('/?app=en'))?.text()).toContain('uz off')
+  await worker.tell({ type: 'visited', path: '/ru/profile', language: 'ru' })
+  expect(await (await worker.open('/?app=en'))?.text()).toContain('ru off')
+  // Any other address says its own language.
+  expect(await (await worker.open('/en/progress'))?.text()).toContain('en off')
+})
