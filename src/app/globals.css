@@ -66,6 +66,12 @@
   --border: oklch(0.89 0.015 245);
   --input: oklch(0.72 0.03 245);
   --ring: oklch(0.55 0.13 248);
+  /* Nothing, then four steps of one blue. Checked for contrast and colour blindness on this background. */
+  --heat-0: #e2e7eb;
+  --heat-1: #73b5ec;
+  --heat-2: #4190d5;
+  --heat-3: #166ab1;
+  --heat-4: #07447c;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -101,6 +107,11 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(0.5 0.03 250);
   --ring: oklch(0.75 0.11 240);
+  --heat-0: #232c38;
+  --heat-1: #214f7c;
+  --heat-2: #2a73b0;
+  --heat-3: #4a9cdd;
+  --heat-4: #8acdfc;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -137,4 +148,26 @@
   .muscle-pulse path[data-main] {
     animation: muscle-pulse 1.2s ease-in-out infinite;
   }
+}
+/* The week's muscles, in the same steps as the activity calendar.
+   The library sets opacity and a shadow on the elements themselves; here a colour has to match the legend. */
+.muscle-heat svg {
+  filter: none !important;
+}
+.muscle-heat path.body-chart-muscle {
+  fill: var(--heat-0);
+  fill-opacity: 1 !important;
+  stroke: var(--muted-foreground);
+}
+.muscle-heat path[data-level='1'] {
+  fill: var(--heat-1);
+}
+.muscle-heat path[data-level='2'] {
+  fill: var(--heat-2);
+}
+.muscle-heat path[data-level='3'] {
+  fill: var(--heat-3);
+}
+.muscle-heat path[data-level='4'] {
+  fill: var(--heat-4);
 }

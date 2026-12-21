@@ -291,7 +291,7 @@
     "steps": "Qanday bajariladi",
     "withThisExercise": "Shu mashq bor mashgʻulotlar",
     "loading": "Yuklanmoqda…",
-    "history": "Tarix"
+    "progress": "Natijalar"
   },
   "Player": {
     "start": "Boshlash",
@@ -341,5 +341,31 @@
     "guest": "Bu mashgʻulotlar faqat shu telefonda. Hisob ochsangiz, ular unga koʻchadi.",
     "signUp": "Hisob ochish",
     "findWorkout": "Mashgʻulot tanlash"
+  },
+  "Progress": {
+    "title": "Natijalar",
+    "streak": "kun ketma-ket",
+    "longest": "Eng uzuni: {count} kun",
+    "keepGoing": "Uzilib qolmasligi uchun bugun ham mashq qiling.",
+    "startStreak": "Bugun bitta mashgʻulotni tugating va hisobni boshlang.",
+    "workouts": "Mashgʻulotlar",
+    "time": "Vaqt",
+    "calories": "Kaloriya",
+    "minutes": "{minutes} daq",
+    "hours": "{hours} soat {minutes} daq",
+    "activity": "Faollik",
+    "activeDays": "Oxirgi bir yilda {count} faol kun",
+    "calendar": "Kunlar boʻyicha faollik. Kunlar orasida strelka tugmalari bilan yuring.",
+    "day": "{day}: {count} ta mashgʻulot, {minutes} daq",
+    "emptyDay": "{day}: mashgʻulot yoʻq",
+    "minutesADay": "Bir kundagi daqiqalar",
+    "showList": "Roʻyxat koʻrinishida",
+    "date": "Sana",
+    "muscles": "Oxirgi 7 kunda ishlagan mushaklar",
+    "musclesNote": "Har bir mashq asosiy mushaklarga 1, yordamchi mushaklarga ½ boʻlib sanaladi.",
+    "musclesEmpty": "Oxirgi 7 kunda mashq qilinmagan.",
+    "exercises": "Mashqlar soni",
+    "allWorkouts": "Barcha mashgʻulotlar",
+    "guest": "Bu natijalar faqat shu telefonda. Hisob ochsangiz, ular unga koʻchadi."
   }
 }

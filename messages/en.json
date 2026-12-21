@@ -291,7 +291,7 @@
     "steps": "How to do it",
     "withThisExercise": "Workouts with this exercise",
     "loading": "Loading…",
-    "history": "History"
+    "progress": "Progress"
   },
   "Player": {
     "start": "Start",
@@ -341,5 +341,31 @@
     "guest": "These workouts are only on this phone. Create an account and they move into it.",
     "signUp": "Create an account",
     "findWorkout": "Choose a workout"
+  },
+  "Progress": {
+    "title": "Progress",
+    "streak": "{count, plural, one {day in a row} other {days in a row}}",
+    "longest": "Longest: {count, plural, one {# day} other {# days}}",
+    "keepGoing": "Work out today to keep it going.",
+    "startStreak": "Finish a workout today to start a streak.",
+    "workouts": "Workouts",
+    "time": "Time",
+    "calories": "Calories",
+    "minutes": "{minutes} min",
+    "hours": "{hours} h {minutes} min",
+    "activity": "Activity",
+    "activeDays": "{count, plural, one {# active day} other {# active days}} in the last year",
+    "calendar": "Activity by day. Use the arrow keys to move between days.",
+    "day": "{day}: {count, plural, one {# workout} other {# workouts}}, {minutes} min",
+    "emptyDay": "{day}: no workout",
+    "minutesADay": "Minutes a day",
+    "showList": "Show as a list",
+    "date": "Date",
+    "muscles": "Muscles, last 7 days",
+    "musclesNote": "Each exercise counts as 1 for its main muscles and ½ for the muscles that help.",
+    "musclesEmpty": "Nothing trained in the last 7 days.",
+    "exercises": "Exercises",
+    "allWorkouts": "All workouts",
+    "guest": "These results are only on this phone. Create an account and they move into it."
   }
 }

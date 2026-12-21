@@ -1,8 +1,8 @@
 'use client'
 
-import { BodyChart, filterMuscles, ViewSide } from 'body-muscles'
+import { BodyChart, filterMuscles, ViewSide, type BodyState } from 'body-muscles'
 import { useFormatter, useTranslations } from 'next-intl'
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import type { Muscle } from '@/lib/import/types'
 import { bodyState, MAIN, muscleForRegion } from '@/lib/muscle-map'
 import { cn } from '@/lib/utils'
@@ -27,12 +27,13 @@ export function MuscleMap({ main, helpers = [], pulse = false, chosen = null, on
   const names = useTranslations('Muscle')
   const format = useFormatter()
   const helpersOnly = helpers.filter((muscle) => !main.includes(muscle))
+  const state = useMemo(() => bodyState(main, helpers, chosen), [main, helpers, chosen])
 
   return (
     <figure className={cn('flex flex-col gap-2', className)}>
       <div className={cn('grid grid-cols-2 gap-2', pulse && 'muscle-pulse', !onSelect && 'pointer-events-none')}>
         {[ViewSide.FRONT, ViewSide.BACK].map((view) => (
-          <BodyView key={view} view={view} main={main} helpers={helpersOnly} chosen={chosen} onSelect={onSelect} />
+          <BodyView key={view} view={view} state={state} onSelect={onSelect} />
         ))}
       </div>
       <figcaption className={caption === 'hidden' ? 'sr-only' : 'text-center text-sm text-muted-foreground'}>
@@ -43,9 +44,14 @@ export function MuscleMap({ main, helpers = [], pulse = false, chosen = null, on
   )
 }
 
-type ViewProps = Required<Pick<Props, 'main' | 'helpers' | 'chosen'>> & Pick<Props, 'onSelect'> & { view: ViewSide }
+type ViewProps = Pick<Props, 'onSelect'> & {
+  view: ViewSide
+  state: BodyState
+  /** Marks each muscle with a step from 1 to 4, coloured by the style sheet. */
+  levels?: ReadonlyMap<Muscle, number>
+}
 
-function BodyView({ view, main, helpers, chosen, onSelect }: ViewProps) {
+export function BodyView({ view, state, levels, onSelect }: ViewProps) {
   const box = useRef<HTMLDivElement>(null)
   const chart = useRef<BodyChart | null>(null)
   const select = useRef(onSelect)
@@ -84,13 +90,14 @@ function BodyView({ view, main, helpers, chosen, onSelect }: ViewProps) {
   }, [view])
 
   useEffect(() => {
-    const state = bodyState(main, helpers, chosen)
     chart.current?.update({ bodyState: state })
     box.current?.querySelectorAll('path.body-chart-muscle').forEach((path) => {
       const region = path.getAttribute('data-region') ?? ''
       path.toggleAttribute('data-main', state[region]?.intensity === MAIN)
+      const muscle = muscleForRegion(region)
+      path.setAttribute('data-level', String((muscle && levels?.get(muscle)) ?? 0))
     })
-  }, [main, helpers, chosen])
+  }, [state, levels])
 
   return <div ref={box} className="aspect-[35/93] w-full" data-view={view.toLowerCase()} />
 }
