@@ -6,6 +6,7 @@ import { useActionState, useEffect } from 'react'
 import { TextField } from '@/components/text-field'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/navigation'
+import { openAs } from '@/lib/offline/worker'
 import {
   requestPasswordReset,
   setNewPassword,
@@ -39,7 +40,7 @@ export function AuthForm({ kind, google = false }: { kind: keyof typeof kinds; g
   const [state, run, pending] = useActionState(action, idle)
 
   useEffect(() => {
-    if (state.status === 'done') window.location.replace(state.next)
+    if (state.status === 'done') void openAs(state.next)
   }, [state])
 
   const next = params.get('next') ?? ''
@@ -109,8 +110,8 @@ export function AuthForm({ kind, google = false }: { kind: keyof typeof kinds; g
         </form>
       )}
       {kind === 'sign-in' && (
-        <div className="flex flex-col gap-3 text-sm">
-          <Link href="/forgot-password" className={linkStyle}>
+        <div className="flex flex-col gap-1 text-sm">
+          <Link href="/forgot-password" className={`${linkStyle} flex min-h-11 items-center self-start`}>
             {t('forgot')}
           </Link>
           <p>

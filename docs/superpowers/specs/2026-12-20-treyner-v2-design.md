@@ -49,7 +49,7 @@ Badges, web push, reminders, custom workout builder, share card and food log (al
 - **App:** one Next.js app (App Router, TypeScript) with Tailwind and shadcn/ui. Uzbek is the default language with no URL prefix, so `/admin` works as written; Russian and English use `/ru` and `/en`.
 - **Backend:** Supabase (Postgres, Auth, Storage), with Row Level Security on every table.
 - **Saving on the phone first [Proposed]:** from Phase 2 the player writes to browser storage (IndexedDB), then syncs. Each log's id is created on the phone, so sending it twice cannot duplicate it. Guest mode is the same storage without the sync; signing up uploads it.
-- **Service worker:** Phase 6, so pages open offline too.
+- **Service worker (Phase 6):** written by hand, no Serwist, because it would be a new package. It keeps whole pages of the library, workouts, lessons and the player with their files, for one account at a time. Personal and admin pages are never kept.
 
 ## Security
 

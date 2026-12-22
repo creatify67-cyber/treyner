@@ -14,6 +14,7 @@ import type { UserPlan } from '@/lib/plans/types'
 import { useFollowing } from '@/lib/plans/use-following'
 import type { PlanWorkout } from '@/lib/plans/workout-info'
 import { streaks, type DayLog } from '@/lib/progress/stats'
+import { InstallCard } from '@/components/install'
 import { PlanCard } from './plan-card'
 import { WeekStrip } from './week-strip'
 
@@ -76,6 +77,7 @@ export function HomeView({ owner, logs: accountLogs, plans: accountPlans, workou
           </section>
         )
       )}
+      {logs.length > 0 && <InstallCard />}
       <Link href="/plans" className="flex min-h-11 items-center self-start text-primary underline underline-offset-4">
         {t('all')}
       </Link>

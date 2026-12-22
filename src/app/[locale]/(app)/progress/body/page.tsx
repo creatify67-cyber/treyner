@@ -7,6 +7,9 @@ import { Link } from '@/i18n/navigation'
 import { getCurrentUser } from '@/lib/auth/current-user'
 import { listBody } from '@/lib/body/queries'
 import { GUEST } from '@/lib/logs/types'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('Body.title')
 
 export default function BodyPage() {
   const t = useTranslations('Body')

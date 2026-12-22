@@ -8,6 +8,9 @@ import type { Locale } from '@/i18n/routing'
 import { pickText } from '@/lib/content/filters'
 import { listPublicPlans } from '@/lib/content/queries'
 import { getSettings } from '@/lib/settings/queries'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('Plans.title')
 
 export default function PlansPage() {
   const t = useTranslations('Plans')

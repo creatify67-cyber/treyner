@@ -6,6 +6,9 @@ import { giveCode } from '@/lib/auth/code-actions'
 import { requireUser } from '@/lib/auth/require-role'
 import { safeNextPath } from '@/lib/auth/safe-next-path'
 import { textParams } from '@/lib/search-params'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('Security.codeTitle')
 
 export const instant = false
 

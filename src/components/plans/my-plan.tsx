@@ -40,7 +40,8 @@ export function MyPlan({ owner, logs: accountLogs, plans: accountPlans, workouts
 
   return (
     <div className="flex flex-col gap-8">
-      <div role="status">
+      {/* Always there, so its words are read out; while empty it takes back the gap below it. */}
+      <div role="status" className={notice === null ? '-mb-8' : undefined}>
         {notice === 'failed' && <p className="text-destructive">{body('failed')}</p>}
         {notice !== null && notice !== 'failed' && (
           <p className="flex items-center justify-between gap-3 rounded-xl border bg-muted py-1 pr-1 pl-3">

@@ -739,5 +739,26 @@
     "byPeople": "Odamlar",
     "showTable": "Jadval koʻrinishida",
     "day": "Kun"
+  },
+  "Offline": {
+    "title": "Internet yoʻq",
+    "text": "Bu sahifani ochish uchun internet kerak.",
+    "saved": "Bu mashgʻulotlar telefoningizda bor:",
+    "none": "Mashgʻulotni internet borida bir marta oching. Keyin u internetsiz ham ochiladi.",
+    "library": "Barcha mashgʻulotlar",
+    "retry": "Qayta urinish"
+  },
+  "Install": {
+    "title": "Ilova telefoningizda",
+    "cardTitle": "TREYNER telefoningizda tursin",
+    "why": "Bosh ekrandan bir bosishda ochiladi. Ochgan mashgʻulotlaringiz internetsiz ham ishlaydi.",
+    "install": "Oʻrnatish",
+    "close": "Yopish",
+    "menu": "Brauzer menyusini oching va «Ilovani oʻrnatish» yoki «Bosh ekranga qoʻshish» ni tanlang.",
+    "inApp": "Bu sahifani avval Safari yoki Chrome brauzerida oching, keyin bosh ekranga qoʻshing.",
+    "iphoneShare": "Safarida Share (Поделиться) tugmasini bosing. Koʻrinmasa, avval manzil yonidagi ≡ yoki ••• ni oching.",
+    "iphoneAdd": "Add to Home Screen (На экран «Домой») ni tanlang. Koʻrinmasa, avval pastga qaragan ⌄ tugmasini bosing.",
+    "iphoneConfirm": "Add (Добавить) ni bosing.",
+    "iphoneSignIn": "Ilova Safaridan alohida ishlaydi: hisobingizga yana bir marta kiring. Hisobsiz qilingan mashgʻulotlar Safarida qoladi."
   }
 }

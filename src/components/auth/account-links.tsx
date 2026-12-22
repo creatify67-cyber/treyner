@@ -4,7 +4,7 @@ import { getCurrentUser, isStaffAccount } from '@/lib/auth/current-user'
 import { supabaseConfig } from '@/lib/supabase/config'
 import { SignOutButton } from './sign-out-button'
 
-const linkStyle = 'text-primary underline underline-offset-4'
+const linkStyle = 'inline-flex min-h-11 min-w-11 items-center text-primary underline underline-offset-4'
 
 export async function AccountLinks() {
   // Signing in cannot work before the keys are set.

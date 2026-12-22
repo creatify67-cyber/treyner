@@ -14,6 +14,8 @@ export default defineConfig({
     viewport: { width: 360, height: 740 },
     actionTimeout: 5_000,
     trace: 'retain-on-failure',
+    // Tests see the network as it is; offline.spec.ts and install.spec.ts switch the service worker on.
+    serviceWorkers: 'block',
   },
   projects: [
     { name: 'app', testIgnore: 'shared/**' },

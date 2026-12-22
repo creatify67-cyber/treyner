@@ -7,6 +7,9 @@ import { ListSkeleton } from '@/components/list-skeleton'
 import type { Locale } from '@/i18n/routing'
 import { listPublicLessons } from '@/lib/lessons/queries'
 import { getSettings } from '@/lib/settings/queries'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('Lessons.title')
 
 export default async function LessonsPage() {
   const [{ flags }, t] = await Promise.all([getSettings(), getTranslations('Lessons')])

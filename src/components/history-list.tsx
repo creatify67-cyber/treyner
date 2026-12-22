@@ -37,7 +37,7 @@ export function HistoryList({ owner, rows }: Props) {
       {items.length === 0 ? (
         <div className="flex flex-col items-start gap-3">
           <p>{t('empty')}</p>
-          <Link href="/workouts" className="text-primary underline underline-offset-4">
+          <Link href="/workouts" className="inline-flex min-h-11 min-w-11 items-center text-primary underline underline-offset-4">
             {t('findWorkout')}
           </Link>
         </div>

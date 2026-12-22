@@ -6,6 +6,9 @@ import { safeNextPath } from '@/lib/auth/safe-next-path'
 import { localDate } from '@/lib/player/local-date'
 import { textParams } from '@/lib/search-params'
 import { createServerSupabase } from '@/lib/supabase/server'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('Security.title')
 
 export const instant = false
 
@@ -29,7 +32,7 @@ export default async function SecurityPage({ searchParams }: PageProps<'/[locale
         next={next ? safeNextPath(next) : getPathname({ href: '/security', locale })}
       />
       {user.code === 'ok' && (
-        <Link href="/admin" className="self-start text-primary underline underline-offset-4">
+        <Link href="/admin" className="self-start inline-flex min-h-11 min-w-11 items-center text-primary underline underline-offset-4">
           {t('backToAdmin')}
         </Link>
       )}

@@ -9,6 +9,12 @@ import { pickText } from '@/lib/content/filters'
 import { getPublicWorkout } from '@/lib/content/queries'
 import { GUEST } from '@/lib/logs/types'
 import { supabaseConfig } from '@/lib/supabase/config'
+import { titleFrom } from '@/i18n/title'
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/workouts/[slug]/play'>) {
+  const slug = decodeURIComponent((await params).slug)
+  return titleFrom((await getPublicWorkout(slug))?.workout.texts)
+}
 
 // The player has its own route group: no navigation bar while working out.
 export default function PlayPage({ params }: PageProps<'/[locale]/workouts/[slug]/play'>) {

@@ -128,8 +128,11 @@ export function Player({ workout, exercises, owner, weighIn }: Props) {
     for (const beep of beepsDue(was, current)) beeper.current?.play(beep)
   })
 
-  const act = (type: 'pause' | 'resume' | 'done' | 'skip' | 'back' | 'addRest') =>
+  const act = (type: 'pause' | 'resume' | 'done' | 'skip' | 'back' | 'addRest') => {
+    // Some phones wake the sound after a call only on a tap.
+    beeper.current?.unlock()
     dispatch({ type, now: Date.now(), seen: known.current })
+  }
 
   const minutes = Math.max(
     1,
@@ -145,7 +148,7 @@ export function Player({ workout, exercises, owner, weighIn }: Props) {
 
   if (!player || !current || !model.logId) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-xl flex-col gap-6 px-4 py-4">
+      <main className="mx-auto flex min-h-dvh max-w-xl flex-col gap-6 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="flex items-center justify-between">
           <Link
             href={`/workouts/${workout.slug}`}
@@ -194,7 +197,7 @@ export function Player({ workout, exercises, owner, weighIn }: Props) {
 
   return (
     <>
-      <main inert={sheetOpen} className="mx-auto flex min-h-dvh max-w-xl flex-col gap-3 px-4 py-2">
+      <main inert={sheetOpen} className="mx-auto flex min-h-dvh max-w-xl flex-col gap-3 px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <p role="status" className="sr-only">
           {announcement}
         </p>

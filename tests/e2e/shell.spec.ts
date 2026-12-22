@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { expectClearOfHomeBar, withHomeBar } from './home-bar'
 
 const html = (page: Page) => page.locator('html')
 
@@ -27,6 +28,32 @@ test('dark mode survives reload', async ({ page }) => {
   await page.reload()
   await expect(html(page)).toHaveClass(/dark/)
   await expect(page.getByTestId('theme-toggle')).toHaveValue('dark')
+})
+
+test('a new language loads the page afresh, so an iPhone installs the app in that language', async ({ page }) => {
+  // Safari keeps the manifest a page came with, whatever the page names later.
+  await page.goto('/ru/profile')
+  await page.evaluate(() => Object.assign(window, { before: true }))
+  await page.getByTestId('language-switcher').selectOption('uz')
+  await expect(page).toHaveURL(/:\d+\/profile$/)
+  await expect(html(page)).toHaveAttribute('lang', 'uz')
+  expect(await page.evaluate(() => 'before' in window)).toBe(false)
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/uz/manifest.webmanifest')
+  // The choice stays for the next visit too.
+  await page.goto('/')
+  await expect(html(page)).toHaveAttribute('lang', 'uz')
+})
+
+test("the phone's own controls follow a theme chosen here", async ({ page }) => {
+  // Otherwise the arrows of a choice are black on dark blue.
+  const controls = () => html(page).evaluate((root) => getComputedStyle(root).colorScheme)
+  await page.goto('/profile')
+  expect(await controls()).toBe('light')
+  await page.getByTestId('theme-toggle').selectOption('dark')
+  await expect.poll(controls).toBe('dark')
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.getByTestId('theme-toggle').selectOption('light')
+  await expect.poll(controls).toBe('light')
 })
 
 test('dark mode survives a language change', async ({ page }) => {
@@ -59,6 +86,19 @@ test('unknown page is a 404 in the current language', async ({ page }) => {
   expect(response?.status()).toBe(404)
   await expect(html(page)).toHaveAttribute('lang', 'ru')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Страница не найдена')
+})
+
+test('the date of a weigh-in gives up the native shape, which on an iPhone is wider than its place', async ({ page }) => {
+  await page.goto('/en/progress/body')
+  const date = page.getByLabel('Date')
+  await expect(date).toHaveCSS('appearance', 'none')
+  await expect(date).toHaveCSS('min-width', '0px')
+})
+
+test("the questions keep their button clear of an iPhone's home bar", async ({ page }) => {
+  await withHomeBar(page)
+  await page.goto('/en/start')
+  await expectClearOfHomeBar(page, page.getByRole('button', { name: 'Next', exact: true }))
 })
 
 for (const path of ['/', '/ru', '/en', '/start', '/ru/profile', '/plans']) {

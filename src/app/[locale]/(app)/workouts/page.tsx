@@ -13,6 +13,9 @@ import { durationBands, filterWorkouts, libraryFilters } from '@/lib/content/fil
 import { listPublicWorkouts } from '@/lib/content/queries'
 import { textParams } from '@/lib/search-params'
 import { bodyAreas, goals } from '@/lib/workouts/types'
+import { titled } from '@/i18n/title'
+
+export const generateMetadata = titled('Library.workouts')
 
 export default function WorkoutsPage({ searchParams }: PageProps<'/[locale]/workouts'>) {
   const t = useTranslations('Library')
