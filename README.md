@@ -85,6 +85,7 @@ If a phone is lost:
 | `/progress/body` | Weight and measurements: chart, form and list |
 | `/history` | Finished workouts |
 | `/offline` | Shown in place of a page that cannot load: the workouts kept on this phone |
+| `/privacy` | The privacy policy. A draft until `src/lib/privacy/policy.ts` names who answers for the data |
 | `/security`, `/sign-in/code` | Authenticators of staff, and the page that asks for a code |
 | `/admin` | Dashboard: accounts, daily active people, workouts, retention, top workouts |
 | `/admin/exercises`, `/admin/translations` | Exercises, and what is not translated yet |
@@ -148,6 +149,13 @@ The phone saves a finished workout first, in the browser's own storage (IndexedD
 Admins see an email, the answers, and which workouts were finished when. Weight, measurements and calories are private: calories are worked out from weight, so they would give it away. Staff have no access to those tables at all, only to database functions that leave them out. Every CSV export is written to the audit log.
 
 A disabled account cannot sign in, and the database refuses its data. Nothing is deleted; enabling it brings everything back.
+
+## Consent and leaving
+
+- Signing up needs a tick for age and the privacy policy. The database keeps the version agreed to and the time in `consents`.
+- After a change of meaning in the policy, change `PRIVACY_VERSION` in `src/lib/privacy/policy.ts`. Asking existing people again is not built yet.
+- People delete their own account on Profile. It removes the account and every row that names it, at once. Staff have to be made ordinary users first.
+- What is left before opening to the public: `docs/launch.md`.
 
 ## Dashboard
 

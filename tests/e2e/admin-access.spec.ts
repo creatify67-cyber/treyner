@@ -13,6 +13,7 @@ test('short passwords are stopped before anything is sent', async ({ page }) => 
   await page.goto('/en/sign-up')
   await page.getByLabel('Email').fill('someone@example.com')
   await page.getByLabel('Password').fill('short')
+  await page.getByRole('checkbox').check()
   await page.getByRole('button', { name: 'Create account' }).click()
   await expect(page.getByLabel('Password')).toBeFocused()
   await expect(page.getByTestId('form-message')).toHaveCount(0)

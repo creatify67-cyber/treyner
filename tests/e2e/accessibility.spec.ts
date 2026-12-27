@@ -38,7 +38,7 @@ const settled = async (page: Page, path: string) => {
   await page.waitForLoadState('networkidle')
 }
 
-const pages = ['', '/workouts', '/plans', '/exercises', '/progress', '/progress/body', '/history', '/my-plan', '/profile', '/credits', '/start', '/sign-in', '/sign-up', '/forgot-password', '/offline']
+const pages = ['', '/workouts', '/plans', '/exercises', '/progress', '/progress/body', '/history', '/my-plan', '/profile', '/credits', '/privacy', '/start', '/sign-in', '/sign-up', '/forgot-password', '/offline']
 
 // Russian has the longest words, Uzbek is the main language.
 for (const [scheme, prefix] of [['light', ''], ['dark', '/ru']] as const) {

@@ -34,6 +34,7 @@ const linkProblems = new Map([
 export function AuthForm({ kind, google = false }: { kind: keyof typeof kinds; google?: boolean }) {
   const t = useTranslations('Account')
   const problem = useTranslations('AuthProblem')
+  const privacy = useTranslations('Privacy')
   const locale = useLocale()
   const params = useSearchParams()
   const { action, title, submit, email, password } = kinds[kind]
@@ -97,11 +98,26 @@ export function AuthForm({ kind, google = false }: { kind: keyof typeof kinds; g
             required
           />
         )}
+        {kind === 'sign-up' && (
+          <label className="flex items-start gap-3 text-sm">
+            <input type="checkbox" name="consent" required className="mt-0.5 size-6 shrink-0 accent-primary" />
+            <span>
+              {privacy.rich('agree', {
+                link: (words) => (
+                  <Link href="/privacy" target="_blank" className={linkStyle}>
+                    {words}
+                  </Link>
+                ),
+              })}
+            </span>
+          </label>
+        )}
         <Button type="submit" disabled={pending || state.status === 'done'} className="h-11 text-base">
           {pending || state.status === 'done' ? t('wait') : t(submit)}
         </Button>
       </form>
-      {google && (
+      {/* Not on this form: Google would make the account without the consent. See docs/launch.md before switching it on. */}
+      {google && kind === 'sign-in' && (
         <form action={signInWithGoogle}>
           {hidden}
           <Button type="submit" variant="outline" className="h-11 w-full text-base">

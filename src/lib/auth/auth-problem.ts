@@ -9,7 +9,7 @@ const problems = {
   mfa_verification_failed: 'wrongCode',
 } as const
 
-export type AuthProblem = (typeof problems)[keyof typeof problems] | 'disabled' | 'unknown'
+export type AuthProblem = (typeof problems)[keyof typeof problems] | 'disabled' | 'consent' | 'unknown'
 
 /** Turns a Supabase error into the name of a translated message. */
 export function authProblem({ code }: { code?: string }): AuthProblem {

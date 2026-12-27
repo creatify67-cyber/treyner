@@ -80,7 +80,8 @@
     "badEmail": "That email address is not valid.",
     "unknown": "That did not work. Please try again.",
     "wrongCode": "That code is not right. Enter the newest one.",
-    "disabled": "This account has been switched off."
+    "disabled": "This account has been switched off.",
+    "consent": "Tick the box to agree before you go on."
   },
   "Admin": {
     "menu": "Admin menu",
@@ -760,5 +761,37 @@
     "iphoneAdd": "Choose “Add to Home Screen”. If it is not there, first tap the down arrow ⌄.",
     "iphoneConfirm": "Tap “Add”.",
     "iphoneSignIn": "The app works apart from Safari, so sign in once more. Workouts done without an account stay in Safari."
+  },
+  "Privacy": {
+    "title": "Privacy policy",
+    "draft": "This is a draft. It is not in force yet.",
+    "version": "Version of {day}",
+    "whoTitle": "Who is responsible",
+    "whoText": "{name} is responsible for your data. Questions and requests: {email}.",
+    "whatTitle": "What we keep",
+    "whatText": "• Your email and password. The password is stored scrambled; nobody can see it.\n• Your answers: goal, level, days a week, focus, equipment and language.\n• Workouts you finished, your plans, and the days you opened the app.\n• Weight and body measurements, if you enter them. You do not have to.\n• When you visit the site, server logs record technical data such as your IP address and browser.",
+    "whyTitle": "Why",
+    "whyText": "To make your plan, show your progress, estimate calories, sign you in and keep the app safe. We do not sell your data. The app has no ads and no tracking tools.",
+    "whereTitle": "Where it is kept",
+    "whereText": "Your account data is kept by Supabase, and the site runs on Vercel. Their servers are outside Uzbekistan. When you create an account, you agree to your data being sent there.",
+    "staffTitle": "Who can see it",
+    "staffText": "The app's administrators can see your email, your answers and the workouts you finished. Weight, measurements and calories are not shown on the admin pages. We give data to others only if the law requires it.",
+    "howLongTitle": "For how long",
+    "howLongText": "As long as you have an account. If you delete it, the data in it is deleted at once. Backups and the services' technical logs may hold it for some time longer. The log of changes by administrators keeps only the number of the account.",
+    "rightsTitle": "Your rights",
+    "rightsText": "You can ask for your data, correct it, delete it, and take back your consent. You delete your account yourself on the Profile page. For anything else, write to {email}.",
+    "phoneTitle": "On your phone",
+    "phoneText": "Without an account, your results stay on your phone and are not sent to us. If you sign in, they move to your account. Cookies are used only to keep you signed in and remember your language. Some pages are also kept on the phone so that the app works without a connection.",
+    "ageTitle": "Age",
+    "ageText": "Accounts are for people aged 18 or over. If somebody younger has made one, write to us and we will delete it.",
+    "changesTitle": "Changes",
+    "changesText": "If this policy changes, the new text and its date appear on this page. For important changes we ask for your consent again.",
+    "agree": "I am 18 or older and I agree to the <link>privacy policy</link>: the app stores my data, including weight and measurements if I enter them, and processes it on servers outside Uzbekistan.",
+    "delete": "Delete account",
+    "deleteText": "Your account and everything in it is deleted for good. This cannot be undone.",
+    "deleteSure": "Yes, delete everything",
+    "deleteKeep": "Keep it",
+    "deleteStaff": "This account can manage the app. Another administrator has to make it an ordinary one first.",
+    "deleteFailed": "Could not delete it. Check your connection and try again."
   }
 }
