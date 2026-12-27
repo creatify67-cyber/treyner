@@ -85,7 +85,7 @@ If a phone is lost:
 | `/progress/body` | Weight and measurements: chart, form and list |
 | `/history` | Finished workouts |
 | `/offline` | Shown in place of a page that cannot load: the workouts kept on this phone |
-| `/privacy` | The privacy policy. A draft until `src/lib/privacy/policy.ts` names who answers for the data |
+| `/privacy` | The privacy policy. A draft until `approved` is set in `src/lib/privacy/policy.ts` |
 | `/security`, `/sign-in/code` | Authenticators of staff, and the page that asks for a code |
 | `/admin` | Dashboard: accounts, daily active people, workouts, retention, top workouts |
 | `/admin/exercises`, `/admin/translations` | Exercises, and what is not translated yet |

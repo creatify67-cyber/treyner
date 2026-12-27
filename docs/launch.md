@@ -46,8 +46,8 @@ Yuristga savollar: baza Irlandiyada: bu davlat tan olinganlar roʻyxatida bormi;
 Siz:
 
 - [ ] Oltala pull request'ni 1-dan 6-gacha tartibda birlashtiring.
-- [ ] `src/lib/privacy/policy.ts` uchun ayting: kim javobgar (ism yoki firma) va aloqa emaili. Ular ochiq koʻrinadi.
-- [ ] Maxfiylik siyosatini uch tilda oʻqing, yuristga koʻrsating.
+- [x] Javobgar shaxs va aloqa emaili yozildi (`src/lib/privacy/policy.ts`).
+- [ ] Maxfiylik siyosatini uch tilda oʻqing, yuristga koʻrsating va tasdiqlang. Shundan keyin `approved` yoqiladi va “qoralama” belgisi yoʻqoladi.
 - [ ] Domen, Supabase Pro, Vercel Pro va Resend'ni oling.
 - [ ] Ikki dars qoralamasini oʻqing.
 - [ ] Oʻzingizga autentifikator qoʻshing (`/security`), keyin Sozlamalarda xodimlar kodini yoqing.
