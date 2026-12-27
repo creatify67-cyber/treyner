@@ -47,7 +47,8 @@ Siz:
 
 - [ ] Oltala pull request'ni 1-dan 6-gacha tartibda birlashtiring.
 - [x] Javobgar shaxs va aloqa emaili yozildi (`src/lib/privacy/policy.ts`).
-- [ ] Maxfiylik siyosatini uch tilda oʻqing, yuristga koʻrsating va tasdiqlang. Shundan keyin `approved` yoqiladi va “qoralama” belgisi yoʻqoladi.
+- [x] Maxfiylik siyosati tasdiqlandi (Soloxiddin, 27-dekabr).
+- [ ] Siyosatni va yuqoridagi savollarni yuristga koʻrsating.
 - [ ] Domen, Supabase Pro, Vercel Pro va Resend'ni oling.
 - [ ] Ikki dars qoralamasini oʻqing.
 - [ ] Oʻzingizga autentifikator qoʻshing (`/security`), keyin Sozlamalarda xodimlar kodini yoqing.
