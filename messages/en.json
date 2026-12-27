@@ -773,7 +773,7 @@
     "whyTitle": "Why",
     "whyText": "To make your plan, show your progress, estimate calories, sign you in and keep the app safe. We do not sell your data. The app has no ads and no tracking tools.",
     "whereTitle": "Where it is kept",
-    "whereText": "Your account data is kept by Supabase, and the site runs on Vercel. Their servers are outside Uzbekistan. When you create an account, you agree to your data being sent there.",
+    "whereText": "Your account data is kept in a Supabase database in Ireland. The site runs on Vercel, whose servers are also outside Uzbekistan. When you create an account, you agree to your data being sent there.",
     "staffTitle": "Who can see it",
     "staffText": "The app's administrators can see your email, your answers and the workouts you finished. Weight, measurements and calories are not shown on the admin pages. We give data to others only if the law requires it.",
     "howLongTitle": "For how long",

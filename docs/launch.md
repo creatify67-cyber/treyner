@@ -31,7 +31,7 @@ Manba: "Shaxsga doir maʼlumotlar toʻgʻrisida"gi OʻRQ-547-son qonun, lex.uz, 
 | 27¹ | Chet elda saqlash uchta shartdan biri bilan: tan olingan davlat, tasdiqlangan shartnoma shartlari yoki tasdiqlangan standartlar | **Hal qilinmagan, yurist uchun savol** |
 | 20 | Davlat reyestri faqat Oʻzbekistonda saqlanishi shart bazalar uchun | Bizning turdagi maʼlumotga tegishli emasga oʻxshaydi; yurist tasdiqlasin |
 
-Yuristga savollar: Supabase bazasi turgan davlat tan olinganlar roʻyxatida bormi; boʻlmasa qaysi shartnoma shartlari kerak; vazn va oʻlchamlar "salomatlik maʼlumoti"mi; saytdagi belgi yetarli rozilikmi.
+Yuristga savollar: baza Irlandiyada: bu davlat tan olinganlar roʻyxatida bormi; boʻlmasa qaysi shartnoma shartlari kerak; vazn va oʻlchamlar "salomatlik maʼlumoti"mi; saytdagi belgi yetarli rozilikmi.
 
 ## Zaxira va tiklash
 
@@ -55,10 +55,12 @@ Siz:
 
 Claude, ruxsatingizdan keyin:
 
-- [ ] `0012_consent_and_deletion.sql` ni Supabase'da ishlatish. **Kod chiqarilishidan oldin**, aks holda hisobni oʻchirish ishlamaydi va rozilik yozilmaydi.
+- [x] `0012_consent_and_deletion.sql` Supabase'da ishlatildi (27-dekabr).
 - [ ] Domenni ulash, Supabase'da Site URL va redirect manzillarini almashtirish.
 - [ ] Resend'ni Supabase'ga ulash; Gmail va Mail.ru'ga sinov xati; roʻyxatdan oʻtish va parolni tiklashni oxirigacha tekshirish.
-- [ ] Supabase Security Advisor natijalarini koʻrish; server va baza bir-biriga yaqin hududdami, tekshirish (sayt funksiyalari hozir Virjiniyada, iad1).
+- [x] Supabase Security Advisor: 0 xato, 10 ogohlantirish (27-dekabr). 9 tasi ataylab shunday: funksiyalar huquqni oʻzi tekshiradi, `tests/db` buni sinaydi. Qolgani pastdagi parol tekshiruvi.
+- [ ] Tarqalib ketgan parollarni rad etishni yoqish (Supabase, Authentication; Pro tarifi kerak boʻlishi mumkin).
+- [x] Sayt funksiyalari bazaga yaqin hududga koʻchirildi: Irlandiya, `vercel.json`. Keyingi chiqarishda kuchga kiradi.
 - [ ] Zaxiradan tiklash sinovi.
 - [ ] Saytni chiqarish va jonli tekshiruv.
 

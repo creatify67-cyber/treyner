@@ -773,7 +773,7 @@
     "whyTitle": "Nima uchun",
     "whyText": "Reja tuzish, natijalarni koʻrsatish, kaloriyani taxminlash, hisobga kirish va ilovani xavfsiz saqlash uchun. Maʼlumotlaringizni sotmaymiz. Ilovada reklama va kuzatuv vositalari yoʻq.",
     "whereTitle": "Qayerda saqlanadi",
-    "whereText": "Hisobingizdagi maʼlumotlar Supabase xizmatida, sayt esa Vercel xizmatida ishlaydi. Ularning serverlari Oʻzbekistondan tashqarida. Hisob ochayotganda maʼlumotlaringiz u yerga uzatilishiga rozilik berasiz.",
+    "whereText": "Hisobingizdagi maʼlumotlar Supabase xizmatining Irlandiyadagi bazasida saqlanadi. Sayt Vercel xizmatida ishlaydi, uning serverlari ham Oʻzbekistondan tashqarida. Hisob ochayotganda maʼlumotlaringiz u yerga uzatilishiga rozilik berasiz.",
     "staffTitle": "Kim koʻra oladi",
     "staffText": "Ilova administratorlari elektron pochtangiz, javoblaringiz va tugatgan mashgʻulotlaringizni koʻra oladi. Vazn, tana oʻlchamlari va kaloriyalar administrator sahifalarida koʻrsatilmaydi. Maʼlumotni boshqalarga faqat qonun talab qilsa beramiz.",
     "howLongTitle": "Qancha vaqt",
