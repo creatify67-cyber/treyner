@@ -77,7 +77,7 @@ Tartib muhim: avval baza, keyin Supabase tugmalari, keyin sayt, oxirida bot teks
 2. Supabase:
    - [x] Manual linking, OAuth Server (`/connect`), kod uzunligi 6, kod muddati 600 soniya (2-yanvar).
    - [x] Telegram (`custom:telegram`, bot `@treyner_login_bot`): Client ID va maxfiy kalit (2-yanvar).
-   - [ ] Telegram kodi: `0015_telegram_codes.sql`, `npm run bot:setup`, saytni chiqarish, `npm run bot:provider`, soʻng eski `custom:telegram` ni oʻchirib qoʻyish.
+   - [x] Telegram kodi (2-yanvar): `0015_telegram_codes.sql`, `npm run bot:setup -- --window`, saytni chiqarish, `npm run bot:provider`. Eski `custom:telegram` oʻchirib qoʻyildi.
    - [ ] Google: Client ID va maxfiy kalit.
    - [ ] Gmail orqali SMTP va parol xati.
 3. [x] `npm run app:register -- "Three Stops" https://three-stops.focus-system.workers.dev/api/treyner/callback`
