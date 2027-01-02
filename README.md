@@ -44,7 +44,7 @@ On Vercel the app needs only those that start with `NEXT_PUBLIC_`, and `ANTHROPI
 
 | Way | Where it is set up | How to switch it off |
 |---|---|---|
-| Telegram | @BotFather, Login Widget; Supabase, Authentication, Sign In / Providers, `custom:telegram` | Settings in the admin pages hides the button; disabling the provider in Supabase closes the way itself |
+| Telegram | @BotFather, Login Widget: the callback `https://<project>.supabase.co/auth/v1/callback` under Redirect URIs, and `https://<project>.supabase.co` under Trusted Origins (without it the button does nothing inside Telegram's own browser); Supabase, Authentication, Sign In / Providers, `custom:telegram` | Settings in the admin pages hides the button; disabling the provider in Supabase closes the way itself |
 | Google | Google Cloud, Google Auth Platform; Supabase, the same page, Google | The same two places |
 | Email, for accounts that exist | Supabase, Email | Supabase, Email. This also shuts out everybody who has no other way in |
 | New accounts with email | Settings in the admin pages, off by default | The same switch |
