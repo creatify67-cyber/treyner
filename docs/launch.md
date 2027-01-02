@@ -73,9 +73,9 @@ Siyosat oʻzgarsa, rozilik qayta soʻraladi: `PRIVACY_VERSION` va bazadagi `priv
 
 Tartib muhim: avval baza, keyin Supabase tugmalari, keyin sayt, oxirida bot tekshiruvi.
 
-1. [ ] `0014_sign_in.sql` SQL editor'da. Shundan to yangi sayt chiqquncha eski sayt yangi maʼlumot saqlay olmaydi; mashgʻulotlar telefonda kutib turadi.
-2. [ ] Supabase: Telegram (`custom:telegram`), Google, manual linking, OAuth Server (`/connect`), SMTP, parol xati, kod muddati 600 soniya.
+1. [x] `0014_sign_in.sql` SQL editor'da (2-yanvar). Shundan to yangi sayt chiqquncha eski sayt yangi maʼlumot saqlay olmaydi; mashgʻulotlar telefonda kutib turadi.
+2. [ ] Supabase: Telegram (`custom:telegram`), Google, manual linking, OAuth Server (`/connect`), SMTP, parol xati, kod uzunligi 6 (hozir 8), kod muddati 600 soniya.
 3. [ ] `npm run app:register -- "Three Stops" https://three-stops.focus-system.workers.dev/api/treyner/callback`
-4. [ ] Saytni chiqarish.
+4. [x] Saytni chiqarish (2-yanvar, `npx vercel deploy --prod`). Telegram va Google tugmalari Sozlamalarda oʻchiq turibdi; 2-qadamdan keyin yoqiladi.
 5. [ ] Turnstile: Vercel'da `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, qayta chiqarish, soʻng darhol Supabase'da yoqish.
 6. [ ] Haqiqiy telefonda: Telegram, Google, bosh ekrandagi ilova, Telegram va Instagram ichidagi havola.
