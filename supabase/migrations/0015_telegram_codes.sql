@@ -22,6 +22,9 @@ create table private.telegram_codes (
 );
 create index telegram_codes_by_person on private.telegram_codes (telegram_id);
 revoke all on private.telegram_pass, private.telegram_codes from public, anon, authenticated;
+-- Nobody has a way to these tables. Without any rule, this keeps it so if somebody ever gets one.
+alter table private.telegram_pass enable row level security;
+alter table private.telegram_codes enable row level security;
 
 create function private.check_telegram_pass(pass text) returns void
 language plpgsql stable security definer set search_path = ''
