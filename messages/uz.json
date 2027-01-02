@@ -58,18 +58,22 @@
     "passwordHint": "Kamida 8 ta belgi",
     "forgot": "Parolni unutdingizmi?",
     "resetTitle": "Parolni tiklash",
-    "sendLink": "Havola yuborish",
     "save": "Saqlash",
-    "google": "Google orqali davom etish",
     "noAccount": "Hisobingiz yoʻqmi?",
     "haveAccount": "Hisobingiz bormi?",
     "wait": "Kuting…",
     "admin": "Boshqaruv paneli",
     "sentSignUp": "{email} manziliga havola yubordik. Hisobni tasdiqlash uchun uni oching.",
-    "sentReset": "{email} uchun hisob mavjud boʻlsa, unga parolni tiklash havolasini yubordik.",
+    "sentReset": "{email} uchun hisob mavjud boʻlsa, unga olti xonali kod yubordik. Kodni shu yerga yozing. Xatni istalgan qurilmada ochish mumkin.",
     "linkExpired": "Havola eskirgan yoki avval ishlatilgan. Qaytadan urinib koʻring.",
-    "linkOtherBrowser": "Bu brauzerda yakunlab boʻlmadi. Hisobni tasdiqlayotgan boʻlsangiz, u tasdiqlandi: endi kiring. Parolni tiklash uchun esa havolani uni soʻragan brauzeringizda oching.",
-    "linkDisabled": "Bu hisob oʻchirib qoʻyilgan."
+    "linkOtherBrowser": "Bu brauzerda yakunlab boʻlmadi. Hisobni tasdiqlayotgan boʻlsangiz, u tasdiqlandi: endi kiring. Aks holda shu yerda qaytadan boshlang va brauzerni almashtirmang.",
+    "linkDisabled": "Bu hisob oʻchirib qoʻyilgan.",
+    "sendCode": "Kod yuborish",
+    "resetCode": "Xatdagi kod",
+    "sendAgain": "Yangi kod yuborish",
+    "continue": "Davom etish",
+    "linkCancelled": "Kirish oxiriga yetmadi. Hech narsa saqlanmadi. Qaytadan urinib koʻring yoki boshqa usulni tanlang.",
+    "linkFailed": "Kirib boʻlmadi. Bir daqiqadan keyin qayta urining yoki boshqa usulni tanlang."
   },
   "AuthProblem": {
     "wrongCredentials": "Elektron pochta yoki parol notoʻgʻri.",
@@ -81,7 +85,8 @@
     "unknown": "Amal bajarilmadi. Qaytadan urinib koʻring.",
     "wrongCode": "Bu kod toʻgʻri emas. Eng yangisini kiriting.",
     "disabled": "Bu hisob oʻchirib qoʻyilgan.",
-    "consent": "Davom etish uchun rozilik belgisini qoʻying."
+    "consent": "Davom etish uchun rozilik belgisini qoʻying.",
+    "robot": "Robot emasligingizni tekshirish tugamadi. Biroz kutib, qayta urinib koʻring."
   },
   "Admin": {
     "menu": "Boshqaruv menyusi",
@@ -559,7 +564,9 @@
     "codeText": "Autentifikator ilovasini oching va TREYNER uchun 6 xonali kodni kiriting.",
     "continue": "Davom etish",
     "lost": "Autentifikator yoʻqoldimi? Uni sayt egasi olib tashlay oladi.",
-    "backToAdmin": "Boshqaruvga qaytish"
+    "backToAdmin": "Boshqaruvga qaytish",
+    "needsEmail": "Kodlarni tekshiradigan Supabase uchun hisobda elektron pochta boʻlishi kerak. Siz Telegram orqali kirasiz, shuning uchun hisobingizda pochta yoʻq. Avval Profil sahifasida Google’ni qoʻshing, keyin shu yerga qayting.",
+    "toProfile": "Profilga oʻtish"
   },
   "Role": {
     "user": "Foydalanuvchi",
@@ -599,7 +606,8 @@
     "history": "Tugatilgan mashgʻulotlar",
     "private": "Vazn, oʻlchamlar va kaloriyalar shaxsiy: ular xodimlarga hech qachon koʻrsatilmaydi.",
     "noWorkouts": "Hali tugatilgan mashgʻulot yoʻq.",
-    "newest": "Eng yangi {shown} tasi, jami {total} ta."
+    "newest": "Eng yangi {shown} tasi, jami {total} ta.",
+    "ways": "Kirish usuli"
   },
   "Audit": {
     "title": "Oʻzgarishlar jurnali",
@@ -658,7 +666,14 @@
     "codeStop": "Hammadan soʻramaslik",
     "codeStopSure": "Ha, toʻxtatish",
     "codeFirst": "Avval oʻzingiz autentifikator qoʻshing va uning kodi bilan kiring.",
-    "codeLost": "Telefon yoʻqolsa, sayt egasi kompyuterida “npm run admin:reset-code” buyrugʻi autentifikatorni olib tashlaydi."
+    "codeLost": "Telefon yoʻqolsa, sayt egasi kompyuterida “npm run admin:reset-code” buyrugʻi autentifikatorni olib tashlaydi.",
+    "signIn": "Kirish usullari",
+    "telegram": "Telegram orqali kirish",
+    "telegramHint": "Oʻchirilsa, tugma yoʻqoladi. Boshqa kirish usuli yoʻqlar hisobiga kira olmaydi.",
+    "google": "Google orqali kirish",
+    "googleHint": "Oʻchirilsa, tugma yoʻqoladi. Boshqa kirish usuli yoʻqlar hisobiga kira olmaydi.",
+    "emailSignUp": "Elektron pochta bilan yangi hisob",
+    "emailSignUpHint": "Hammaga xat yetkazadigan pochta xizmati kerak. Pochta bilan hisob ochganlar har doim kira oladi."
   },
   "AppText": {
     "App-description": "Sayt tavsifi (qidiruv natijalarida)",
@@ -769,15 +784,15 @@
     "whoTitle": "Kim javobgar",
     "whoText": "Maʼlumotlaringiz uchun {name} javob beradi. Savol va soʻrovlar uchun: <email></email>.",
     "whatTitle": "Nimalarni saqlaymiz",
-    "whatText": "• Elektron pochtangiz va parolingiz. Parol shifrlangan holda turadi, uni hech kim koʻra olmaydi.\n• Javoblaringiz: maqsad, daraja, haftadagi kunlar, asosiy eʼtibor, jihozlar va til.\n• Tugatgan mashgʻulotlaringiz, rejalaringiz va ilovani qaysi kunlari ochganingiz.\n• Oʻzingiz kiritsangiz: vazn va tana oʻlchamlari. Ularni kiritish shart emas.\n• Saytga kirilganda server jurnaliga IP manzil va brauzer turi kabi texnik maʼlumotlar tushadi.",
+    "whatText": "• Qanday kirishingiz. Telegram orqali: Telegram’dagi raqamli ID (telefon raqami emas), ism, foydalanuvchi nomi va rasm. Google orqali: Google’dagi raqamli ID, ism, elektron pochta va rasm. Elektron pochta bilan: pochtangiz va parolingiz. Parol shifrlangan holda turadi, uni hech kim koʻra olmaydi.\n• Javoblaringiz: maqsad, daraja, haftadagi kunlar, asosiy eʼtibor, jihozlar va til.\n• Tugatgan mashgʻulotlaringiz, rejalaringiz va ilovani qaysi kunlari ochganingiz.\n• Oʻzingiz kiritsangiz: vazn va tana oʻlchamlari. Ularni kiritish shart emas.\n• Qaysi ilovalarni ulaganingiz va ularga nimani ulashganingiz.\n• Saytga kirilganda server jurnaliga IP manzil va brauzer turi kabi texnik maʼlumotlar tushadi.",
     "whyTitle": "Nima uchun",
     "whyText": "Reja tuzish, natijalarni koʻrsatish, kaloriyani taxminlash, hisobga kirish va ilovani xavfsiz saqlash uchun. Maʼlumotlaringizni sotmaymiz. Ilovada reklama va kuzatuv vositalari yoʻq.",
     "whereTitle": "Qayerda saqlanadi",
-    "whereText": "Hisobingizdagi maʼlumotlar Supabase xizmatining Irlandiyadagi bazasida saqlanadi. Sayt Vercel xizmatida ishlaydi, uning serverlari ham Oʻzbekistondan tashqarida. Hisob ochayotganda maʼlumotlaringiz u yerga uzatilishiga rozilik berasiz.",
+    "whereText": "Hisobingizdagi maʼlumotlar Supabase xizmatining Irlandiyadagi bazasida saqlanadi. Sayt Vercel xizmatida ishlaydi, uning serverlari ham Oʻzbekistondan tashqarida. Hisob ochayotganda maʼlumotlaringiz u yerga uzatilishiga rozilik berasiz.\nTelegram yoki Google orqali kirsangiz, ular TREYNER’dan foydalanayotganingizni biladi. Yangi parol uchun kodlar Google pochtasi orqali yuboriladi. Elektron pochta shakllarida Cloudflare robot emasligingizni tekshiradi va buning uchun IP manzil kabi texnik maʼlumotlarni koʻradi.",
     "staffTitle": "Kim koʻra oladi",
-    "staffText": "Ilova administratorlari elektron pochtangiz, javoblaringiz va tugatgan mashgʻulotlaringizni koʻra oladi. Vazn, tana oʻlchamlari va kaloriyalar administrator sahifalarida koʻrsatilmaydi. Maʼlumotni boshqalarga faqat qonun talab qilsa beramiz.",
+    "staffText": "Ilova administratorlari ismingiz, elektron pochtangiz, qanday kirishingiz, javoblaringiz va tugatgan mashgʻulotlaringizni koʻra oladi. Vazn, tana oʻlchamlari va kaloriyalar administrator sahifalarida koʻrsatilmaydi. Oʻzingiz ulagan ilovalardan tashqari, maʼlumotni boshqalarga faqat qonun talab qilsa beramiz.",
     "howLongTitle": "Qancha vaqt",
-    "howLongText": "Hisobingiz bor ekan, saqlaymiz. Hisobni oʻchirsangiz, undagi maʼlumotlar darhol oʻchadi. Zaxira nusxalarda va xizmatlarning texnik jurnallarida ular yana bir muddat qolishi mumkin. Administrator oʻzgarishlari jurnalida faqat hisobning raqami qoladi.",
+    "howLongText": "Hisobingiz bor ekan, saqlaymiz. Hisobni oʻchirsangiz, undagi maʼlumotlar darhol oʻchadi. Egasi bu siyosatga rozilik bermagan hisob 7 kundan keyin oʻchiriladi. Zaxira nusxalarda va xizmatlarning texnik jurnallarida maʼlumotlar yana bir muddat qolishi mumkin. Administrator oʻzgarishlari jurnalida faqat hisobning raqami qoladi.",
     "rightsTitle": "Huquqlaringiz",
     "rightsText": "Maʼlumotlaringizni soʻrash, tuzatish, oʻchirish va rozilikni qaytarib olish huquqiga egasiz. Hisobni Profil sahifasida oʻzingiz oʻchirasiz. Qolgan soʻrovlarni <email></email> manziliga yozing.",
     "phoneTitle": "Telefoningizda",
@@ -792,7 +807,9 @@
     "deleteSure": "Ha, hammasini oʻchirish",
     "deleteKeep": "Qoldirish",
     "deleteStaff": "Bu hisobning boshqaruv huquqi bor. Avval boshqa administrator uni oddiy foydalanuvchiga oʻtkazsin.",
-    "deleteFailed": "Oʻchirib boʻlmadi. Internetni tekshirib, qayta urinib koʻring."
+    "deleteFailed": "Oʻchirib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.",
+    "appsTitle": "Boshqa ilovalar",
+    "appsText": "Baʼzi boshqa ilovalarga TREYNER orqali kirishingiz mumkin. Bunday ilova hisobingiz raqami, ism, foydalanuvchi nomi, rasm va elektron pochtani koʻradi. Mashgʻulotlaringizni esa faqat oʻzingiz ulashsangiz koʻradi: kunlar va daqiqalar, oxirgi 90 kunda ishlagan mushaklar va haftada necha kun tanlaganingiz. Vazn va oʻlchamlarni hech qachon koʻrmaydi. Profil sahifasida istalgan payt ulashishni toʻxtatishingiz yoki ilovani uzishingiz mumkin. Ilova ungacha olgan maʼlumot unda oʻz qoidalari boʻyicha qoladi."
   },
   "Connect": {
     "title": "Three Stops’ga ulash",
@@ -808,5 +825,74 @@
     "copied": "Nusxalandi",
     "end": "Uzish",
     "failed": "Boʻlmadi. Qaytadan urinib koʻring."
+  },
+  "SignIn": {
+    "intro": "Hisobingiz yoʻqmi? Birinchi marta kirganingizda u ochiladi.",
+    "telegram": "Telegram orqali kirish",
+    "google": "Google orqali kirish",
+    "telegramAdd": "Telegram qoʻshish",
+    "googleAdd": "Google qoʻshish",
+    "withEmail": "Elektron pochta bilan",
+    "emailNote": "Elektron pochta va parol bilan hisob ochganlar uchun.",
+    "googleInApp": "Google bu ilova ichida ishlamaydi. Google orqali kirish uchun TREYNER’ni telefoningiz brauzerida oching.",
+    "openOutside": "Brauzerda ochish",
+    "copyAddress": "Manzilni nusxalash",
+    "copied": "Nusxalandi",
+    "ways": "Kirish usullari",
+    "whyAdd": "Ikkinchi usul boʻlsa, birinchisini yoʻqotsangiz ham mashgʻulotlaringiz qoladi.",
+    "remove": "Olib tashlash",
+    "removeSure": "Ha, olib tashlash",
+    "keep": "Qoldirish",
+    "name": {
+      "telegram": "Telegram",
+      "google": "Google",
+      "email": "Elektron pochta va parol",
+      "other": "Boshqa usul"
+    },
+    "result": {
+      "added": "Qoʻshildi. Endi u orqali ham kirishingiz mumkin.",
+      "removed": "Olib tashlandi. Endi u orqali kirib boʻlmaydi.",
+      "taken": "U boshqa TREYNER hisobiga ulangan, shuning uchun hech narsa oʻzgarmadi. Oʻsha hisob kerak boʻlmasa, unga kirib, Profil sahifasida oʻchiring va bu yerda qaytadan qoʻshing.",
+      "cancelled": "Oxiriga yetmadi, hech narsa qoʻshilmadi.",
+      "failed": "Amal bajarilmadi. Hech narsa oʻzgarmadi."
+    }
+  },
+  "Welcome": {
+    "title": "Avval bitta savol",
+    "titleAgain": "Maxfiylik siyosati oʻzgardi",
+    "changed": "Unga Telegram va Google orqali kirish hamda mashgʻulotlarni boshqa ilovalar bilan ulashish qoʻshildi. Oʻqib chiqib, qaytadan javob bering. Mashgʻulotlaringiz joyida.",
+    "agree": "Roziman, 18 yoshga toʻlganman",
+    "decline": "Rozi emasman",
+    "later": "Hozir emas, chiqish",
+    "declineNote": "Rozi boʻlmasangiz, hozir ochilgan hisob oʻchiriladi.",
+    "laterNote": "Chiqsangiz, hech narsa oʻchmaydi. Keyingi safar yana soʻraymiz."
+  },
+  "Apps": {
+    "title": "Ulangan ilovalar",
+    "share": "Mashgʻulotlarimni ulashish",
+    "shareNote": "Mashgʻulot kunlari, daqiqalar, oxirgi 90 kunda ishlagan mushaklar va haftalik maqsad. Oʻchirsangiz ham ilovaga kirganingizcha qolasiz.",
+    "disconnect": "Uzish",
+    "disconnectSure": "Ha, uzish",
+    "keep": "Qoldirish",
+    "failed": "Boʻlmadi. Qaytadan urinib koʻring.",
+    "ended": "Hozir hech narsa ulanmagan.",
+    "byCode": "Kod bilan ulangan. Mashgʻulot kunlari, daqiqalar, mushaklar va haftalik maqsadni koʻradi."
+  },
+  "Allow": {
+    "title": "{app} ilovasiga TREYNER orqali kirish",
+    "failed": "Boʻlmadi. Qaytadan urinib koʻring.",
+    "account": "TREYNER hisobingiz: {account}",
+    "ifShared": "Mashgʻulotlarni ulashsangiz, quyidagilarni koʻradi:",
+    "days": "qaysi kunlari va necha daqiqa shugʻullanganingiz",
+    "muscles": "oxirgi 90 kunda ishlagan mushaklaringiz",
+    "goal": "haftada necha kun tanlaganingiz",
+    "always": "Ikkala holda ham {app} hisobingizdagi ism, foydalanuvchi nomi, rasm va elektron pochtani koʻra oladi.",
+    "never": "Vazn va oʻlchamlaringizni hech qachon koʻrmaydi, TREYNER’da hech narsani oʻzgartira olmaydi.",
+    "share": "Kirish va mashgʻulotlarni ulashish",
+    "only": "Ulashmasdan kirish",
+    "no": "Bekor qilish",
+    "later": "{site} saytiga qaytasiz. Buni istalgan payt Profil sahifasida oʻzgartirasiz.",
+    "goneTitle": "Bu soʻrovning vaqti oʻtdi",
+    "gone": "Ilovaga qaytib, oʻsha yerdan qaytadan boshlang."
   }
 }

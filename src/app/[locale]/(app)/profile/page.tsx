@@ -1,21 +1,26 @@
 import { useTranslations } from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
 import { DeleteAccount } from '@/components/auth/delete-account'
 import { AccountLinks } from '@/components/auth/account-links'
+import { WaysIn } from '@/components/auth/ways-in'
+import { ConnectedApps } from '@/components/connected-apps'
 import { InstallHelp } from '@/components/install'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { ProfileAnswers } from '@/components/profile-answers'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Link } from '@/i18n/navigation'
 import { getCurrentUser } from '@/lib/auth/current-user'
+import { hasTrainingCode, listApps } from '@/lib/connect/apps'
 import { GUEST } from '@/lib/logs/types'
 import { getAnswers } from '@/lib/plans/user-queries'
+import { textParams } from '@/lib/search-params'
 import { supabaseConfig } from '@/lib/supabase/config'
 import { titled } from '@/i18n/title'
 
 export const generateMetadata = titled('Profile.title')
 
-export default function ProfilePage() {
+export default function ProfilePage({ searchParams }: PageProps<'/[locale]/profile'>) {
   const t = useTranslations('Profile')
   const credits = useTranslations('Credits')
   const privacy = useTranslations('Privacy')
@@ -28,6 +33,9 @@ export default function ProfilePage() {
           <AccountLinks />
         </Suspense>
       </section>
+      <Suspense>
+        <SignIns searchParams={searchParams} />
+      </Suspense>
       <Suspense fallback={<div className="min-h-48" />}>
         <Answers />
       </Suspense>
@@ -55,6 +63,23 @@ export default function ProfilePage() {
 }
 
 const smallLink = 'flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4'
+
+async function SignIns({ searchParams }: Pick<PageProps<'/[locale]/profile'>, 'searchParams'>) {
+  const user = supabaseConfig() ? await getCurrentUser() : null
+  if (!user) return null
+  const [t, apps, code, params] = await Promise.all([getTranslations('Apps'), listApps(), hasTrainingCode(user.id), searchParams])
+  return (
+    <>
+      <WaysIn user={user} result={textParams(params).ways} />
+      {(apps.length > 0 || code) && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-xl font-semibold">{t('title')}</h2>
+          <ConnectedApps apps={apps} code={code} />
+        </section>
+      )}
+    </>
+  )
+}
 
 async function Leave({ title }: { title: string }) {
   const user = supabaseConfig() ? await getCurrentUser() : null

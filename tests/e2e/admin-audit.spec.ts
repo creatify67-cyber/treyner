@@ -38,7 +38,7 @@ test('the log says who changed what, from what to what, and leads to it', async 
   await expect(entries).toHaveCount(1)
   await expect(entries).toContainText(editor.email)
   await expect(entries).toContainText('Changed')
-  await expect(entries).toContainText(/\w+ \d+, 2026, \d\d:\d\d/)
+  await expect(entries).toContainText(/\w+ \d+, \d{4}, \d\d:\d\d/)
   const change = entries.getByTestId('audit-change')
   await expect(change).toHaveCount(1)
   await expect(change).toContainText('category')

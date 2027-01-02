@@ -4,6 +4,7 @@ import { AdminLink } from '@/components/admin/admin-link'
 import { AiReadyProvider } from '@/components/admin/ai-ready'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { Link } from '@/i18n/navigation'
+import { labelOf } from '@/lib/auth/current-user'
 import { requireRole } from '@/lib/auth/require-role'
 
 // Nothing here may appear before we know who is asking, so the page waits for that check.
@@ -37,7 +38,7 @@ export default async function AdminLayout({ children }: LayoutProps<'/[locale]/a
         </nav>
         <div className="flex flex-col gap-4 md:mt-auto">
           <LanguageSwitcher />
-          <p className="truncate text-sm text-muted-foreground">{user.email}</p>
+          <p className="truncate text-sm text-muted-foreground">{labelOf(user)}</p>
           <Link href="/security" className="text-sm text-primary underline underline-offset-4">
             {security('title')}
           </Link>

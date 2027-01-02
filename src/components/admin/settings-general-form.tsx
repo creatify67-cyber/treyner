@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { TextField } from '@/components/text-field'
 import { Button } from '@/components/ui/button'
 import { saveGeneral } from '@/lib/settings/actions'
-import { flagNames, type GeneralSettings } from '@/lib/settings/types'
+import { featureFlags, signInFlags, type GeneralSettings } from '@/lib/settings/types'
 import { SaveMessage } from './save-message'
 import { useSave, type SharedVersion } from './use-save'
 
@@ -40,9 +40,10 @@ export function SettingsGeneralForm({ settings, version }: { settings: GeneralSe
           }}
         />
       </div>
-      <fieldset className="flex flex-col gap-3">
-        <legend className="mb-3 text-lg font-semibold">{t('features')}</legend>
-        {flagNames.map((name) => (
+      {([['features', featureFlags], ['signIn', signInFlags]] as const).map(([group, names]) => (
+      <fieldset key={group} className="flex flex-col gap-3">
+        <legend className="mb-3 text-lg font-semibold">{t(group)}</legend>
+        {names.map((name) => (
           <div key={name}>
             <label className="flex min-h-11 items-center gap-3">
               <input
@@ -63,6 +64,7 @@ export function SettingsGeneralForm({ settings, version }: { settings: GeneralSe
           </div>
         ))}
       </fieldset>
+      ))}
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" className="h-11 px-4 text-base" disabled={progress.saving}>
           {admin('save')}

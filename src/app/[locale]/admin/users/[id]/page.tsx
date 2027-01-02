@@ -6,6 +6,8 @@ import { UserAccount } from '@/components/admin/user-account'
 import { minutesOf } from '@/components/workout-card'
 import { formatFor } from '@/i18n/format'
 import { Link } from '@/i18n/navigation'
+import { labelOf } from '@/lib/auth/current-user'
+import { wayOf } from '@/lib/auth/methods'
 import { requireRole } from '@/lib/auth/require-role'
 import { oneOf } from '@/lib/search-params'
 import { tashkentDay } from '@/lib/tashkent'
@@ -20,9 +22,10 @@ export default async function UserPage({ params }: PageProps<'/[locale]/admin/us
   const me = await requireRole(['admin'])
   const user = await getUserDetails((await params).id)
   if (!user) notFound()
-  const [locale, t, profile, roleNames, languages, goalNames, levelNames, areas, equipment, library] = await Promise.all([
+  const [locale, t, signIn, profile, roleNames, languages, goalNames, levelNames, areas, equipment, library] = await Promise.all([
     getLocale(),
     getTranslations('Users'),
+    getTranslations('SignIn'),
     getTranslations('Profile'),
     getTranslations('Role'),
     getTranslations('LanguageName'),
@@ -43,7 +46,7 @@ export default async function UserPage({ params }: PageProps<'/[locale]/admin/us
         {t('title')}
       </Link>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h1 className="min-w-0 text-3xl font-bold break-words">{user.email}</h1>
+        <h1 className="min-w-0 text-3xl font-bold break-words">{labelOf({ id: user.id, email: user.email, name: user.displayName })}</h1>
         <span data-testid="user-state" className={user.disabled ? 'font-semibold text-destructive' : 'text-muted-foreground'}>
           {user.disabled ? t('disabled') : t('active')}
         </span>
@@ -57,6 +60,7 @@ export default async function UserPage({ params }: PageProps<'/[locale]/admin/us
             <Fact name={t('role')}>{roleNames(user.role)}</Fact>
             <Fact name={t('joined')}>{format.day(tashkentDay(user.joined), 'long')}</Fact>
             <Fact name={t('lastSignIn')}>{user.lastSignIn ? format.day(tashkentDay(user.lastSignIn), 'long') : t('never')}</Fact>
+            <Fact name={t('ways')}>{format.list(user.ways.map((provider) => signIn(`name.${wayOf(provider) ?? 'other'}`)))}</Fact>
             <Fact name={t('language')}>{languages(user.language)}</Fact>
             {goal && <Fact name={profile('goal')}>{goalNames(goal)}</Fact>}
             {level && <Fact name={profile('level')}>{levelNames(level)}</Fact>}

@@ -27,10 +27,20 @@ export default async function SecurityPage({ searchParams }: PageProps<'/[locale
           {t('mustAdd')}
         </p>
       )}
+      {/* Supabase names the account in the authenticator by its email, and refuses without one. */}
+      {!user.email ? (
+        <>
+          <p>{t('needsEmail')}</p>
+          <Link href="/profile" className="self-start inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+            {t('toProfile')}
+          </Link>
+        </>
+      ) : (
       <Authenticators
         list={(data?.totp ?? []).map((factor) => ({ id: factor.id, day: localDate(new Date(factor.created_at), 'Asia/Tashkent') }))}
         next={next ? safeNextPath(next) : getPathname({ href: '/security', locale })}
       />
+      )}
       {user.code === 'ok' && (
         <Link href="/admin" className="self-start inline-flex min-h-11 min-w-11 items-center text-primary underline underline-offset-4">
           {t('backToAdmin')}

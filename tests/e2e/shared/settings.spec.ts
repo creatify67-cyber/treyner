@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { problems, settled } from '../looks'
 import {
   hasSupabase, makePlan, makePublishedExercise, makeUser, makeWorkout, removeExercise, removePlan, removeUser, removeWorkout,
   service, signIn, type TestExercise, type TestUser,
@@ -99,4 +100,70 @@ test('asking a code of all staff needs one from yourself first', async ({ page }
   await expect(panel(page).getByText('First add an authenticator yourself and sign in with its code.')).toBeVisible()
   await panel(page).getByRole('link', { name: 'Sign-in codes' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sign-in codes')
+})
+
+const general = async (page: Page, name: string, on: boolean) => {
+  await page.goto('/en/admin/settings')
+  await panel(page).getByLabel(name, { exact: true }).setChecked(on)
+  await save(page)
+}
+
+test.describe('new accounts with email, once an admin opens them', () => {
+  test.beforeAll(async ({ browser }) => {
+    const page = await browser.newPage()
+    await signIn(page, admin, '/en/admin/settings')
+    await general(page, 'New accounts with email', true)
+    await page.close()
+  })
+  test.afterAll(async ({ browser }) => {
+    const page = await browser.newPage()
+    await signIn(page, admin, '/en/admin/settings')
+    await general(page, 'New accounts with email', false)
+    await page.close()
+  })
+
+  for (const prefix of ['', '/ru'])
+    test(`the form is easy to use on a small phone (${prefix || '/'})`, async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 740 })
+      await settled(page, `${prefix}/sign-up`)
+      await expect(page.getByRole('checkbox')).toBeVisible()
+      expect(await problems(page)).toEqual([])
+    })
+
+  test('nobody signs up without agreeing, and the policy is one tap away', async ({ page }) => {
+    await page.goto('/en/sign-up')
+    await page.getByLabel('Email').fill('someone@example.com')
+    await page.getByLabel('Password').fill('long enough')
+    const posts: string[] = []
+    page.on('request', (request) => request.method() === 'POST' && posts.push(request.url()))
+    await page.getByRole('button', { name: 'Create account' }).click()
+    await expect(page.getByRole('checkbox')).toBeFocused()
+    expect(posts).toEqual([])
+    // Also when somebody goes around the browser's own check.
+    await page.getByRole('checkbox').evaluate((box: HTMLInputElement) => (box.required = false))
+    await page.getByRole('button', { name: 'Create account' }).click()
+    await expect(page.getByTestId('form-message')).toHaveText('Tick the box to agree before you go on.')
+    await expect(page.getByRole('link', { name: 'privacy policy' })).toHaveAttribute('href', '/en/privacy')
+  })
+
+  test('short passwords are stopped before anything is sent', async ({ page }) => {
+    await page.goto('/en/sign-up')
+    await page.getByLabel('Email').fill('someone@example.com')
+    await page.getByLabel('Password').fill('short')
+    await page.getByRole('checkbox').check()
+    await page.getByRole('button', { name: 'Create account' }).click()
+    await expect(page.getByLabel('Password')).toBeFocused()
+    await expect(page.getByTestId('form-message')).toHaveCount(0)
+  })
+})
+
+test('a way to sign in that is switched off is not offered, and email stays', async ({ page }) => {
+  await signIn(page, admin, '/en/admin/settings')
+  await general(page, 'Sign in with Google', false)
+  await page.context().clearCookies()
+  await page.goto('/en/sign-in')
+  await expect(page.getByRole('button', { name: 'Continue with Telegram' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Continue with Google' })).toHaveCount(0)
+  await signIn(page, admin, '/en/admin/settings')
+  await general(page, 'Sign in with Google', true)
 })

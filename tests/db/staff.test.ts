@@ -24,13 +24,13 @@ beforeAll(async () => {
 })
 
 test('staff without an authenticator work as before', async () => {
-  expect(await t.as(editor, access)).toEqual({ role: 'editor', disabled: false, code: 'ok' })
+  expect(await t.as(editor, access)).toEqual({ role: 'editor', disabled: false, code: 'ok', agreed: true })
   expect(await t.as(editor, seesDrafts)).toBe(true)
 })
 
 test('staff with an authenticator are ordinary users until they give a code', async () => {
   await addAuthenticator(editor)
-  expect(await t.as(editor, access)).toEqual({ role: 'editor', disabled: false, code: 'needed' })
+  expect(await t.as(editor, access)).toEqual({ role: 'editor', disabled: false, code: 'needed', agreed: true })
   expect(await t.as(editor, seesDrafts)).toBe(false)
   // The app itself goes on working.
   await t.as(editor, (db) => db.query("update profiles set language = 'ru' where id = $1", [editor]))
@@ -48,7 +48,7 @@ test('an authenticator that was never confirmed changes nothing', async () => {
 
 test('a code never makes somebody more than they are', async () => {
   await addAuthenticator(user)
-  expect(await t.asWithCode(user, access)).toEqual({ role: 'user', disabled: false, code: 'ok' })
+  expect(await t.asWithCode(user, access)).toEqual({ role: 'user', disabled: false, code: 'ok', agreed: true })
   expect(await t.as(user, access)).toMatchObject({ code: 'ok' })
   expect(await t.asWithCode(user, seesDrafts)).toBe(false)
 })
@@ -68,7 +68,7 @@ test('only an admin who gave a code can ask it of all staff', async () => {
 test('once it is asked of all staff, those without an authenticator have to add one', async () => {
   await t.asWithCode(admin, turn(true))
   try {
-    expect(await t.as(editor, access)).toEqual({ role: 'editor', disabled: false, code: 'setup' })
+    expect(await t.as(editor, access)).toEqual({ role: 'editor', disabled: false, code: 'setup', agreed: true })
     expect(await t.as(editor, seesDrafts)).toBe(false)
     expect(await t.as(user, access)).toMatchObject({ code: 'ok' })
     // The admin is not locked out: a code still works, and turns it off again.

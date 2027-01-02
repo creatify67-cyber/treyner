@@ -5,7 +5,7 @@ import { approved, operator, PRIVACY_VERSION } from '@/lib/privacy/policy'
 
 export const generateMetadata = titled('Privacy.title')
 
-const sections = ['who', 'what', 'why', 'where', 'staff', 'howLong', 'rights', 'phone', 'age', 'changes'] as const
+const sections = ['who', 'what', 'why', 'where', 'staff', 'apps', 'howLong', 'rights', 'phone', 'age', 'changes'] as const
 
 export default function PrivacyPage() {
   const t = useTranslations('Privacy')

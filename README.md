@@ -26,10 +26,10 @@ Run `npm run keys` and paste each value when asked, or copy `.env.example` to `.
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase, Project Settings, API Keys (`sb_publishable_…`) | The app |
 | `SUPABASE_SECRET_KEY` | The same page (`sb_secret_…`) | Scripts and browser tests on your computer only. It skips every access rule, so never add it to Vercel |
 | `FIRST_ADMIN_EMAIL` | Your own email | `npm run admin:create` |
-| `NEXT_PUBLIC_GOOGLE_SIGNIN` | `true` once Google is set up in Supabase | Shows the Google button |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare, Turnstile (the public site key) | The check against bots on the email forms. Empty: no check |
 | `ANTHROPIC_API_KEY` | Optional. Claude Console, API keys | AI draft translations in the admin pages. Each draft costs a little; without the key the button is not shown |
 
-On Vercel the app needs only the two or three that start with `NEXT_PUBLIC_`, and `ANTHROPIC_API_KEY` if you want AI drafts there.
+On Vercel the app needs only those that start with `NEXT_PUBLIC_`, and `ANTHROPIC_API_KEY` if you want AI drafts there.
 
 ## Set up Supabase
 
@@ -39,6 +39,31 @@ On Vercel the app needs only the two or three that start with `NEXT_PUBLIC_`, an
 3. Run `npm run repdb:fetch` to download the pictures. They stay out of git.
 4. Run `npm run seed`. It is safe to run again: it never changes exercises that are already there.
 5. Run `npm run texts`. It adds our own texts for the 100 launch exercises in three languages, plus six starter workouts, two 30-day challenges and two mini-lessons, all as drafts. It is safe to run again: it keeps anything a person changed or reviewed, and it never publishes.
+
+## Signing in
+
+| Way | Where it is set up | How to switch it off |
+|---|---|---|
+| Telegram | @BotFather, Login Widget; Supabase, Authentication, Sign In / Providers, `custom:telegram` | Settings in the admin pages hides the button; disabling the provider in Supabase closes the way itself |
+| Google | Google Cloud, Google Auth Platform; Supabase, the same page, Google | The same two places |
+| Email, for accounts that exist | Supabase, Email | Supabase, Email. This also shuts out everybody who has no other way in |
+| New accounts with email | Settings in the admin pages, off by default | The same switch |
+| Sign in with Treyner | Supabase, Authentication, OAuth Server, path `/connect`; `npm run app:register` for each app | Supabase, OAuth Server for all apps; OAuth Apps for one |
+
+- The first sign-in makes the account, and `/welcome` asks for consent before anything else opens. The database saves nothing for somebody who has not agreed to the text in force. Accounts that never agreed are deleted after 7 days.
+- To ask everybody again after a change of the policy: change `PRIVACY_VERSION` in `src/lib/privacy/policy.ts` and `private.privacy_version()` in a new migration. A test compares them.
+- Passwords are reset with a code of six digits. In Supabase, Authentication, Emails, Reset password, the text has to contain `{{ .Token }}` and no link; the free plan allows changing it only with your own SMTP.
+- Another app's token can call one function, `my_training`. Every table has a rule "not for other apps", and every function that runs with database rights checks it. `tests/db/apps.test.ts` fails when a new table or function forgets. Such an app can still read the name, username, picture and email of the account from Supabase itself; the Allow screen says so.
+- Supabase makes no authenticator for an account without an email, so staff who came with Telegram add Google first.
+
+## Test on this computer
+
+```bash
+npm run db:start
+npm run test:e2e:local
+```
+
+The first starts a copy of Supabase here, without Docker. The second builds the app and runs the browser tests against that copy. Tests refuse to run against any other project. `npm run local -- next dev` opens the app with the copy; `tests/e2e/stand-in.ts` plays Telegram and Google there (`node tests/e2e/stand-in.ts`).
 
 ## Create the first admin
 
@@ -86,6 +111,8 @@ If a phone is lost:
 | `/history` | Finished workouts |
 | `/offline` | Shown in place of a page that cannot load: the workouts kept on this phone |
 | `/privacy` | The privacy policy. A draft until `approved` is set in `src/lib/privacy/policy.ts` |
+| `/welcome` | The question about the privacy policy and age, after the first sign-in and after a change |
+| `/connect` | Another app asks to sign in with Treyner; without a request, the older code for Three Stops |
 | `/security`, `/sign-in/code` | Authenticators of staff, and the page that asks for a code |
 | `/admin` | Dashboard: accounts, daily active people, workouts, retention, top workouts |
 | `/admin/exercises`, `/admin/translations` | Exercises, and what is not translated yet |

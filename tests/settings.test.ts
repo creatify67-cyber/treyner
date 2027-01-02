@@ -29,7 +29,7 @@ describe('withTexts', () => {
 describe('what comes from the database', () => {
   test('nothing, or nonsense, gives the defaults', () => {
     for (const row of [null, {}, { default_rest_seconds: 'x', flags: 3, texts: [] }]) expect(readSettings(row)).toEqual(defaultSettings)
-    expect(defaultSettings).toEqual({ defaultRestSeconds: 30, flags: { lessons: false, challenges: true }, texts: {} })
+    expect(defaultSettings).toEqual({ defaultRestSeconds: 30, flags: { lessons: false, challenges: true, telegram: true, google: true, emailSignUp: false }, texts: {} })
   })
   test('known values are taken, unknown ones dropped', () => {
     expect(
@@ -38,13 +38,13 @@ describe('what comes from the database', () => {
         flags: { lessons: true, challenges: 'no', other: true },
         texts: { uz: { 'Home.promo': 'Yangi', 'Home.dayOf': '{day}' }, de: { 'Home.promo': 'Neu' } },
       }),
-    ).toEqual({ defaultRestSeconds: 45, flags: { lessons: true, challenges: true }, texts: { uz: { 'Home.promo': 'Yangi' } } })
+    ).toEqual({ defaultRestSeconds: 45, flags: { lessons: true, challenges: true, telegram: true, google: true, emailSignUp: false }, texts: { uz: { 'Home.promo': 'Yangi' } } })
   })
 })
 
 describe('what admins send', () => {
   test('rest and flags', () => {
-    const good = { defaultRestSeconds: 0, flags: { lessons: true, challenges: false } }
+    const good = { defaultRestSeconds: 0, flags: { lessons: true, challenges: false, telegram: true, google: false, emailSignUp: false } }
     expect(parseGeneral(good)).toEqual(good)
     for (const rest of [-1, 301, 1.5, '30', null]) expect(parseGeneral({ ...good, defaultRestSeconds: rest })).toBeNull()
     expect(parseGeneral({ ...good, flags: { lessons: 'yes', challenges: true } })).toBeNull()

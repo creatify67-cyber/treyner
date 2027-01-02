@@ -25,7 +25,7 @@ export async function GET(_: Request, { params }: RouteContext<'/[locale]/admin/
   const file = toCsv([
     [t('email'), t('name'), t('role'), t('state'), t('joined'), t('lastSignIn'), t('workouts'), t('lastWorkout')],
     ...(data as UserRow[]).map((row) => [
-      row.email,
+      row.email ?? '',
       row.display_name ?? '',
       names(row.role),
       row.disabled ? t('disabled') : t('active'),

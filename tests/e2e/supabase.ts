@@ -1,17 +1,16 @@
 import type { Page } from '@playwright/test'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { PRIVACY_VERSION } from '../../src/lib/privacy/policy'
 
-try {
-  process.loadEnvFile('.env.local')
-} catch {
-  // CI has no keys; tests that need them are skipped there.
-}
-
+// The keys come from `npm run test:e2e:local`, which starts from the copy of Supabase on this computer.
+// .env.local is not read: it holds the live project, and tests make and remove people.
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
 const key = process.env.SUPABASE_SECRET_KEY
 
-/** True when the tests can use the development project. */
-export const hasSupabase = Boolean(url && key && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+const isLocal = Boolean(url && ['127.0.0.1', 'localhost'].includes(new URL(url).hostname))
+
+/** True when the tests can use the copy on this computer. Never true for a project other people use. */
+export const hasSupabase = Boolean(isLocal && key && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
 
 /** Tries again when the connection drops before an answer; an answer, good or bad, is passed on. */
 const patientFetch: typeof fetch = async (...request) => {
@@ -30,12 +29,17 @@ export const service = (): SupabaseClient =>
 
 export type TestUser = { id: string; email: string; password: string }
 
-export async function makeUser(role: 'user' | 'editor' | 'admin'): Promise<TestUser> {
+/** Somebody with an email and a password, who agreed to the privacy policy unless told otherwise. */
+export async function makeUser(role: 'user' | 'editor' | 'admin', agreedTo: string | null = PRIVACY_VERSION): Promise<TestUser> {
   const email = `e2e-${crypto.randomUUID()}@example.com`
   const password = crypto.randomUUID()
   const db = service()
   const { data, error } = await db.auth.admin.createUser({ email, password, email_confirm: true })
   if (error) throw error
+  if (agreedTo) {
+    const agreed = await db.from('consents').insert({ user_id: data.user.id, version: agreedTo })
+    if (agreed.error) throw agreed.error
+  }
   if (role !== 'user') {
     const changed = await db.from('user_roles').update({ role }).eq('user_id', data.user.id)
     if (changed.error) throw changed.error

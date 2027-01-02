@@ -5,6 +5,7 @@ import { TextField } from '@/components/text-field'
 import { Button } from '@/components/ui/button'
 import { formatFor } from '@/i18n/format'
 import { getPathname, Link } from '@/i18n/navigation'
+import { labelOf } from '@/lib/auth/current-user'
 import { requireRole } from '@/lib/auth/require-role'
 import { oneOf, pageParam, textParams } from '@/lib/search-params'
 import { tashkentDay } from '@/lib/tashkent'
@@ -82,9 +83,9 @@ export default async function UsersPage({ searchParams }: PageProps<'/[locale]/a
                 <tr key={row.id} className="border-b">
                   <td className="py-3 pr-4">
                     <Link href={`/admin/users/${row.id}`} prefetch={false} className="font-medium hover:underline">
-                      {row.email}
+                      {labelOf({ id: row.id, email: row.email, name: row.display_name })}
                     </Link>
-                    {row.display_name && <span className="block text-sm text-muted-foreground">{row.display_name}</span>}
+                    {row.email && row.display_name && <span className="block text-sm text-muted-foreground">{row.display_name}</span>}
                   </td>
                   <td className="py-3 pr-4">{names(row.role)}</td>
                   <td className="py-3 pr-4 whitespace-nowrap">{format.day(tashkentDay(row.joined), 'long')}</td>

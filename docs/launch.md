@@ -15,7 +15,7 @@ Jami: oyiga taxminan 45 dollar va domen.
 
 - **Supabase Pro eng muhimi.** Bepul tarifda zaxira nusxa yoʻq, bir hafta ishlatilmasa loyiha toʻxtab qoladi. Pro har kuni nusxa oladi va 7 kun saqlaydi.
 - **Vercel Pro.** Bepul Hobby tarifi faqat shaxsiy, notijorat ishlar uchun. Ilovadan daromad kutilsa, Pro shart. Hozir hisob Hobby tarifida.
-- **Email shart.** Supabase'ning oʻz pochtasi soatiga 2 ta xat yuboradi, u ham faqat jamoa aʼzolariga. Email ulanmasa, begona odam roʻyxatdan oʻta olmaydi. Resend uchun avval domen kerak.
+- **Kirish uchun email shart emas.** Odamlar Telegram yoki Google orqali kiradi. Yangi parol kodlari Gmail orqali yuboriladi. Email bilan yangi hisob ochish esa domen va Resend ulangach, Sozlamalardagi bitta tugma bilan yoqiladi.
 - `treyner.com` va `treyner.net` band. `treyner.fit` birinchi yil 2,99, keyin 28,13 dollar. `treyner.uz` boʻsh yoki bandligi tekshirilmagan.
 
 ## Qonun
@@ -24,7 +24,7 @@ Manba: "Shaxsga doir maʼlumotlar toʻgʻrisida"gi OʻRQ-547-son qonun, lex.uz, 
 
 | Modda | Nima deydi | Ilovada |
 |---|---|---|
-| 21, 25 | Sogʻliq maʼlumoti uchun yozma yoki elektron rozilik | Roʻyxatdan oʻtishda belgi; baza vaqtini va matn sanasini yozib qoʻyadi |
+| 21, 25 | Sogʻliq maʼlumoti uchun yozma yoki elektron rozilik | Birinchi kirishdan keyin bitta savol; rozi boʻlmaguncha baza hech narsa saqlamaydi, rozilik vaqti va matn sanasini yozib qoʻyadi |
 | 21 | Voyaga yetmaganlar uchun ota-ona roziligi | Hisob faqat 18 yoshdan |
 | 15 | Chet elga uzatish uchun rozilik | Shu belgining oʻzida aytilgan |
 | 31 | Soʻrovga koʻra maʼlumotni oʻchirish | Profil, Hisobni oʻchirish |
@@ -48,6 +48,7 @@ Siz:
 - [ ] Oltala pull request'ni 1-dan 6-gacha tartibda birlashtiring.
 - [x] Javobgar shaxs va aloqa emaili yozildi (`src/lib/privacy/policy.ts`).
 - [x] Maxfiylik siyosati tasdiqlandi (Soloxiddin, 27-dekabr).
+- [x] Yangi tahrir (2-yanvar: Telegram, Google, boshqa ilovalar) tasdiqlandi.
 - [ ] Siyosatni va yuqoridagi savollarni yuristga koʻrsating.
 - [ ] Domen, Supabase Pro, Vercel Pro va Resend'ni oling.
 - [ ] Ikki dars qoralamasini oʻqing.
@@ -66,6 +67,15 @@ Claude, ruxsatingizdan keyin:
 - [ ] Zaxiradan tiklash sinovi.
 - [ ] Saytni chiqarish va jonli tekshiruv.
 
-Hozircha yoqilmasin: **Google orqali kirish**. U hisobni rozilik belgisisiz ochadi, avval shunga joy qilish kerak. Shu bosqichgacha ochilgan hisoblarda ham rozilik yozuvi yoʻq; agar ular ichida begona odamlar boʻlsa, ulardan alohida soʻrash kerak.
+Siyosat oʻzgarsa, rozilik qayta soʻraladi: `PRIVACY_VERSION` va bazadagi `private.privacy_version()` birga oʻzgartiriladi.
 
-Siyosat muhim oʻzgarsa rozilikni qayta soʻrashni vaʼda qiladi. Bu hali qurilmagan; matnni birinchi marta oʻzgartirishdan oldin qurilishi kerak.
+## Kirishni ishga tushirish
+
+Tartib muhim: avval baza, keyin Supabase tugmalari, keyin sayt, oxirida bot tekshiruvi.
+
+1. [ ] `0014_sign_in.sql` SQL editor'da. Shundan to yangi sayt chiqquncha eski sayt yangi maʼlumot saqlay olmaydi; mashgʻulotlar telefonda kutib turadi.
+2. [ ] Supabase: Telegram (`custom:telegram`), Google, manual linking, OAuth Server (`/connect`), SMTP, parol xati, kod muddati 600 soniya.
+3. [ ] `npm run app:register -- "Three Stops" https://three-stops.focus-system.workers.dev/api/treyner/callback`
+4. [ ] Saytni chiqarish.
+5. [ ] Turnstile: Vercel'da `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, qayta chiqarish, soʻng darhol Supabase'da yoqish.
+6. [ ] Haqiqiy telefonda: Telegram, Google, bosh ekrandagi ilova, Telegram va Instagram ichidagi havola.

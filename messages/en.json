@@ -58,18 +58,22 @@
     "passwordHint": "At least 8 characters",
     "forgot": "Forgot your password?",
     "resetTitle": "Reset your password",
-    "sendLink": "Send link",
     "save": "Save",
-    "google": "Continue with Google",
     "noAccount": "No account yet?",
     "haveAccount": "Already have an account?",
     "wait": "Please wait…",
     "admin": "Admin",
     "sentSignUp": "We sent a link to {email}. Open it to confirm your account.",
-    "sentReset": "If {email} has an account, we sent it a link to reset the password.",
+    "sentReset": "If {email} has an account, we sent it a code of six digits. Type it here. It can be opened on any device.",
     "linkExpired": "That link has expired or was already used. Please try again.",
-    "linkOtherBrowser": "We could not finish in this browser. If you were confirming your account, it is confirmed: just sign in. To reset your password, open the link in the browser where you asked for it.",
-    "linkDisabled": "This account has been switched off."
+    "linkOtherBrowser": "We could not finish in this browser. If you were confirming your account, it is confirmed: just sign in. Otherwise start again here and stay in the same browser.",
+    "linkDisabled": "This account has been switched off.",
+    "sendCode": "Send code",
+    "resetCode": "Code from the email",
+    "sendAgain": "Send a new code",
+    "continue": "Continue",
+    "linkCancelled": "You did not finish signing in. Nothing was saved. Try again or choose another way.",
+    "linkFailed": "Signing in did not work. Try again in a minute or choose another way."
   },
   "AuthProblem": {
     "wrongCredentials": "Wrong email or password.",
@@ -81,7 +85,8 @@
     "unknown": "That did not work. Please try again.",
     "wrongCode": "That code is not right. Enter the newest one.",
     "disabled": "This account has been switched off.",
-    "consent": "Tick the box to agree before you go on."
+    "consent": "Tick the box to agree before you go on.",
+    "robot": "The check that you are not a robot did not finish. Wait a moment and try again."
   },
   "Admin": {
     "menu": "Admin menu",
@@ -559,7 +564,9 @@
     "codeText": "Open your authenticator app and enter the 6-digit code for TREYNER.",
     "continue": "Continue",
     "lost": "Lost your authenticator? The site's owner can remove it.",
-    "backToAdmin": "Back to admin"
+    "backToAdmin": "Back to admin",
+    "needsEmail": "Supabase, which checks the codes, needs an email on the account, and yours has none because you sign in with Telegram. Add Google in Profile first, then come back here.",
+    "toProfile": "Go to Profile"
   },
   "Role": {
     "user": "User",
@@ -599,7 +606,8 @@
     "history": "Finished workouts",
     "private": "Weight, measurements and calories are private and never shown to staff.",
     "noWorkouts": "No finished workouts yet.",
-    "newest": "The newest {shown} of {total}."
+    "newest": "The newest {shown} of {total}.",
+    "ways": "Signs in with"
   },
   "Audit": {
     "title": "Audit log",
@@ -658,7 +666,14 @@
     "codeStop": "Stop asking all staff",
     "codeStopSure": "Yes, stop",
     "codeFirst": "First add an authenticator yourself and sign in with its code.",
-    "codeLost": "If a phone is lost, “npm run admin:reset-code” on the site owner's computer removes the authenticator."
+    "codeLost": "If a phone is lost, “npm run admin:reset-code” on the site owner's computer removes the authenticator.",
+    "signIn": "Signing in",
+    "telegram": "Sign in with Telegram",
+    "telegramHint": "When off, the button is gone. People who have no other way in cannot sign in.",
+    "google": "Sign in with Google",
+    "googleHint": "When off, the button is gone. People who have no other way in cannot sign in.",
+    "emailSignUp": "New accounts with email",
+    "emailSignUpHint": "Needs an email service that reaches everybody. People who already have an email account can always sign in."
   },
   "AppText": {
     "App-description": "Site description (in search results)",
@@ -769,15 +784,15 @@
     "whoTitle": "Who is responsible",
     "whoText": "{name} is responsible for your data. Questions and requests: <email></email>.",
     "whatTitle": "What we keep",
-    "whatText": "• Your email and password. The password is stored scrambled; nobody can see it.\n• Your answers: goal, level, days a week, focus, equipment and language.\n• Workouts you finished, your plans, and the days you opened the app.\n• Weight and body measurements, if you enter them. You do not have to.\n• When you visit the site, server logs record technical data such as your IP address and browser.",
+    "whatText": "• How you sign in. With Telegram: your Telegram ID (a number, but not your phone number), name, username and picture. With Google: your Google ID, name, email and picture. With email: your email and password. The password is stored scrambled; nobody can see it.\n• Your answers: goal, level, days a week, focus, equipment and language.\n• Workouts you finished, your plans, and the days you opened the app.\n• Weight and body measurements, if you enter them. You do not have to.\n• Which apps you connected, and what you share with them.\n• When you visit the site, server logs record technical data such as your IP address and browser.",
     "whyTitle": "Why",
     "whyText": "To make your plan, show your progress, estimate calories, sign you in and keep the app safe. We do not sell your data. The app has no ads and no tracking tools.",
     "whereTitle": "Where it is kept",
-    "whereText": "Your account data is kept in a Supabase database in Ireland. The site runs on Vercel, whose servers are also outside Uzbekistan. When you create an account, you agree to your data being sent there.",
+    "whereText": "Your account data is kept in a Supabase database in Ireland. The site runs on Vercel, whose servers are also outside Uzbekistan. When you create an account, you agree to your data being sent there.\nIf you sign in with Telegram or Google, they learn that you use TREYNER. Codes for a new password are sent through Google’s mail. On the email forms, Cloudflare checks that you are not a robot and sees technical data such as your IP address for that.",
     "staffTitle": "Who can see it",
-    "staffText": "The app's administrators can see your email, your answers and the workouts you finished. Weight, measurements and calories are not shown on the admin pages. We give data to others only if the law requires it.",
+    "staffText": "The app’s administrators can see your name, your email, how you sign in, your answers and the workouts you finished. Weight, measurements and calories are not shown on the admin pages. Apart from the apps you connect yourself, we give data to others only if the law requires it.",
     "howLongTitle": "For how long",
-    "howLongText": "As long as you have an account. If you delete it, the data in it is deleted at once. Backups and the services' technical logs may hold it for some time longer. The log of changes by administrators keeps only the number of the account.",
+    "howLongText": "As long as you have an account. If you delete it, the data in it is deleted at once. An account whose owner never agreed to this policy is deleted after 7 days. Backups and the services’ technical logs may hold data for some time longer. The log of changes by administrators keeps only the number of the account.",
     "rightsTitle": "Your rights",
     "rightsText": "You can ask for your data, correct it, delete it, and take back your consent. You delete your account yourself on the Profile page. For anything else, write to <email></email>.",
     "phoneTitle": "On your phone",
@@ -792,7 +807,9 @@
     "deleteSure": "Yes, delete everything",
     "deleteKeep": "Keep it",
     "deleteStaff": "This account can manage the app. Another administrator has to make it an ordinary one first.",
-    "deleteFailed": "Could not delete it. Check your connection and try again."
+    "deleteFailed": "Could not delete it. Check your connection and try again.",
+    "appsTitle": "Other apps",
+    "appsText": "You can sign in to some other apps with TREYNER. Such an app sees your account’s number, name, username, picture and email. It sees your workouts only if you choose to share them: the days and minutes, the muscles of the last 90 days, and how many days a week you chose. It never sees weight or measurements. In Profile you can stop sharing or disconnect the app at any time. What an app received before that stays with it, under its own rules."
   },
   "Connect": {
     "title": "Connect to Three Stops",
@@ -808,5 +825,74 @@
     "copied": "Copied",
     "end": "Disconnect",
     "failed": "That did not work. Please try again."
+  },
+  "SignIn": {
+    "intro": "No account yet? It is made the first time you sign in.",
+    "telegram": "Continue with Telegram",
+    "google": "Continue with Google",
+    "telegramAdd": "Add Telegram",
+    "googleAdd": "Add Google",
+    "withEmail": "With email",
+    "emailNote": "For people who already have an account with an email and a password.",
+    "googleInApp": "Google does not work inside this app. Open TREYNER in your phone’s browser to sign in with Google.",
+    "openOutside": "Open in browser",
+    "copyAddress": "Copy the address",
+    "copied": "Copied",
+    "ways": "Ways to sign in",
+    "whyAdd": "With a second way in you keep your workouts if you lose the first.",
+    "remove": "Remove",
+    "removeSure": "Yes, remove",
+    "keep": "Keep it",
+    "name": {
+      "telegram": "Telegram",
+      "google": "Google",
+      "email": "Email and password",
+      "other": "Another way"
+    },
+    "result": {
+      "added": "Added. From now on you can sign in with it too.",
+      "removed": "Removed. You can no longer sign in with it.",
+      "taken": "It already opens another TREYNER account, so nothing was changed. If you do not need that account, sign in to it, delete it in Profile, and add it here again.",
+      "cancelled": "You did not finish, so nothing was added.",
+      "failed": "That did not work. Nothing was changed."
+    }
+  },
+  "Welcome": {
+    "title": "One question first",
+    "titleAgain": "We changed the privacy policy",
+    "changed": "It now covers signing in with Telegram and Google, and sharing workouts with other apps. Please read it and answer again. Your workouts are safe.",
+    "agree": "I agree, I am 18 or older",
+    "decline": "I do not agree",
+    "later": "Not now, sign out",
+    "declineNote": "If you do not agree, the account you just opened is deleted.",
+    "laterNote": "If you sign out, nothing is deleted. We will ask again next time."
+  },
+  "Apps": {
+    "title": "Connected apps",
+    "share": "Share my workouts",
+    "shareNote": "Workout days, minutes, muscles of the last 90 days, and your weekly goal. You stay signed in when this is off.",
+    "disconnect": "Disconnect",
+    "disconnectSure": "Yes, disconnect",
+    "keep": "Keep it",
+    "failed": "That did not work. Please try again.",
+    "ended": "Nothing is connected now.",
+    "byCode": "Connected by a code. It sees your workout days, minutes, muscles and weekly goal."
+  },
+  "Allow": {
+    "title": "Sign in to {app} with TREYNER",
+    "failed": "That did not work. Please try again.",
+    "account": "Your TREYNER account: {account}",
+    "ifShared": "If you share workouts, it sees:",
+    "days": "the days you worked out and for how many minutes",
+    "muscles": "the muscles you trained in the last 90 days",
+    "goal": "how many days a week you chose",
+    "always": "Either way, {app} can see the name, username, picture and email of your account.",
+    "never": "It never sees your weight or measurements, and it cannot change anything in TREYNER.",
+    "share": "Sign in and share my workouts",
+    "only": "Sign in without sharing",
+    "no": "Cancel",
+    "later": "You go back to {site}. You can change this at any time in Profile.",
+    "goneTitle": "This request has run out",
+    "gone": "Go back to the app and start again there."
   }
 }

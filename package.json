@@ -10,13 +10,18 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "db:start": "supabase start --runtime native --exclude realtime,functions,studio,analytics,pooler",
+    "db:stop": "supabase stop",
+    "local": "node scripts/with-local.ts",
     "test:e2e": "playwright test",
+    "test:e2e:local": "node scripts/with-local.ts playwright test",
     "repdb:fetch": "node scripts/fetch-repdb.ts",
     "keys": "bash scripts/set-keys.sh",
     "seed": "node --env-file=.env.local scripts/seed-exercises.ts",
     "texts": "node --env-file=.env.local scripts/import-texts.ts",
     "admin:create": "node --env-file=.env.local scripts/make-first-admin.ts",
-    "admin:reset-code": "node --env-file=.env.local scripts/reset-admin-code.ts"
+    "admin:reset-code": "node --env-file=.env.local scripts/reset-admin-code.ts",
+    "app:register": "node --env-file=.env.local scripts/register-app.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -43,6 +48,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "supabase": "^3.8.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"

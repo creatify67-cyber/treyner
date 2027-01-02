@@ -22,11 +22,15 @@ export default defineConfig({
     // These change what every page shows, so they wait for the rest. Alone: --project=shared --no-deps
     { name: 'shared', testMatch: 'shared/**', dependencies: ['app'], workers: 1 },
   ],
-  webServer: {
-    command: `npm run build && npm run start -- -p ${port}`,
-    port,
-    timeout: 120_000,
-    // Locally a running server on this port is reused, for quick runs while working. CI always builds.
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: [
+    {
+      command: `npm run build && npm run start -- -p ${port}`,
+      port,
+      timeout: 120_000,
+      // Locally a running server on this port is reused, for quick runs while working. CI always builds.
+      reuseExistingServer: !process.env.CI,
+    },
+    // Takes the place of Telegram and Google.
+    { command: 'node tests/e2e/stand-in.ts', port: 4455, reuseExistingServer: !process.env.CI },
+  ],
 })

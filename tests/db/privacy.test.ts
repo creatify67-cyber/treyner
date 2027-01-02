@@ -28,8 +28,8 @@ test.each([null, {}, { privacy_version: 'yes' }, { privacy_version: null }, { pr
 
 test('people read only their own consent, and nobody writes or removes one by hand', async () => {
   const id = await signUp({ privacy_version: '2026-12-27' })
-  const read = (who: string | null) => t.as(who, async (db) => (await db.query('select user_id from consents')).rows.length)
-  expect([await read(id), await read(anna)]).toEqual([1, 0])
+  const read = (who: string | null) => t.as(who, async (db) => (await db.query<{ user_id: string }>('select user_id from consents')).rows.map((row) => row.user_id))
+  expect([await read(id), await read(anna)]).toEqual([[id], [anna]])
   await expect(read(null)).rejects.toThrow(/permission denied/)
   for (const sql of ["insert into consents (version) values ('2026-12-27')", 'delete from consents', "update consents set version = '2020-01-01'"])
     await expect(t.as(id, (db) => db.query(sql))).rejects.toThrow(/permission denied/)

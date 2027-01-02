@@ -9,14 +9,10 @@ test('signed-out visitor to /admin lands on sign-in and keeps the address', asyn
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Вход')
 })
 
-test('short passwords are stopped before anything is sent', async ({ page }) => {
-  await page.goto('/en/sign-up')
-  await page.getByLabel('Email').fill('someone@example.com')
-  await page.getByLabel('Password').fill('short')
-  await page.getByRole('checkbox').check()
-  await page.getByRole('button', { name: 'Create account' }).click()
-  await expect(page.getByLabel('Password')).toBeFocused()
-  await expect(page.getByTestId('form-message')).toHaveCount(0)
+test('while email sign-up is off, its address leads to signing in and keeps where to go next', async ({ page }) => {
+  await page.goto('/en/sign-up?next=/en/history')
+  await expect(page).toHaveURL(/\/en\/sign-in\?next=%2Fen%2Fhistory$/)
+  await expect(page.getByRole('button', { name: 'Create account' })).toHaveCount(0)
 })
 
 test.describe('with accounts', () => {
