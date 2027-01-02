@@ -793,5 +793,20 @@
     "deleteKeep": "Qoldirish",
     "deleteStaff": "Bu hisobning boshqaruv huquqi bor. Avval boshqa administrator uni oddiy foydalanuvchiga oʻtkazsin.",
     "deleteFailed": "Oʻchirib boʻlmadi. Internetni tekshirib, qayta urinib koʻring."
+  },
+  "Connect": {
+    "title": "Three Stops’ga ulash",
+    "what": "Three Stops mashgʻulot kunlaringizni, ularning davomiyligini, oxirgi 90 kunda ishlagan mushaklaringizni va haftada necha kun tanlaganingizni koʻradi.",
+    "not": "U ismingizni, emailingizni, vazningizni va oʻlchamlaringizni koʻrmaydi, bu yerda hech narsani oʻzgartira olmaydi.",
+    "allow": "Ruxsat berish",
+    "again": "Yangi kod olish",
+    "isOn": "Three Stops ulangan. Yangi kod olinsa, eskisi ishlamaydi.",
+    "ready": "Kodingiz tayyor.",
+    "open": "Three Stops’ni ochish",
+    "orCopy": "Yoki kodni nusxalab, Three Stops’ga qoʻying:",
+    "copy": "Kodni nusxalash",
+    "copied": "Nusxalandi",
+    "end": "Uzish",
+    "failed": "Boʻlmadi. Qaytadan urinib koʻring."
   }
 }

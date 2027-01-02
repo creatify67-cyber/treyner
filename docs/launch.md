@@ -57,6 +57,7 @@ Siz:
 Claude, ruxsatingizdan keyin:
 
 - [x] `0012_consent_and_deletion.sql` Supabase'da ishlatildi (27-dekabr).
+- [x] `0013_training_link.sql` Supabase'da ishlatildi (2-yanvar). `/connect` sahifasi ilovada hech qayerdan ochilmaydi; uni boshqalarga ochishdan oldin maxfiylik siyosatiga yozing.
 - [ ] Domenni ulash, Supabase'da Site URL va redirect manzillarini almashtirish.
 - [ ] Resend'ni Supabase'ga ulash; Gmail va Mail.ru'ga sinov xati; roʻyxatdan oʻtish va parolni tiklashni oxirigacha tekshirish.
 - [x] Supabase Security Advisor: 0 xato, 10 ogohlantirish (27-dekabr). 9 tasi ataylab shunday: funksiyalar huquqni oʻzi tekshiradi, `tests/db` buni sinaydi. Qolgani pastdagi parol tekshiruvi.

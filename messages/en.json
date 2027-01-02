@@ -793,5 +793,20 @@
     "deleteKeep": "Keep it",
     "deleteStaff": "This account can manage the app. Another administrator has to make it an ordinary one first.",
     "deleteFailed": "Could not delete it. Check your connection and try again."
+  },
+  "Connect": {
+    "title": "Connect to Three Stops",
+    "what": "Three Stops will see your workout days, their minutes, the muscles you trained in the last 90 days, and how many days a week you chose.",
+    "not": "It can’t see your name, email, weight or measurements, and it can’t change anything here.",
+    "allow": "Allow",
+    "again": "Make a new code",
+    "isOn": "Three Stops is connected. A new code ends the old one.",
+    "ready": "Your code is ready.",
+    "open": "Open Three Stops",
+    "orCopy": "Or copy the code and paste it in Three Stops:",
+    "copy": "Copy code",
+    "copied": "Copied",
+    "end": "Disconnect",
+    "failed": "That did not work. Please try again."
   }
 }
