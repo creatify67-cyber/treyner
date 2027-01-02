@@ -78,9 +78,9 @@ Tartib muhim: avval baza, keyin Supabase tugmalari, keyin sayt, oxirida bot teks
    - [x] Manual linking, OAuth Server (`/connect`), kod uzunligi 6, kod muddati 600 soniya (2-yanvar).
    - [x] Telegram (`custom:telegram`, bot `@treyner_login_bot`): Client ID va maxfiy kalit (2-yanvar).
    - [x] Telegram kodi (2-yanvar): `0015_telegram_codes.sql`, `npm run bot:setup -- --window`, saytni chiqarish, `npm run bot:provider`. Eski `custom:telegram` oʻchirib qoʻyildi.
-   - [ ] Google: Client ID va maxfiy kalit.
+   - [x] Google (2-yanvar): Google Cloud loyihasi `creatify-501913`, mijoz "Treyner web". Admin hisobiga ulandi.
    - [ ] Gmail orqali SMTP va parol xati.
 3. [x] `npm run app:register -- "Three Stops" https://three-stops.focus-system.workers.dev/api/treyner/callback`
-4. [x] Saytni chiqarish (2-yanvar, `npx vercel deploy --prod`). Telegram tugmasi yoqilgan (2-yanvar). Google tugmasi Sozlamalarda oʻchiq turibdi; 2-qadamdan keyin yoqiladi.
+4. [x] Saytni chiqarish (2-yanvar, `npx vercel deploy --prod`). Telegram va Google tugmalari yoqilgan (2-yanvar).
 5. [ ] Turnstile: Vercel'da `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, qayta chiqarish, soʻng darhol Supabase'da yoqish.
 6. [ ] Haqiqiy telefonda: Telegram, Google, bosh ekrandagi ilova, Telegram va Instagram ichidagi havola.
