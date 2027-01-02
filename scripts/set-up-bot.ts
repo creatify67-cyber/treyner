@@ -1,8 +1,9 @@
 // Connects the Telegram bot to the live site: npm run bot:setup
 // Asks for the bot's token without showing it and hands it to Vercel; it is not kept on this computer.
-// Safe to run again, for example after @BotFather made a new token. The site has to be released after it.
+// On a Mac, npm run bot:setup -- --copied takes the token that was just copied, and empties the clipboard.
+// Run it again after @BotFather made a new token: it replaces the one on Vercel. The site has to be released after it.
 import { createClient } from '@supabase/supabase-js'
-import { spawnSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { appendFileSync, chmodSync } from 'node:fs'
 import { BOT, CHANNEL } from '../src/lib/telegram/config.ts'
@@ -35,8 +36,14 @@ async function askHidden(question: string): Promise<string> {
   return typed.trim()
 }
 
-const token = await askHidden(`Paste the token of @${BOT} from @BotFather and press Enter. It stays hidden.\n> `)
-if (!/^\d+:[\w-]{30,}$/.test(token)) throw new Error('That does not look like the token of a bot. Nothing was changed.')
+const copied = process.argv.includes('--copied')
+const token = copied
+  ? execFileSync('pbpaste', { encoding: 'utf8' }).trim()
+  : await askHidden(`Paste the token of @${BOT} from @BotFather and press Enter. It stays hidden.\n> `)
+if (!/^\d+:[\w-]{30,}$/.test(token)) {
+  throw new Error(copied ? 'What you copied last is not the token of a bot. Copy the token in @BotFather, then run this again. Nothing was changed.' : 'That does not look like the token of a bot. Nothing was changed.')
+}
+if (copied) execFileSync('pbcopy', { input: '' })
 
 async function telegram<T>(method: string, body: object = {}): Promise<T> {
   const response = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
@@ -68,8 +75,9 @@ if (error) throw new Error(`The database did not take the pass: ${error.message}
 console.log('The database knows the site.')
 
 for (const [name, value] of [['TELEGRAM_BOT_TOKEN', token], ['SIGN_IN_KEY', key]]) {
-  // Over standard input, so the value is in no list of running programs.
-  const { status, stderr } = spawnSync('npx', ['vercel', 'env', 'add', name, 'production', '--force', '--sensitive'], { input: value, encoding: 'utf8' })
+  // Over standard input, so the value is in no list of running programs. Whoever runs this and types the token
+  // has said that an older one may go, which is what --confirm-name tells Vercel.
+  const { status, stderr } = spawnSync('npx', ['vercel', 'env', 'add', name, '--environment', 'production', '--force', '--confirm-name', name, '--sensitive'], { input: value, encoding: 'utf8' })
   if (status !== 0) throw new Error(`Vercel did not take ${name}: ${stderr.replaceAll(value, '…').trim().split('\n').at(-1)}`)
 }
 console.log('Vercel has the two keys.')
