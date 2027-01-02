@@ -6,7 +6,7 @@ const items = [
   { href: '/', key: 'home', Icon: House, also: ['/my-plan'] },
   { href: '/workouts', key: 'library', Icon: Dumbbell, also: ['/plans', '/exercises', '/lessons'] },
   { href: '/progress', key: 'progress', Icon: ChartColumn, also: ['/history'] },
-  { href: '/profile', key: 'profile', Icon: UserRound, also: ['/credits'] },
+  { href: '/profile', key: 'profile', Icon: UserRound, also: ['/credits', '/privacy'] },
 ] as const
 
 const isCurrent = ({ href, also }: (typeof items)[number], pathname: string | null) =>

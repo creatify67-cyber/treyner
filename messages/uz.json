@@ -80,7 +80,8 @@
     "badEmail": "Bu elektron pochta manzili notoʻgʻri.",
     "unknown": "Amal bajarilmadi. Qaytadan urinib koʻring.",
     "wrongCode": "Bu kod toʻgʻri emas. Eng yangisini kiriting.",
-    "disabled": "Bu hisob oʻchirib qoʻyilgan."
+    "disabled": "Bu hisob oʻchirib qoʻyilgan.",
+    "consent": "Davom etish uchun rozilik belgisini qoʻying."
   },
   "Admin": {
     "menu": "Boshqaruv menyusi",
@@ -760,5 +761,52 @@
     "iphoneAdd": "Add to Home Screen (На экран «Домой») ni tanlang. Koʻrinmasa, avval pastga qaragan ⌄ tugmasini bosing.",
     "iphoneConfirm": "Add (Добавить) ni bosing.",
     "iphoneSignIn": "Ilova Safaridan alohida ishlaydi: hisobingizga yana bir marta kiring. Hisobsiz qilingan mashgʻulotlar Safarida qoladi."
+  },
+  "Privacy": {
+    "title": "Maxfiylik siyosati",
+    "draft": "Bu qoralama. U hali kuchga kirmagan.",
+    "version": "{day} tahriri",
+    "whoTitle": "Kim javobgar",
+    "whoText": "Maʼlumotlaringiz uchun {name} javob beradi. Savol va soʻrovlar uchun: <email></email>.",
+    "whatTitle": "Nimalarni saqlaymiz",
+    "whatText": "• Elektron pochtangiz va parolingiz. Parol shifrlangan holda turadi, uni hech kim koʻra olmaydi.\n• Javoblaringiz: maqsad, daraja, haftadagi kunlar, asosiy eʼtibor, jihozlar va til.\n• Tugatgan mashgʻulotlaringiz, rejalaringiz va ilovani qaysi kunlari ochganingiz.\n• Oʻzingiz kiritsangiz: vazn va tana oʻlchamlari. Ularni kiritish shart emas.\n• Saytga kirilganda server jurnaliga IP manzil va brauzer turi kabi texnik maʼlumotlar tushadi.",
+    "whyTitle": "Nima uchun",
+    "whyText": "Reja tuzish, natijalarni koʻrsatish, kaloriyani taxminlash, hisobga kirish va ilovani xavfsiz saqlash uchun. Maʼlumotlaringizni sotmaymiz. Ilovada reklama va kuzatuv vositalari yoʻq.",
+    "whereTitle": "Qayerda saqlanadi",
+    "whereText": "Hisobingizdagi maʼlumotlar Supabase xizmatining Irlandiyadagi bazasida saqlanadi. Sayt Vercel xizmatida ishlaydi, uning serverlari ham Oʻzbekistondan tashqarida. Hisob ochayotganda maʼlumotlaringiz u yerga uzatilishiga rozilik berasiz.",
+    "staffTitle": "Kim koʻra oladi",
+    "staffText": "Ilova administratorlari elektron pochtangiz, javoblaringiz va tugatgan mashgʻulotlaringizni koʻra oladi. Vazn, tana oʻlchamlari va kaloriyalar administrator sahifalarida koʻrsatilmaydi. Maʼlumotni boshqalarga faqat qonun talab qilsa beramiz.",
+    "howLongTitle": "Qancha vaqt",
+    "howLongText": "Hisobingiz bor ekan, saqlaymiz. Hisobni oʻchirsangiz, undagi maʼlumotlar darhol oʻchadi. Zaxira nusxalarda va xizmatlarning texnik jurnallarida ular yana bir muddat qolishi mumkin. Administrator oʻzgarishlari jurnalida faqat hisobning raqami qoladi.",
+    "rightsTitle": "Huquqlaringiz",
+    "rightsText": "Maʼlumotlaringizni soʻrash, tuzatish, oʻchirish va rozilikni qaytarib olish huquqiga egasiz. Hisobni Profil sahifasida oʻzingiz oʻchirasiz. Qolgan soʻrovlarni <email></email> manziliga yozing.",
+    "phoneTitle": "Telefoningizda",
+    "phoneText": "Hisobsiz foydalansangiz, natijalar faqat telefoningizda turadi va bizga yuborilmaydi. Hisobga kirsangiz, ular hisobingizga oʻtadi. Cookie fayllari faqat hisobga kirish va tilni eslab qolish uchun ishlatiladi. Internetsiz ishlashi uchun baʼzi sahifalar ham telefonda saqlanadi.",
+    "ageTitle": "Yosh",
+    "ageText": "Hisob 18 yoshga toʻlganlar uchun. Agar yoshroq odam hisob ochgan boʻlsa, bizga yozing, uni oʻchiramiz.",
+    "changesTitle": "Oʻzgarishlar",
+    "changesText": "Siyosat oʻzgarsa, yangi matn va sanasi shu sahifada chiqadi. Muhim oʻzgarishlar uchun roziligingizni qayta soʻraymiz.",
+    "agree": "18 yoshga toʻlganman. <link>Maxfiylik siyosati</link>ga roziman: ilova maʼlumotlarimni, jumladan oʻzim kiritadigan vazn va oʻlchamlarni saqlaydi va ularni Oʻzbekistondan tashqaridagi serverlarda ishlatadi.",
+    "delete": "Hisobni oʻchirish",
+    "deleteText": "Hisob va undagi barcha maʼlumotlar butunlay oʻchadi. Qaytarib boʻlmaydi.",
+    "deleteSure": "Ha, hammasini oʻchirish",
+    "deleteKeep": "Qoldirish",
+    "deleteStaff": "Bu hisobning boshqaruv huquqi bor. Avval boshqa administrator uni oddiy foydalanuvchiga oʻtkazsin.",
+    "deleteFailed": "Oʻchirib boʻlmadi. Internetni tekshirib, qayta urinib koʻring."
+  },
+  "Connect": {
+    "title": "Three Stops’ga ulash",
+    "what": "Three Stops mashgʻulot kunlaringizni, ularning davomiyligini, oxirgi 90 kunda ishlagan mushaklaringizni va haftada necha kun tanlaganingizni koʻradi.",
+    "not": "U ismingizni, emailingizni, vazningizni va oʻlchamlaringizni koʻrmaydi, bu yerda hech narsani oʻzgartira olmaydi.",
+    "allow": "Ruxsat berish",
+    "again": "Yangi kod olish",
+    "isOn": "Three Stops ulangan. Yangi kod olinsa, eskisi ishlamaydi.",
+    "ready": "Kodingiz tayyor.",
+    "open": "Three Stops’ni ochish",
+    "orCopy": "Yoki kodni nusxalab, Three Stops’ga qoʻying:",
+    "copy": "Kodni nusxalash",
+    "copied": "Nusxalandi",
+    "end": "Uzish",
+    "failed": "Boʻlmadi. Qaytadan urinib koʻring."
   }
 }

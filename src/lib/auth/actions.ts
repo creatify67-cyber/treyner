@@ -5,6 +5,7 @@ import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { getPathname } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
+import { PRIVACY_VERSION } from '@/lib/privacy/policy'
 import { createServerSupabase } from '@/lib/supabase/server'
 import { authProblem, type AuthProblem } from './auth-problem'
 import { readAccess } from './current-user'
@@ -49,12 +50,14 @@ export async function signIn(_: AuthState, form: FormData): Promise<AuthState> {
 
 export async function signUp(_: AuthState, form: FormData): Promise<AuthState> {
   const { email, password, next } = readForm(form)
+  if (form.get('consent') !== 'on') return { status: 'problem', problem: 'consent', email }
   if (password.length < 8) return { status: 'problem', problem: 'weakPassword', email }
   const supabase = await createServerSupabase()
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: await callbackUrl(next) },
+    // The database writes the consent down when it makes the account.
+    options: { emailRedirectTo: await callbackUrl(next), data: { privacy_version: PRIVACY_VERSION } },
   })
   if (error) return { status: 'problem', problem: authProblem(error), email }
   if (data.session) return { status: 'done', next }

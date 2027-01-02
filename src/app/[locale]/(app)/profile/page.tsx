@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { Suspense } from 'react'
+import { DeleteAccount } from '@/components/auth/delete-account'
 import { AccountLinks } from '@/components/auth/account-links'
 import { InstallHelp } from '@/components/install'
 import { LanguageSwitcher } from '@/components/language-switcher'
@@ -17,6 +18,7 @@ export const generateMetadata = titled('Profile.title')
 export default function ProfilePage() {
   const t = useTranslations('Profile')
   const credits = useTranslations('Credits')
+  const privacy = useTranslations('Privacy')
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-8 px-4 py-6">
       <h1 className="text-3xl font-bold">{t('title')}</h1>
@@ -37,10 +39,32 @@ export default function ProfilePage() {
         </div>
       </section>
       <InstallHelp />
-      <Link href="/credits" className="flex min-h-11 items-center self-start text-sm text-muted-foreground underline underline-offset-4">
-        {credits('title')}
-      </Link>
+      <Suspense>
+        <Leave title={privacy('delete')} />
+      </Suspense>
+      <div className="flex flex-wrap gap-x-6">
+        <Link href="/privacy" className={smallLink}>
+          {privacy('title')}
+        </Link>
+        <Link href="/credits" className={smallLink}>
+          {credits('title')}
+        </Link>
+      </div>
     </main>
+  )
+}
+
+const smallLink = 'flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4'
+
+async function Leave({ title }: { title: string }) {
+  const user = supabaseConfig() ? await getCurrentUser() : null
+  return (
+    user && (
+      <section className="flex flex-col gap-2">
+        <h2 className="text-xl font-semibold">{title}</h2>
+        <DeleteAccount owner={user.id} />
+      </section>
+    )
   )
 }
 

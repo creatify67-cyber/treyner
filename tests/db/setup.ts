@@ -15,7 +15,7 @@ const supabaseStandIn = `
   create schema auth;
   grant usage on schema auth to anon, authenticated, service_role;
   create table auth.users (
-    id uuid primary key default gen_random_uuid(), email text,
+    id uuid primary key default gen_random_uuid(), email text, raw_user_meta_data jsonb,
     created_at timestamptz default now(), last_sign_in_at timestamptz
   );
   create type auth.factor_status as enum ('unverified', 'verified');
