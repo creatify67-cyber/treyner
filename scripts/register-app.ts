@@ -12,7 +12,8 @@ if (!name || !callback || new URL(callback).protocol !== 'https:') throw new Err
 const { oauth } = createClient(url, key, { auth: { persistSession: false } }).auth.admin
 const { data: known, error: unreadable } = await oauth.listClients()
 if (unreadable) throw unreadable
-if (known.clients.some((client) => client.client_name === name)) throw new Error(`"${name}" is registered already. See Supabase, Authentication, OAuth Apps.`)
+// With no app yet, Supabase answers without a list.
+if ((known.clients ?? []).some((client) => client.client_name === name)) throw new Error(`"${name}" is registered already. See Supabase, Authentication, OAuth Apps.`)
 
 const { data, error } = await oauth.createClient({ client_name: name, redirect_uris: [callback] })
 if (error) throw error
