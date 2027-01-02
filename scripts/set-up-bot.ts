@@ -1,6 +1,7 @@
 // Connects the Telegram bot to the live site: npm run bot:setup
 // Asks for the bot's token without showing it and hands it to Vercel; it is not kept on this computer.
-// On a Mac, npm run bot:setup -- --copied takes the token that was just copied, and empties the clipboard.
+// On a Mac, npm run bot:setup -- --copied takes the token that was just copied, and empties the clipboard;
+// npm run bot:setup -- --window asks in a window instead of the terminal.
 // Run it again after @BotFather made a new token: it replaces the one on Vercel. The site has to be released after it.
 import { createClient } from '@supabase/supabase-js'
 import { execFileSync, spawnSync } from 'node:child_process'
@@ -36,11 +37,43 @@ async function askHidden(question: string): Promise<string> {
   return typed.trim()
 }
 
+/** The same in a window of the Mac. */
+function askInWindow(question: string): string {
+  const { status, stdout } = spawnSync('osascript', [
+    '-e', 'on run argv', '-e', 'activate',
+    '-e', 'text returned of (display dialog (item 1 of argv) default answer "" with hidden answer with title "TREYNER" buttons {"Bekor qilish", "OK"} default button "OK" cancel button "Bekor qilish")',
+    '-e', 'end run', question,
+  ], { encoding: 'utf8' })
+  if (status !== 0) throw new Error('The window was closed. Nothing was changed.')
+  return stdout.trim()
+}
+
 const copied = process.argv.includes('--copied')
-const token = copied
-  ? execFileSync('pbpaste', { encoding: 'utf8' }).trim()
-  : await askHidden(`Paste the token of @${BOT} from @BotFather and press Enter. It stays hidden.\n> `)
-if (!/^\d+:[\w-]{30,}$/.test(token)) {
+const looksRight = (text: string) => /^\d+:[\w-]{30,}$/.test(text)
+
+/** Asks in the window until Telegram knows the token, and says each time what was wrong. */
+async function askUntilRight(): Promise<string> {
+  const question = `@${BOT} tokenini shu yerga qo\u02bbying (Command+V) va OK bosing. U nuqtalar bo\u02bblib ko\u02bbrinadi.`
+  for (let trouble = ''; ; ) {
+    const typed = askInWindow(trouble + question)
+    if (!looksRight(typed)) {
+      trouble = 'Bu token emas. Token raqamlar bilan boshlanadi va o\u02bbrtasida ikki nuqta bor.\n\n'
+      continue
+    }
+    const answer = await fetch(`https://api.telegram.org/bot${typed}/getMe`).then((response) => response.status, () => 0)
+    if (answer === 200) return typed
+    trouble = answer === 401
+      ? 'Telegram bu tokenni tanimadi: u eskirgan yoki to\u02bbliq emas. BotFather yuborgan ENG OXIRGI tokenni nusxalang.\n\n'
+      : 'Telegram javob bermadi. Internetni tekshirib, qayta urining.\n\n'
+  }
+}
+
+const token = process.argv.includes('--window')
+  ? await askUntilRight()
+  : copied
+    ? execFileSync('pbpaste', { encoding: 'utf8' }).trim()
+    : await askHidden(`Paste the token of @${BOT} from @BotFather and press Enter. It stays hidden.\n> `)
+if (!looksRight(token)) {
   throw new Error(copied ? 'What you copied last is not the token of a bot. Copy the token in @BotFather, then run this again. Nothing was changed.' : 'That does not look like the token of a bot. Nothing was changed.')
 }
 if (copied) execFileSync('pbcopy', { input: '' })
