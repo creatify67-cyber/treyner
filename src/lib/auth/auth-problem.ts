@@ -11,7 +11,7 @@ const problems = {
   captcha_failed: 'robot',
 } as const
 
-export type AuthProblem = (typeof problems)[keyof typeof problems] | 'disabled' | 'consent' | 'unknown'
+export type AuthProblem = (typeof problems)[keyof typeof problems] | 'oldCode' | 'disabled' | 'consent' | 'unknown'
 
 /** Turns a Supabase error into the name of a translated message. */
 export function authProblem({ code }: { code?: string }): AuthProblem {

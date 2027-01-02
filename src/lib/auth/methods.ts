@@ -11,7 +11,7 @@ export type Way = Method | 'email'
  * sign in to the real ones by machine.
  */
 export const providers = {
-  telegram: process.env.TELEGRAM_PROVIDER ?? 'custom:telegram',
+  telegram: process.env.TELEGRAM_PROVIDER ?? 'custom:telegram-bot',
   google: process.env.GOOGLE_PROVIDER ?? 'google',
 } as Record<Method, Provider>
 

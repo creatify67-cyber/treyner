@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
 import { addLogs, apiAs, hasSupabase, makeUser, service, signIn, type TestUser } from './supabase'
+import { buttonsOf, codeIn, follow, giveCode, inbox, startFrom, tap, useBot, write } from './telegram'
 import { totp } from './totp'
 
 // Telegram and Google are played by tests/e2e/stand-in.ts; everything after them is the real thing.
@@ -27,7 +28,7 @@ const allow = async (page: Page, who: Person) => {
 const enter = async (page: Page, service: 'Telegram' | 'Google', who: Person, next = '/en/profile') => {
   await page.goto(`/en/sign-in?next=${encodeURIComponent(next)}`)
   await page.getByRole('button', { name: `Continue with ${service}` }).click()
-  await allow(page, who)
+  await (service === 'Telegram' ? useBot : allow)(page, who)
 }
 const agree = async (page: Page) => {
   await expect(page).toHaveURL(/\/en\/welcome/)
@@ -36,7 +37,7 @@ const agree = async (page: Page) => {
 /** The account somebody's own number at Telegram or Google opens, straight from the database. */
 const accountOf = async (who: Person) => {
   const { data } = await service().auth.admin.listUsers({ perPage: 1000 })
-  const found = data.users.filter((user) => user.user_metadata.full_name === who.name || user.email === who.email)
+  const found = data.users.filter((user) => (user.user_metadata.full_name ?? user.user_metadata.name) === who.name || user.email === who.email)
   for (const { id } of found) if (!made.includes(id)) made.push(id)
   return found
 }
@@ -86,7 +87,7 @@ test('somebody who does not agree leaves nothing behind', async ({ page }) => {
 
 test('somebody who cancels halfway is told, and can go on', async ({ page }) => {
   await page.goto('/en/sign-in?next=/en/history')
-  await page.getByRole('button', { name: 'Continue with Telegram' }).click()
+  await page.getByRole('button', { name: 'Continue with Google' }).click()
   await page.getByRole('button', { name: 'Cancel' }).click()
   await expect(page).toHaveURL(/\/en\/sign-in\?next=%2Fen%2Fhistory&link=cancelled/)
   await expect(page.getByTestId('form-message')).toHaveText('You did not finish signing in. Nothing was saved. Try again or choose another way.')
@@ -102,8 +103,9 @@ test('a disabled account stays shut, whichever way it is opened', async ({ page 
   await page.goto('/en/profile')
   await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible()
   await enter(page, 'Telegram', who)
-  await expect(page).toHaveURL(/\/en\/sign-in\?link=disabled/)
   await expect(page.getByTestId('form-message')).toHaveText('This account has been switched off.')
+  await page.goto('/en/profile')
+  await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible()
 })
 
 test('people from before the policy changed agree again and keep everything', async ({ page }) => {
@@ -132,7 +134,7 @@ test.describe('adding and removing ways to sign in', () => {
 
   const add = async (page: Page, method: 'Telegram' | 'Google', who: Person) => {
     await page.getByRole('button', { name: `Add ${method}` }).click()
-    await allow(page, who)
+    await (method === 'Telegram' ? useBot : allow)(page, who)
   }
 
   test('Telegram added to an email account opens the same account, and can go again', async ({ page, browser }) => {
@@ -231,6 +233,75 @@ test.describe('a new password by code', () => {
   })
 })
 
+test.describe('the bot', () => {
+  const ask = async (page: Page, next = '/en/profile') => {
+    await page.goto(`/en/sign-in?next=${encodeURIComponent(next)}`)
+    await page.getByRole('button', { name: 'Continue with Telegram' }).click()
+    return startFrom(page)
+  }
+  const message = (page: Page) => page.getByTestId('form-message')
+
+  test('asks a stranger to follow the channel first, and sends the code after', async ({ page }) => {
+    const who = person()
+    const start = await ask(page)
+    await write(page, who, start)
+    const [first] = await inbox(page, who.number)
+    expect(codeIn(first)).toBeUndefined()
+    expect(first.text).toContain('follow our channel first')
+    const [channel, joined] = buttonsOf(first)
+    expect(channel.url).toBe('https://t.me/Salohiddinsvlog')
+
+    const early = crypto.randomUUID()
+    await tap(page, who, joined.callback_data!, early)
+    expect((await inbox(page, early))[0].text).toContain('You do not follow the channel yet')
+    expect(await inbox(page, who.number)).toHaveLength(1)
+
+    await follow(page, who)
+    await tap(page, who, joined.callback_data!)
+    const code = codeIn((await inbox(page, who.number))[1])!
+    await giveCode(page, `${code.slice(0, 3)} ${code.slice(3)}`)
+    await agree(page)
+    await expect(page).toHaveURL(/\/en\/profile$/)
+    await accountOf(who)
+  })
+
+  test('a wrong code, a used one and one from another browser open nothing', async ({ page, browser }) => {
+    const who = person()
+    await follow(page, who)
+    const start = await ask(page)
+    await write(page, who, start)
+    const code = codeIn((await inbox(page, who.number))[0])!
+    await giveCode(page, code === '000000' ? '111111' : '000000')
+    await expect(message(page)).toHaveText('That code is not right. Enter the newest one.')
+
+    const other = await (browser as Browser).newPage()
+    await ask(other)
+    await giveCode(other, code)
+    await expect(message(other)).toHaveText('That code no longer works. Get a new one from the bot and type it here.')
+    await other.close()
+    expect(await accountOf(who)).toEqual([])
+
+    // The newest code is the one that counts.
+    await write(page, who, start)
+    const newest = codeIn((await inbox(page, who.number))[1])!
+    await giveCode(page, newest)
+    await agree(page)
+    await expect(page).toHaveURL(/\/en\/profile$/)
+    expect(await accountOf(who)).toHaveLength(1)
+  })
+
+  test('listens only to Telegram', async ({ page }) => {
+    const who = person()
+    for (const secret of ['', 'guess', '0'.repeat(64)]) expect((await write(page, who, '/start', secret)).status()).toBe(401)
+    expect(await inbox(page, who.number)).toEqual([])
+  })
+
+  test('the page does not open without having been asked for', async ({ page }) => {
+    await page.goto('/en/sign-in/telegram?next=/en/history')
+    await expect(page).toHaveURL(/\/en\/sign-in\?next=%2Fen%2Fhistory$/)
+  })
+})
+
 test.describe('inside other apps', () => {
   test.use({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22G86 Instagram 400.0.0 (iPhone15,2)' })
   test('Google gives way to the phone’s browser, and Telegram works', async ({ page }) => {
@@ -238,7 +309,7 @@ test.describe('inside other apps', () => {
     await expect(page.getByTestId('open-outside')).toContainText('Google does not work inside this app.')
     await expect(page.getByRole('button', { name: 'Continue with Google' })).toHaveCount(0)
     await page.getByRole('button', { name: 'Continue with Telegram' }).click()
-    await expect(page.getByRole('heading', { name: 'Stand-in for telegram' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Open the bot' })).toBeVisible()
   })
 })
 

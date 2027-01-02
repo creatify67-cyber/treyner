@@ -86,7 +86,8 @@
     "wrongCode": "Bu kod toʻgʻri emas. Eng yangisini kiriting.",
     "disabled": "Bu hisob oʻchirib qoʻyilgan.",
     "consent": "Davom etish uchun rozilik belgisini qoʻying.",
-    "robot": "Robot emasligingizni tekshirish tugamadi. Biroz kutib, qayta urinib koʻring."
+    "robot": "Robot emasligingizni tekshirish tugamadi. Biroz kutib, qayta urinib koʻring.",
+    "oldCode": "Bu kod endi ishlamaydi. Botdan yangi kod oling va uni shu yerga yozing."
   },
   "Admin": {
     "menu": "Boshqaruv menyusi",
@@ -784,7 +785,7 @@
     "whoTitle": "Kim javobgar",
     "whoText": "Maʼlumotlaringiz uchun {name} javob beradi. Savol va soʻrovlar uchun: <email></email>.",
     "whatTitle": "Nimalarni saqlaymiz",
-    "whatText": "• Qanday kirishingiz. Telegram orqali: Telegram’dagi raqamli ID (telefon raqami emas), ism, foydalanuvchi nomi va rasm. Google orqali: Google’dagi raqamli ID, ism, elektron pochta va rasm. Elektron pochta bilan: pochtangiz va parolingiz. Parol shifrlangan holda turadi, uni hech kim koʻra olmaydi.\n• Javoblaringiz: maqsad, daraja, haftadagi kunlar, asosiy eʼtibor, jihozlar va til.\n• Tugatgan mashgʻulotlaringiz, rejalaringiz va ilovani qaysi kunlari ochganingiz.\n• Oʻzingiz kiritsangiz: vazn va tana oʻlchamlari. Ularni kiritish shart emas.\n• Qaysi ilovalarni ulaganingiz va ularga nimani ulashganingiz.\n• Saytga kirilganda server jurnaliga IP manzil va brauzer turi kabi texnik maʼlumotlar tushadi.",
+    "whatText": "• Qanday kirishingiz. Telegram orqali: Telegram’dagi raqamli ID (telefon raqami emas), ism va foydalanuvchi nomi. Kodni botimiz yuboradi va undan oldin kanalimizga obuna boʻlganingizni tekshiradi; tekshiruv natijasini saqlamaymiz. Google orqali: Google’dagi raqamli ID, ism, elektron pochta va rasm. Elektron pochta bilan: pochtangiz va parolingiz. Parol shifrlangan holda turadi, uni hech kim koʻra olmaydi.\n• Javoblaringiz: maqsad, daraja, haftadagi kunlar, asosiy eʼtibor, jihozlar va til.\n• Tugatgan mashgʻulotlaringiz, rejalaringiz va ilovani qaysi kunlari ochganingiz.\n• Oʻzingiz kiritsangiz: vazn va tana oʻlchamlari. Ularni kiritish shart emas.\n• Qaysi ilovalarni ulaganingiz va ularga nimani ulashganingiz.\n• Saytga kirilganda server jurnaliga IP manzil va brauzer turi kabi texnik maʼlumotlar tushadi.",
     "whyTitle": "Nima uchun",
     "whyText": "Reja tuzish, natijalarni koʻrsatish, kaloriyani taxminlash, hisobga kirish va ilovani xavfsiz saqlash uchun. Maʼlumotlaringizni sotmaymiz. Ilovada reklama va kuzatuv vositalari yoʻq.",
     "whereTitle": "Qayerda saqlanadi",
@@ -792,7 +793,7 @@
     "staffTitle": "Kim koʻra oladi",
     "staffText": "Ilova administratorlari ismingiz, elektron pochtangiz, qanday kirishingiz, javoblaringiz va tugatgan mashgʻulotlaringizni koʻra oladi. Vazn, tana oʻlchamlari va kaloriyalar administrator sahifalarida koʻrsatilmaydi. Oʻzingiz ulagan ilovalardan tashqari, maʼlumotni boshqalarga faqat qonun talab qilsa beramiz.",
     "howLongTitle": "Qancha vaqt",
-    "howLongText": "Hisobingiz bor ekan, saqlaymiz. Hisobni oʻchirsangiz, undagi maʼlumotlar darhol oʻchadi. Egasi bu siyosatga rozilik bermagan hisob 7 kundan keyin oʻchiriladi. Zaxira nusxalarda va xizmatlarning texnik jurnallarida maʼlumotlar yana bir muddat qolishi mumkin. Administrator oʻzgarishlari jurnalida faqat hisobning raqami qoladi.",
+    "howLongText": "Hisobingiz bor ekan, saqlaymiz. Hisobni oʻchirsangiz, undagi maʼlumotlar darhol oʻchadi. Egasi bu siyosatga rozilik bermagan hisob 7 kundan keyin oʻchiriladi. Bot kod yuborgan odamning ismi va raqamli ID’si kirish sahifasi uchun koʻpi bilan bir soat turadi. Zaxira nusxalarda va xizmatlarning texnik jurnallarida maʼlumotlar yana bir muddat qolishi mumkin. Administrator oʻzgarishlari jurnalida faqat hisobning raqami qoladi.",
     "rightsTitle": "Huquqlaringiz",
     "rightsText": "Maʼlumotlaringizni soʻrash, tuzatish, oʻchirish va rozilikni qaytarib olish huquqiga egasiz. Hisobni Profil sahifasida oʻzingiz oʻchirasiz. Qolgan soʻrovlarni <email></email> manziliga yozing.",
     "phoneTitle": "Telefoningizda",
@@ -894,5 +895,29 @@
     "later": "{site} saytiga qaytasiz. Buni istalgan payt Profil sahifasida oʻzgartirasiz.",
     "goneTitle": "Bu soʻrovning vaqti oʻtdi",
     "gone": "Ilovaga qaytib, oʻsha yerdan qaytadan boshlang."
+  },
+  "TelegramSignIn": {
+    "title": "Telegram orqali kirish",
+    "titleAdd": "Telegram qoʻshish",
+    "step1": "Botimizni oching va “Start” tugmasini bosing. Avval kanalimizga obuna boʻlasiz, keyin bot sizga kod yuboradi.",
+    "open": "Botni ochish",
+    "step2": "Botdan kelgan kodni shu yerga yozing.",
+    "code": "Botdagi kod",
+    "again": "Bot javob bermasa yoki kod eskirsa, uni shu tugma bilan qayta oching."
+  },
+  "Bot": {
+    "join": "TREYNER’ga kirish uchun avval kanalimizga obuna boʻling. Keyin “Obuna boʻldim” tugmasini bosing.",
+    "joinButton": "Kanalga oʻtish",
+    "joinedButton": "Obuna boʻldim",
+    "notJoined": "Siz hali kanalga obuna boʻlmagansiz. Avval obuna boʻling, keyin shu tugmani yana bosing.",
+    "code": "TREYNER’ga kirish kodingiz:",
+    "codeNote": "Kodni kirishni boshlagan sahifangizga yozing. U 5 daqiqa ishlaydi. Kodni hech kimga bermang. Agar uni oʻzingiz soʻramagan boʻlsangiz, bu xabarga eʼtibor bermang.",
+    "copyButton": "Kodni nusxalash",
+    "newCodeButton": "Yangi kod",
+    "wait": "Kod juda koʻp soʻraldi. 10 daqiqadan keyin qayta urinib koʻring.",
+    "taken": "Bu havola bilan boshqa odam kod olgan. Saytda qaytadan boshlang.",
+    "openSite": "Rahmat! Endi saytni oching va “Telegram orqali kirish” tugmasini bosing. Kodni shu yerga yuboramiz.",
+    "siteButton": "Saytni ochish",
+    "failed": "Hozir kod yuborib boʻlmadi. Bir daqiqadan keyin qayta urinib koʻring."
   }
 }

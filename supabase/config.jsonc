@@ -21,10 +21,11 @@
     "rate_limit": { "sign_in_sign_ups": 10000, "token_refresh": 10000, "token_verifications": 10000 },
     "email": { "enabled": true, "enable_confirmations": true, "otp_length": 6, "max_frequency": "1s" },
     "mfa": { "max_enrolled_factors": 10, "totp": { "enroll_enabled": true, "verify_enabled": true } },
-    // Nobody can sign in to the real Telegram and Google by machine, so tests have stand-ins: tests/e2e/stand-in.ts.
+    // Nobody can use the real Telegram and Google by machine, so tests have stand-ins: tests/e2e/stand-in.ts.
     // Supabase takes a local address only for some of its built-in providers; the rest of the way is the same.
     "external": {
-      "keycloak": { "enabled": true, "client_id": "telegram", "secret": "stand-in", "url": "http://127.0.0.1:4455/telegram", "email_optional": true },
+      // Telegram is the site itself, which vouches for whoever gave the bot's code. So the site has to run on port 3100.
+      "keycloak": { "enabled": true, "client_id": "treyner", "secret": "stand-in", "url": "http://127.0.0.1:3100/api/telegram", "email_optional": true },
       "gitlab": { "enabled": true, "client_id": "google", "secret": "stand-in", "url": "http://127.0.0.1:4455/google" }
     },
     "oauth_server": { "enabled": true, "authorization_url_path": "/connect", "allow_dynamic_registration": false }

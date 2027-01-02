@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { problems, settled } from './looks'
 import { hasSupabase, makeUser, removeUser, service, signIn, type TestUser } from './supabase'
+import { giveCode, useBot } from './telegram'
 
 // Every new screen of signing in, in each language, on a phone 360 px wide.
 // LOOKS=folder also keeps pictures of them.
@@ -36,7 +37,8 @@ for (const [language, prefix, scheme] of languages) {
     const check = async (page: Page, name: string) => {
       await expect(page.locator('html')).toHaveAttribute('lang', language)
       if (process.env.LOOKS) await page.screenshot({ path: `${process.env.LOOKS}/${language}-${name}.png`, fullPage: true })
-      expect(await problems(page), name).toEqual([])
+      // Asked again for a moment: after a form is sent, the page is briefly between two versions of itself.
+      await expect.poll(() => problems(page), { message: name }).toEqual([])
     }
     /** Signed in by way of the English page, then looking at the page in the language of the test. */
     const open = async (page: Page, who: TestUser, path: string) => {
@@ -50,6 +52,16 @@ for (const [language, prefix, scheme] of languages) {
     test('signing in', async ({ page }) => {
       await settled(page, `${prefix}/sign-in?link=cancelled`)
       await check(page, 'sign-in')
+    })
+
+    test('a code from the bot', async ({ page }) => {
+      await page.goto(`${prefix}/sign-in`)
+      await page.locator('form:has(input[value=telegram]) button').click()
+      await page.waitForURL(/telegram/)
+      await settled(page, `${prefix}/sign-in/telegram`)
+      await giveCode(page, '000000')
+      await expect(page.getByTestId('form-message')).toBeVisible()
+      await check(page, 'telegram')
     })
 
     test('a code for a new password', async ({ page }) => {
@@ -100,12 +112,10 @@ for (const [language, prefix, scheme] of languages) {
       const number = String(Math.floor(1e9 + Math.random() * 1e9))
       await page.goto(`${prefix}/sign-in`)
       await page.locator('form:has(input[value=telegram]) button').click()
-      await page.getByLabel('number').fill(number)
-      await page.getByLabel('name').fill(`Looks ${number}`)
-      await page.getByRole('button', { name: 'Allow' }).click()
+      await useBot(page, { number, name: `Looks ${number}` })
       await page.waitForURL(/welcome/)
       const { data } = await service().auth.admin.listUsers({ perPage: 1000 })
-      const { id } = data.users.find((user) => user.user_metadata.full_name === `Looks ${number}`)!
+      const { id } = data.users.find((user) => user.user_metadata.name === `Looks ${number}`)!
       made.push(id)
       await page.locator('main button').first().click()
       await page.waitForURL((url) => !url.pathname.includes('welcome'))

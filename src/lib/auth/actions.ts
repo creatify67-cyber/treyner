@@ -8,6 +8,7 @@ import { routing, type Locale } from '@/i18n/routing'
 import { PRIVACY_VERSION } from '@/lib/privacy/policy'
 import { createServerSupabase } from '@/lib/supabase/server'
 import { getSettings } from '@/lib/settings/queries'
+import { askTelegram } from '@/lib/telegram/open'
 import { authProblem, type AuthProblem } from './auth-problem'
 import { getCurrentUser, readAccess } from './current-user'
 import { isMethod, providers } from './methods'
@@ -112,18 +113,22 @@ export async function setNewPassword(_: AuthState, form: FormData): Promise<Auth
 }
 
 /** With two accounts at Google, people choose every time instead of getting the one used last. */
-const options = { telegram: {}, google: { queryParams: { prompt: 'select_account' } } }
+const googleOptions = { queryParams: { prompt: 'select_account' } }
 
-/** Goes to Telegram or Google, which sends the person back to /auth/callback. The first time makes the account. */
+/**
+ * To the page where the code from our Telegram bot goes, or to Google, which sends the person back to
+ * /auth/callback. The first time makes the account.
+ */
 export async function signInWith(form: FormData) {
   const { next, locale } = readForm(form)
   const method = form.get('method')
   const failed = getPathname({ href: { pathname: '/sign-in', query: { next, link: 'failed' } }, locale })
   if (!isMethod(method) || !(await getSettings()).flags[method]) redirect(failed)
+  if (method === 'telegram') return askTelegram(locale, { next })
   const supabase = await createServerSupabase()
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: providers[method],
-    options: { ...options[method], redirectTo: await callbackUrl(next, locale) },
+    options: { ...googleOptions, redirectTo: await callbackUrl(next, locale) },
   })
   redirect(error ? failed : data.url)
 }
@@ -140,10 +145,11 @@ export async function addWay(form: FormData) {
   // Otherwise whoever knows only a password of staff could leave themselves another way in.
   if (user.code === 'needed') redirect(getPathname({ href: { pathname: '/sign-in/code', query: { next } }, locale }))
   if (!isMethod(method) || !(await getSettings()).flags[method]) redirect(profile(locale, 'failed'))
+  if (method === 'telegram') return askTelegram(locale, { adding: '1' })
   const supabase = await createServerSupabase()
   const { data, error } = await supabase.auth.linkIdentity({
     provider: providers[method],
-    options: { ...options[method], redirectTo: await callbackUrl(next, locale, true) },
+    options: { ...googleOptions, redirectTo: await callbackUrl(next, locale, true) },
   })
   redirect(error ? profile(locale, 'failed') : data.url)
 }

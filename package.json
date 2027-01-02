@@ -21,7 +21,9 @@
     "texts": "node --env-file=.env.local scripts/import-texts.ts",
     "admin:create": "node --env-file=.env.local scripts/make-first-admin.ts",
     "admin:reset-code": "node --env-file=.env.local scripts/reset-admin-code.ts",
-    "app:register": "node --env-file=.env.local scripts/register-app.ts"
+    "app:register": "node --env-file=.env.local scripts/register-app.ts",
+    "bot:setup": "node --env-file=.env.local scripts/set-up-bot.ts",
+    "bot:provider": "node --env-file=.env.local scripts/add-bot-provider.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

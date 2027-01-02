@@ -86,7 +86,8 @@
     "wrongCode": "That code is not right. Enter the newest one.",
     "disabled": "This account has been switched off.",
     "consent": "Tick the box to agree before you go on.",
-    "robot": "The check that you are not a robot did not finish. Wait a moment and try again."
+    "robot": "The check that you are not a robot did not finish. Wait a moment and try again.",
+    "oldCode": "That code no longer works. Get a new one from the bot and type it here."
   },
   "Admin": {
     "menu": "Admin menu",
@@ -784,7 +785,7 @@
     "whoTitle": "Who is responsible",
     "whoText": "{name} is responsible for your data. Questions and requests: <email></email>.",
     "whatTitle": "What we keep",
-    "whatText": "• How you sign in. With Telegram: your Telegram ID (a number, but not your phone number), name, username and picture. With Google: your Google ID, name, email and picture. With email: your email and password. The password is stored scrambled; nobody can see it.\n• Your answers: goal, level, days a week, focus, equipment and language.\n• Workouts you finished, your plans, and the days you opened the app.\n• Weight and body measurements, if you enter them. You do not have to.\n• Which apps you connected, and what you share with them.\n• When you visit the site, server logs record technical data such as your IP address and browser.",
+    "whatText": "• How you sign in. With Telegram: your Telegram ID (a number, but not your phone number), name and username. Our bot sends the code, and checks first whether you follow our channel; we do not keep the answer. With Google: your Google ID, name, email and picture. With email: your email and password. The password is stored scrambled; nobody can see it.\n• Your answers: goal, level, days a week, focus, equipment and language.\n• Workouts you finished, your plans, and the days you opened the app.\n• Weight and body measurements, if you enter them. You do not have to.\n• Which apps you connected, and what you share with them.\n• When you visit the site, server logs record technical data such as your IP address and browser.",
     "whyTitle": "Why",
     "whyText": "To make your plan, show your progress, estimate calories, sign you in and keep the app safe. We do not sell your data. The app has no ads and no tracking tools.",
     "whereTitle": "Where it is kept",
@@ -792,7 +793,7 @@
     "staffTitle": "Who can see it",
     "staffText": "The app’s administrators can see your name, your email, how you sign in, your answers and the workouts you finished. Weight, measurements and calories are not shown on the admin pages. Apart from the apps you connect yourself, we give data to others only if the law requires it.",
     "howLongTitle": "For how long",
-    "howLongText": "As long as you have an account. If you delete it, the data in it is deleted at once. An account whose owner never agreed to this policy is deleted after 7 days. Backups and the services’ technical logs may hold data for some time longer. The log of changes by administrators keeps only the number of the account.",
+    "howLongText": "As long as you have an account. If you delete it, the data in it is deleted at once. An account whose owner never agreed to this policy is deleted after 7 days. The name and Telegram ID of somebody the bot sent a code to are kept for the sign-in page for an hour at most. Backups and the services’ technical logs may hold data for some time longer. The log of changes by administrators keeps only the number of the account.",
     "rightsTitle": "Your rights",
     "rightsText": "You can ask for your data, correct it, delete it, and take back your consent. You delete your account yourself on the Profile page. For anything else, write to <email></email>.",
     "phoneTitle": "On your phone",
@@ -894,5 +895,29 @@
     "later": "You go back to {site}. You can change this at any time in Profile.",
     "goneTitle": "This request has run out",
     "gone": "Go back to the app and start again there."
+  },
+  "TelegramSignIn": {
+    "title": "Sign in with Telegram",
+    "titleAdd": "Add Telegram",
+    "step1": "Open our bot and press “Start”. You follow our channel first, then the bot sends you a code.",
+    "open": "Open the bot",
+    "step2": "Type the code from the bot here.",
+    "code": "Code from the bot",
+    "again": "If the bot does not answer or the code is old, open it again with the same button."
+  },
+  "Bot": {
+    "join": "To sign in to TREYNER, follow our channel first. Then press “I follow it”.",
+    "joinButton": "Go to the channel",
+    "joinedButton": "I follow it",
+    "notJoined": "You do not follow the channel yet. Follow it, then press this button again.",
+    "code": "Your code for TREYNER:",
+    "codeNote": "Type it on the page where you started signing in. It works for 5 minutes. Never give it to anybody. If you did not ask for it, ignore this message.",
+    "copyButton": "Copy the code",
+    "newCodeButton": "New code",
+    "wait": "Too many codes were asked for. Try again in 10 minutes.",
+    "taken": "Somebody else already got a code with this link. Start again on the site.",
+    "openSite": "Thank you! Now open the site and press “Continue with Telegram”. The code comes here.",
+    "siteButton": "Open the site",
+    "failed": "The code could not be sent just now. Try again in a minute."
   }
 }

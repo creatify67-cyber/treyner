@@ -27,9 +27,10 @@ Run `npm run keys` and paste each value when asked, or copy `.env.example` to `.
 | `SUPABASE_SECRET_KEY` | The same page (`sb_secret_…`) | Scripts and browser tests on your computer only. It skips every access rule, so never add it to Vercel |
 | `FIRST_ADMIN_EMAIL` | Your own email | `npm run admin:create` |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare, Turnstile (the public site key) | The check against bots on the email forms. Empty: no check |
+| `TELEGRAM_BOT_TOKEN`, `SIGN_IN_KEY` | `npm run bot:setup` asks for the first and makes the second | The Telegram bot. The token is kept on Vercel only |
 | `ANTHROPIC_API_KEY` | Optional. Claude Console, API keys | AI draft translations in the admin pages. Each draft costs a little; without the key the button is not shown |
 
-On Vercel the app needs only those that start with `NEXT_PUBLIC_`, and `ANTHROPIC_API_KEY` if you want AI drafts there.
+On Vercel the app needs only those that start with `NEXT_PUBLIC_`, the two of the bot, and `ANTHROPIC_API_KEY` if you want AI drafts there.
 
 ## Set up Supabase
 
@@ -44,13 +45,15 @@ On Vercel the app needs only those that start with `NEXT_PUBLIC_`, and `ANTHROPI
 
 | Way | Where it is set up | How to switch it off |
 |---|---|---|
-| Telegram | @BotFather, Login Widget: the callback `https://<project>.supabase.co/auth/v1/callback` under Redirect URIs, and `https://<project>.supabase.co` under Trusted Origins (without it the button does nothing inside Telegram's own browser); Supabase, Authentication, Sign In / Providers, `custom:telegram` | Settings in the admin pages hides the button; disabling the provider in Supabase closes the way itself |
+| Telegram | `npm run bot:setup`, release the site, `npm run bot:provider`. The bot and the channel are named in `src/lib/telegram/config.ts`; the bot has to be an administrator of the channel | Settings in the admin pages hides the button and refuses codes; disabling `custom:telegram-bot` in Supabase, Authentication, Sign In / Providers closes the way itself |
 | Google | Google Cloud, Google Auth Platform; Supabase, the same page, Google | The same two places |
 | Email, for accounts that exist | Supabase, Email | Supabase, Email. This also shuts out everybody who has no other way in |
 | New accounts with email | Settings in the admin pages, off by default | The same switch |
 | Sign in with Treyner | Supabase, Authentication, OAuth Server, path `/connect`; `npm run app:register` for each app | Supabase, OAuth Server for all apps; OAuth Apps for one |
 
 - The first sign-in makes the account, and `/welcome` asks for consent before anything else opens. The database saves nothing for somebody who has not agreed to the text in force. Accounts that never agreed are deleted after 7 days.
+- With Telegram, our bot sends a code. The page `/sign-in/telegram` keeps a secret in a cookie and links to the bot with its hash; the bot asks people to follow the channel, then sends six digits that work for five minutes, once, in that browser only. The site checks the code and signs a note for Supabase, which looks up the site's public key at `/api/telegram`. When Telegram cannot say who follows the channel, the bot sends the code anyway.
+- `SIGN_IN_KEY` can sign in as anybody who uses Telegram here. If it leaks: remove it from `.env.local`, then run `npm run bot:setup` and release the site.
 - To ask everybody again after a change of the policy: change `PRIVACY_VERSION` in `src/lib/privacy/policy.ts` and `private.privacy_version()` in a new migration. A test compares them.
 - Passwords are reset with a code of six digits. In Supabase, Authentication, Emails, Reset password, the text has to contain `{{ .Token }}` and no link; the free plan allows changing it only with your own SMTP.
 - Another app's token can call one function, `my_training`. Every table has a rule "not for other apps", and every function that runs with database rights checks it. `tests/db/apps.test.ts` fails when a new table or function forgets. Such an app can still read the name, username, picture and email of the account from Supabase itself; the Allow screen says so.
@@ -63,7 +66,7 @@ npm run db:start
 npm run test:e2e:local
 ```
 
-The first starts a copy of Supabase here, without Docker. The second builds the app and runs the browser tests against that copy. Tests refuse to run against any other project. `npm run local -- next dev` opens the app with the copy; `tests/e2e/stand-in.ts` plays Telegram and Google there (`node tests/e2e/stand-in.ts`).
+The first starts a copy of Supabase here, without Docker. The second builds the app and runs the browser tests against that copy. Tests refuse to run against any other project. `npm run local -- next dev -p 3100` opens the app with the copy; `tests/e2e/stand-in.ts` plays Telegram and Google there (`node tests/e2e/stand-in.ts`).
 
 ## Create the first admin
 
